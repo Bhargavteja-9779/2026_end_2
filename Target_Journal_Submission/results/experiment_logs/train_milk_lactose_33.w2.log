@@ -2,3 +2,4 @@ milk-lactose-33 PLS-raw   RMSEP=0.1023 R2=0.589 3.6s
 milk-lactose-33 PLS-d1    RMSEP=0.0804 R2=0.746 3.6s
 milk-lactose-33 Ridge     RMSEP=0.0680 R2=0.818 7.2s
 milk-lactose-33 SVR       RMSEP=0.1108 R2=0.517 34.0s
+milk-lactose-33 RF        RMSEP=0.1239 R2=0.396 274.9s

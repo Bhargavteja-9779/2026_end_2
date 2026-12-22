@@ -1,0 +1,8 @@
+mir-clay-22 PLS-raw   RMSEP=6.1415 R2=0.855 1.2s
+mir-clay-22 PLS-d1    RMSEP=6.4216 R2=0.841 1.6s
+mir-clay-22 Ridge     RMSEP=6.1370 R2=0.855 1.0s
+mir-clay-22 SVR       RMSEP=5.1873 R2=0.896 15.4s
+mir-clay-22 RF        RMSEP=7.6065 R2=0.777 35.9s
+mir-clay-22 LightGBM  RMSEP=6.3132 R2=0.846 13.8s
+mir-clay-22 MLP       RMSEP=5.4824 R2=0.884 10.8s
+mir-clay-22 CNN       RMSEP=5.3644 R2=0.889 201.3s

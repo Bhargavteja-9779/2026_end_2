@@ -1,4 +1,6 @@
-data/
+data/*
+!data/predictions/
+data/predictions/*.claim
 __pycache__/
 *.pyc
 .pytest_cache/

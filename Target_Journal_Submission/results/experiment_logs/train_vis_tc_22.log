@@ -1,0 +1,7 @@
+vis-tc-22 PLS-raw   RMSEP=0.3373 R2=0.934 0.7s
+vis-tc-22 PLS-d1    RMSEP=0.3593 R2=0.925 0.8s
+vis-tc-22 Ridge     RMSEP=0.3462 R2=0.931 0.4s
+vis-tc-22 SVR       RMSEP=0.3027 R2=0.947 8.6s
+vis-tc-22 RF        RMSEP=0.3566 R2=0.926 31.9s
+vis-tc-22 LightGBM  RMSEP=0.3460 R2=0.931 11.7s
+vis-tc-22 MLP       RMSEP=0.2749 R2=0.956 11.6s
