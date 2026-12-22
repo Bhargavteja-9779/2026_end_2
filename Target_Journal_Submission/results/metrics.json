@@ -168,6 +168,118 @@
   "r2": 0.87508
  },
  {
+  "data": "milk",
+  "target": "urea",
+  "model": "CNN",
+  "rmsep": 5.3738,
+  "r2": 0.00812
+ },
+ {
+  "data": "milk",
+  "target": "urea",
+  "model": "LightGBM",
+  "rmsep": 5.02558,
+  "r2": 0.13265
+ },
+ {
+  "data": "milk",
+  "target": "urea",
+  "model": "MLP",
+  "rmsep": 4.96716,
+  "r2": 0.15269
+ },
+ {
+  "data": "milk",
+  "target": "urea",
+  "model": "PLS-d1",
+  "rmsep": 4.81201,
+  "r2": 0.20481
+ },
+ {
+  "data": "milk",
+  "target": "urea",
+  "model": "PLS-raw",
+  "rmsep": 4.78804,
+  "r2": 0.21271
+ },
+ {
+  "data": "milk",
+  "target": "urea",
+  "model": "RF",
+  "rmsep": 4.98926,
+  "r2": 0.14515
+ },
+ {
+  "data": "milk",
+  "target": "urea",
+  "model": "Ridge",
+  "rmsep": 4.68687,
+  "r2": 0.24563
+ },
+ {
+  "data": "milk",
+  "target": "urea",
+  "model": "SVR",
+  "rmsep": 4.87615,
+  "r2": 0.18347
+ },
+ {
+  "data": "mir",
+  "target": "cec",
+  "model": "CNN",
+  "rmsep": 0.19183,
+  "r2": 0.95311
+ },
+ {
+  "data": "mir",
+  "target": "cec",
+  "model": "LightGBM",
+  "rmsep": 0.24113,
+  "r2": 0.92593
+ },
+ {
+  "data": "mir",
+  "target": "cec",
+  "model": "MLP",
+  "rmsep": 0.20328,
+  "r2": 0.94739
+ },
+ {
+  "data": "mir",
+  "target": "cec",
+  "model": "PLS-d1",
+  "rmsep": 0.20952,
+  "r2": 0.94412
+ },
+ {
+  "data": "mir",
+  "target": "cec",
+  "model": "PLS-raw",
+  "rmsep": 0.20441,
+  "r2": 0.94669
+ },
+ {
+  "data": "mir",
+  "target": "cec",
+  "model": "RF",
+  "rmsep": 0.26806,
+  "r2": 0.9084
+ },
+ {
+  "data": "mir",
+  "target": "cec",
+  "model": "Ridge",
+  "rmsep": 0.20387,
+  "r2": 0.94705
+ },
+ {
+  "data": "mir",
+  "target": "cec",
+  "model": "SVR",
+  "rmsep": 0.19127,
+  "r2": 0.9534
+ },
+ {
   "data": "mir",
   "target": "clay",
   "model": "CNN",
@@ -222,6 +334,62 @@
   "model": "SVR",
   "rmsep": 5.18045,
   "r2": 0.89596
+ },
+ {
+  "data": "mir",
+  "target": "nitrogen",
+  "model": "CNN",
+  "rmsep": 0.06469,
+  "r2": 0.96118
+ },
+ {
+  "data": "mir",
+  "target": "nitrogen",
+  "model": "LightGBM",
+  "rmsep": 0.07689,
+  "r2": 0.94517
+ },
+ {
+  "data": "mir",
+  "target": "nitrogen",
+  "model": "MLP",
+  "rmsep": 0.06436,
+  "r2": 0.96155
+ },
+ {
+  "data": "mir",
+  "target": "nitrogen",
+  "model": "PLS-d1",
+  "rmsep": 0.07555,
+  "r2": 0.9472
+ },
+ {
+  "data": "mir",
+  "target": "nitrogen",
+  "model": "PLS-raw",
+  "rmsep": 0.07592,
+  "r2": 0.94667
+ },
+ {
+  "data": "mir",
+  "target": "nitrogen",
+  "model": "RF",
+  "rmsep": 0.08415,
+  "r2": 0.93449
+ },
+ {
+  "data": "mir",
+  "target": "nitrogen",
+  "model": "Ridge",
+  "rmsep": 0.07345,
+  "r2": 0.9501
+ },
+ {
+  "data": "mir",
+  "target": "nitrogen",
+  "model": "SVR",
+  "rmsep": 0.06505,
+  "r2": 0.96082
  },
  {
   "data": "mir",

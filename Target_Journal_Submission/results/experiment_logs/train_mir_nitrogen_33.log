@@ -1,0 +1,8 @@
+mir-nitrogen-33 PLS-raw   RMSEP=0.0738 R2=0.952 2.4s
+mir-nitrogen-33 PLS-d1    RMSEP=0.0762 R2=0.948 2.9s
+mir-nitrogen-33 Ridge     RMSEP=0.0729 R2=0.953 1.5s
+mir-nitrogen-33 SVR       RMSEP=0.0646 R2=0.963 18.8s
+mir-nitrogen-33 RF        RMSEP=0.0862 R2=0.934 43.2s
+mir-nitrogen-33 LightGBM  RMSEP=0.0757 R2=0.949 8.7s
+mir-nitrogen-33 MLP       RMSEP=0.0637 R2=0.964 12.2s
+mir-nitrogen-33 CNN       RMSEP=0.0628 R2=0.965 170.0s

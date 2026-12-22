@@ -49,5 +49,24 @@ def main():
     from scipy import stats as ss
     e = mm[(mm.test == "sample_t") & (mm.scenario == "shift")].merge(C[C.grouping != "cow"].groupby(["task", "pair"], as_index=False).icc.mean(), on=["task", "pair"]); e["predicted"] = 2 * ss.norm.sf(1.959964 / np.sqrt(1 + (e.m - 1) * e.icc)); e.to_csv(a.results / "design_effect_prediction.csv", index=False)
     e5 = e[e.K >= 5]; st["exploratory_prediction"] = dict(n=len(e5), pearson=float(np.corrcoef(e5.rate, e5.predicted)[0, 1]), mean_abs_error=float((e5.rate - e5.predicted).abs().mean()), mean_error=float((e5.predicted - e5.rate).mean()))
+    # Post-hoc controls and the confirmatory study
+    Q = read(a.sim, "controls", ".csv.gz"); Q["task"] = Q.data + "_" + Q.target; Q["pair"] = Q.A + "|" + Q.B; Q["confirm"] = Q.target.isin(["cec", "nitrogen", "urea"]); Q["set"] = np.where(Q.grouping == "cow", "milk (cows)", Q.data)
+    Q = Q.groupby(["confirm", "set", "task", "pair", "K", "m", "scenario", "test"], as_index=False)[["rate", "wrong_sign", "truths_disagree"]].mean(); Q.to_csv(a.results / "controls_results.csv.gz", index=False)
+    pd.DataFrame([dict(zip(("confirm", "set", "K", "m", "scenario", "test"), k), mean=g.rate.mean(), worst=g.rate.max(), wrong_sign=g.wrong_sign.mean(), pairs=len(g)) for k, g in Q.groupby(["confirm", "set", "K", "m", "scenario", "test"])]).to_csv(tab / "controls_by_dataset.csv", index=False)
+    ct = {}
+    for lab, cf in (("main", False), ("confirm", True)):
+        z = Q[(Q.confirm == cf) & (Q.set != "milk (cows)")]; ct[lab] = {}
+        for K in (2, 3, 5, 10, 20, 30):
+            for x in (5, 10, 20):
+                w = z[(z.K == K) & (z.m == x)]; r = {f"{sc}|{t}": boot(tb(g), rng) for (sc, t), g in w.groupby(["scenario", "test"])}
+                if not r: continue
+                L, G = tb(w[(w.scenario == "logratio_actual")]), tb(w[(w.scenario == "actual") & (w.test == "group_t")]); r["gain_logratio"] = boot(L - G, rng); r["wrong_sign"] = {f"{sc}|{t}": float(g.wrong_sign.mean()) for (sc, t), g in w.groupby(["scenario", "test"]) if g.wrong_sign.notna().any()}; r["truths_disagree"] = float(w.truths_disagree.mean()); ct[lab][f"K{K}_m{x}"] = r
+    c5 = ct["confirm"].get("K5_m20")
+    if c5: ct["criteria"] = dict(C1=c5["logratio_shift|group_logratio"][0] <= .075, C2=c5["gain_logratio"][0] > 0, C3=c5["shift|sample_t"][0] > .15)
+    st["controls"] = ct
+    if list(__import__("pathlib").Path(a.sim).glob("sensitivity_*")):
+        V = read(a.sim, "sensitivity", ".csv.gz"); V["task"] = V.data + "_" + V.target; V["set"] = np.where(V.grouping == "cow", "milk (cows)", V.data); V.to_csv(a.results / "sensitivity_results.csv.gz", index=False)
+        V = V.groupby(["cond", "K", "test", "set", "task", "pair"], as_index=False)[["rate", "rate01"]].mean(); V.groupby(["cond", "K", "test", "set"], as_index=False)[["rate", "rate01"]].mean().to_csv(tab / "sensitivity_by_dataset.csv", index=False)
+        z = V[V.set != "milk (cows)"]; st["sensitivity"] = {f"{cd}_K{K}": {t: dict(rate=float(g.rate.mean()), rate01=float(g.rate01.mean()) if g.rate01.notna().any() else None) for t, g in w.groupby("test")} for (cd, K), w in z.groupby(["cond", "K"])}
     st["hypotheses"] = h; (a.results / "statistics.json").write_text(json.dumps(st, indent=1, default=lambda o: None)); print("ok", len(S), "rows")
 if __name__ == "__main__": main()

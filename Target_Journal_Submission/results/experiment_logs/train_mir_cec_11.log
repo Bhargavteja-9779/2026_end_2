@@ -1,0 +1,8 @@
+mir-cec-11 PLS-raw   RMSEP=0.1986 R2=0.951 2.9s
+mir-cec-11 PLS-d1    RMSEP=0.2142 R2=0.944 2.8s
+mir-cec-11 Ridge     RMSEP=0.2142 R2=0.944 1.3s
+mir-cec-11 SVR       RMSEP=0.1939 R2=0.954 17.0s
+mir-cec-11 RF        RMSEP=0.2630 R2=0.915 37.5s
+mir-cec-11 LightGBM  RMSEP=0.2391 R2=0.930 8.6s
+mir-cec-11 MLP       RMSEP=0.2060 R2=0.948 10.4s
+mir-cec-11 CNN       RMSEP=0.1892 R2=0.956 180.5s

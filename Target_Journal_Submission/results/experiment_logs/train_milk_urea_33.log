@@ -1,0 +1,8 @@
+milk-urea-33 PLS-raw   RMSEP=4.7880 R2=0.213 5.7s
+milk-urea-33 PLS-d1    RMSEP=4.8120 R2=0.205 5.8s
+milk-urea-33 Ridge     RMSEP=4.6894 R2=0.245 8.6s
+milk-urea-33 SVR       RMSEP=4.8787 R2=0.183 45.6s
+milk-urea-33 RF        RMSEP=4.9897 R2=0.145 300.9s
+milk-urea-33 LightGBM  RMSEP=5.0106 R2=0.138 109.2s
+milk-urea-33 MLP       RMSEP=4.9879 R2=0.146 76.8s
+milk-urea-33 CNN       RMSEP=5.2868 R2=0.040 1180.5s

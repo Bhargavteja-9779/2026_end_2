@@ -1,0 +1,8 @@
+mir-cec-22 PLS-raw   RMSEP=0.1972 R2=0.948 2.6s
+mir-cec-22 PLS-d1    RMSEP=0.2040 R2=0.945 2.9s
+mir-cec-22 Ridge     RMSEP=0.2007 R2=0.947 1.4s
+mir-cec-22 SVR       RMSEP=0.1911 R2=0.951 14.7s
+mir-cec-22 RF        RMSEP=0.2586 R2=0.911 41.6s
+mir-cec-22 LightGBM  RMSEP=0.2371 R2=0.925 8.5s
+mir-cec-22 MLP       RMSEP=0.1954 R2=0.949 10.1s
+mir-cec-22 CNN       RMSEP=0.1905 R2=0.952 182.5s

@@ -1,0 +1,8 @@
+mir-nitrogen-11 PLS-raw   RMSEP=0.0769 R2=0.948 2.6s
+mir-nitrogen-11 PLS-d1    RMSEP=0.0739 R2=0.952 3.1s
+mir-nitrogen-11 Ridge     RMSEP=0.0731 R2=0.953 1.4s
+mir-nitrogen-11 SVR       RMSEP=0.0642 R2=0.964 17.7s
+mir-nitrogen-11 RF        RMSEP=0.0815 R2=0.941 40.7s
+mir-nitrogen-11 LightGBM  RMSEP=0.0752 R2=0.950 8.5s
+mir-nitrogen-11 MLP       RMSEP=0.0622 R2=0.966 12.1s
+mir-nitrogen-11 CNN       RMSEP=0.0640 R2=0.964 166.9s

@@ -1,0 +1,8 @@
+mir-cec-33 PLS-raw   RMSEP=0.2175 R2=0.940 2.3s
+mir-cec-33 PLS-d1    RMSEP=0.2103 R2=0.944 2.8s
+mir-cec-33 Ridge     RMSEP=0.1968 R2=0.951 1.6s
+mir-cec-33 SVR       RMSEP=0.1888 R2=0.955 17.5s
+mir-cec-33 RF        RMSEP=0.2825 R2=0.899 41.7s
+mir-cec-33 LightGBM  RMSEP=0.2472 R2=0.923 8.9s
+mir-cec-33 MLP       RMSEP=0.2084 R2=0.945 12.3s
+mir-cec-33 CNN       RMSEP=0.1958 R2=0.952 173.7s

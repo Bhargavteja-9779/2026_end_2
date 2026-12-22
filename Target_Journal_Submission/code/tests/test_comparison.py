@@ -36,3 +36,12 @@ def test_pitman():
     r = np.random.default_rng(10); z = r.normal(size=(6000, 5, 10)); a, b = z + r.normal(size=z.shape), z + r.normal(size=z.shape)
     assert abs(rate(c.pitman(a, b)) - .05) < .012; assert rate(c.pitman(1.5 * a, b)) > .5
     q = stats.pearsonr((a + b)[0].ravel(), (a - b)[0].ravel()).pvalue; assert np.isclose(c.pitman(a, b)[0], q)
+
+def test_user_tool_matches_reference_code():
+    from compare_models import compare
+    r = np.random.default_rng(3); K, m = 6, 8; g = np.repeat(np.arange(K), m); y = r.normal(size=K * m); a = y + r.normal(size=K * m); b = y + 1.3 * r.normal(size=K * m); o = compare(y, a, b, g)
+    A, B = ((a - y) ** 2).reshape(1, K, m), ((b - y) ** 2).reshape(1, K, m)
+    assert np.isclose(o["p_group_means"], c.group_t(A - B)[0]); assert np.isclose(o["p_samples"], c.sample_t(A - B)[0]); assert np.isclose(o["p_log_ratio"], c.group_t(np.log(A.mean(2) / B.mean(2))[:, :, None])[0]); assert o["ratio_low"] < o["rmse_ratio"] < o["ratio_high"]
+
+def test_log_ratio_level_under_grouped_null():
+    r = np.random.default_rng(5); n, K, m = 20000, 5, 10; s = np.exp(.5 * r.normal(size=(2, n, K, 1))); e = (s * r.normal(size=(2, n, K, m))) ** 2; q = np.log(e[0].mean(2) / e[1].mean(2)); p = c.group_t(q[:, :, None]); assert .04 < (p < .05).mean() < .06

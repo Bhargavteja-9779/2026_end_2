@@ -1,0 +1,8 @@
+mir-nitrogen-22 PLS-raw   RMSEP=0.0770 R2=0.940 2.1s
+mir-nitrogen-22 PLS-d1    RMSEP=0.0765 R2=0.941 2.3s
+mir-nitrogen-22 Ridge     RMSEP=0.0744 R2=0.945 1.3s
+mir-nitrogen-22 SVR       RMSEP=0.0664 R2=0.956 18.0s
+mir-nitrogen-22 RF        RMSEP=0.0847 R2=0.928 40.0s
+mir-nitrogen-22 LightGBM  RMSEP=0.0798 R2=0.936 8.4s
+mir-nitrogen-22 MLP       RMSEP=0.0671 R2=0.955 11.4s
+mir-nitrogen-22 CNN       RMSEP=0.0672 R2=0.955 176.0s
