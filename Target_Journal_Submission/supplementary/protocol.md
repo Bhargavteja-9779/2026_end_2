@@ -71,3 +71,15 @@ Logged after a reduced smoke test of the training code, before any full training
     cause; and null 2 adds correlation of its own when two models differ strongly. The controls separate the effect of
     grouping from that of the loss distribution. A t-test on per-group log MSE ratios is also examined. All of this is
     exploratory and is labelled so in the manuscript.
+
+## Confirmatory study (written before the models below were trained)
+The t-test on per-group ln(MSE_A/MSE_B) was found after the main results were read. It is therefore tested on three
+properties not modelled so far: soil cation exchange capacity and total nitrogen (mid-infrared, projects) and milk urea
+(dates; cows secondary), with the same models, seeds and virtual-study design. Criteria, at K = 5 and m = 20, averaged over
+pairs, properties and seeds:
+- C1 False claims of the log-ratio t-test, centred on its own true mean log ratio, are <= 7.5%.
+- C2 It detects more differences than the t-test on group mean differences.
+- C3 The paired sample-level t-test exceeds 15% false claims.
+The same spectra and projects are used as before, so this confirms transfer to new properties, not to new laboratories.
+The log ratio has its own target: the typical proportional difference per group, not the mean difference in squared error.
+How often the two targets disagree in sign is reported.

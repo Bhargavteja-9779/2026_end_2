@@ -5,7 +5,7 @@ full : the complete experiment. Existing outputs of a finished stage are reused;
 import argparse, os, pathlib, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parent
-TASKS = [("mir", "oc"), ("mir", "clay"), ("mir", "ph"), ("vis", "tc"), ("milk", "fat"), ("milk", "protein"), ("milk", "lactose")]; SEEDS = (11, 22, 33); STAGES = ["data", "train", "simulate", "analyse"]
+TASKS = [("mir", "oc"), ("mir", "clay"), ("mir", "ph"), ("vis", "tc"), ("milk", "fat"), ("milk", "protein"), ("milk", "lactose")]; CONFIRM = [("mir", "cec"), ("mir", "nitrogen"), ("milk", "urea")]; SEEDS = (11, 22, 33); STAGES = ["data", "train", "simulate", "analyse"]
 ENV = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", PYTHONWARNINGS="ignore")
 
 def pool(cmds, workers, logs):
@@ -21,11 +21,11 @@ def main():
     if "data" in run and not (ROOT / "data/processed/milk.npz").exists():
         if not (a.raw_ossl and a.raw_milk): sys.exit("processed data missing: give --raw-ossl and --raw-milk (see README)")
         pool([("data", ["-m", "src.data", a.raw_ossl, a.raw_milk, ROOT / "data/processed"])], 1, logs)
-    names = [f"{d}_{t}_{s}" for d, t in TASKS for s in seeds]
-    if "train" in run: pool([(f"train_{n}", ["experiments/train.py", "--data", n.split("_")[0], "--target", n.split("_")[1], "--seed", n.split("_")[2], "--out", pred] + (["--quick"] if q else [])) for n in names if not (pred / f"{n}.npz").exists()], a.workers, logs)
+    names = [f"{d}_{t}_{s}" for d, t in TASKS for s in seeds]; extra = [f"{d}_{t}_{s}" for d, t in CONFIRM for s in seeds]; alln = names + extra
+    if "train" in run: pool([(f"train_{n}", ["experiments/train.py", "--data", n.split("_")[0], "--target", n.split("_")[1], "--seed", n.split("_")[2], "--out", pred] + (["--quick"] if q else [])) for n in alln if not (pred / f"{n}.npz").exists()], a.workers, logs)
     if "train" in run:
-        while any((pred / f"{n}.claim").exists() and not (pred / f"{n}.npz").exists() for n in names): time.sleep(5)      # another worker is still training
-        missing = [n for n in names if not (pred / f"{n}.npz").exists()]
+        while any((pred / f"{n}.claim").exists() and not (pred / f"{n}.npz").exists() for n in alln): time.sleep(5)      # another worker is still training
+        missing = [n for n in alln if not (pred / f"{n}.npz").exists()]
         if missing: sys.exit(f"training outputs missing: {missing}")
     tasks = [(n, None) for n in names] + ([] if q else [(n, "cow") for n in names if n.startswith("milk")])
     if "simulate" in run:
@@ -33,6 +33,8 @@ def main():
         tag = lambda n, g: n + (f"@{g}" if g else "")
         pool([f("moments", n, g) for n, g in tasks if not (sim / f"moments_{tag(n, g)}.csv").exists()], a.workers, logs); pool([("priors", ["experiments/priors.py", sim])], 1, logs)
         pool([f("studies", n, g) for n, g in tasks if not (sim / f"studies_{tag(n, g)}.csv.gz").exists()], a.workers, logs)
+        ct = tasks + [(n, None) for n in extra] + ([] if q else [(n, "cow") for n in extra if n.startswith("milk")])
+        pool([(f"controls_{tag(n, g)}", ["experiments/controls.py", "--task", n, "--pred", pred, "--out", sim, "--B", B] + (["--group", g] if g else [])) for n, g in ct if not (sim / f"controls_{tag(n, g)}.csv.gz").exists()], a.workers, logs)
     if "analyse" in run: pool([("analyse", ["experiments/analyse.py", "--pred", pred, "--sim", sim, "--results", res])], 1, logs); pool([("figures", ["experiments/figures.py", "--results", res])], 1, logs)
     print("done:", a.mode, "->", res)
 if __name__ == "__main__": main()
