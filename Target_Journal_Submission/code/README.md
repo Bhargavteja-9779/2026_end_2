@@ -35,12 +35,23 @@ Stages are `data`, `train`, `simulate`, `analyse`; `--from simulate` starts part
 ## Layout
 - `src/comparison.py` the significance tests, including the moderated group t-test
 - `src/models.py` the eight calibration models and grouped tuning
-- `experiments/` training, simulation, priors, analysis, figures, leakage audit
+- `experiments/` training, simulation, controls, sensitivity and review checks, analysis, figures, leakage audit
+- `compare_models.py` the comparison tool for other data
 - `../supplementary/protocol.md` the analysis protocol, committed before any model was trained
 - `../results/` machine-written results; every number in the manuscript is read from here
 
-## Use the test on your own data
-    from src.comparison import moderated_t, group_t   # D has shape (1, groups, samples per group)
-    # D = squared error of model A minus squared error of model B
+## Compare two models on your own data
+One row per test sample, with the reference value, both predictions and the group (batch, animal, day, site):
+
+    python compare_models.py example/example.csv --y reference --a pls --b cnn --group project
+
+Decide first which question matters. The test on error ratios asks which model is usually better in a new group. The test on
+group means asks about the mean squared error. They can disagree when a few groups have very large errors. The moderated
+test in `src/comparison.py` made too many false claims in this study and is kept only to reproduce that result.
+
+## Checks
+    python scripts/independent_check.py                      # headline numbers recomputed without the project code
+    python scripts/check_references.py ../manuscript/build   # references against Crossref
+    bash ../manuscript/build/build.sh python soffice         # all documents from the result files
 
 Seeds 11, 22 and 33 were fixed in advance. Neural-network results can differ slightly between CPU types.

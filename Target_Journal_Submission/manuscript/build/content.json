@@ -32,7 +32,7 @@
   },
   {
    "t": "p",
-   "x": "These tests treat test samples as independent. In analytical work they rarely are. Soil samples come from survey projects, milk samples from individual cows, and fruit from orchards and seasons. Samples from one source share a matrix, an operator and a measurement session. If one model copes better than another with a particular source, it does so for most samples from that source, and the paired differences within it are correlated. One hundred samples from five sources then carry less evidence than one hundred independent samples. The existing guidance deals with a different correlation, that between the errors of the two models on the same sample [3]. We found no discussion there of correlation between samples."
+   "x": "These tests treat test samples as independent. In analytical work they are often not. Soil samples come from survey projects, milk samples from individual cows, and fruit from orchards and seasons. Samples from one source share a matrix, an operator and a measurement session. If one model copes better than another with a particular source, it does so for most samples from that source, and the paired differences within it are correlated. One hundred samples from five sources then carry less evidence than one hundred independent samples. The existing guidance deals with a different correlation, that between the errors of the two models on the same sample [3]. We found no discussion there of correlation between samples."
   },
   {
    "t": "p",
@@ -404,7 +404,7 @@
   },
   {
    "t": "p",
-   "x": "**Sensitivity.** The tests were repeated with one to three samples per group, with unequal group sizes (3 to 40), without replacement within groups, with groups drawn without replacement, with samples analysed by date when they had been drawn by cow, with absolute instead of squared errors, at a threshold of 0.01, and for one model compared with seven others with and without Holm's correction. The whole study was also repeated with narrower tuning ranges."
+   "x": "**Sensitivity.** The tests were repeated with one to three samples per group, with unequal group sizes (3 to 40), without replacement within groups, with groups drawn without replacement, with samples analysed by date when they had been drawn by cow, with absolute instead of squared errors, at a threshold of 0.01, and for one model compared with seven others with and without Holm's correction. The main simulations had first been run with narrower tuning ranges, before the ranges were widened (Supplementary Material), and the two runs are compared."
   },
   {
    "t": "h2",
@@ -412,7 +412,7 @@
   },
   {
    "t": "p",
-   "x": "Rates were averaged over the three seeds and then over model pairs and properties. The 95% intervals come from a bootstrap that resamples both properties and model pairs. Computations used Python with scikit-learn, LightGBM and PyTorch on a four-core processor without a graphics card. Every number in the tables and in the Results is read from result files written by the code. A script that applies the recommended test to a table of predictions is provided with the code."
+   "x": "Rates were averaged over the three seeds and then over model pairs and properties. The 95% intervals come from a bootstrap that resamples both properties and model pairs. Properties measured on the same samples are not fully independent, so these intervals are approximate. The controls were run separately with new random draws, so rates for the same test can differ in the last digit. Computations used Python with scikit-learn, LightGBM and PyTorch on a four-core processor without a graphics card. Every number in the tables and in the Results is read from result files written by the code. A script that applies the recommended test to a table of predictions is provided with the code."
   },
   {
    "t": "h1",
@@ -700,7 +700,7 @@
   },
   {
    "t": "p",
-   "x": "**The two criteria differ.** The error-ratio test keeps to its level for its own question, which is whether the typical ratio is one. That is not the same as equal mean squared errors. When mean squared errors were made equal, the test still reported a difference in 6.3% of studies with five groups, 9.0% with ten and 13.0% with 20 (Table 3). In such cases one model is better in most groups, and the other avoids a few large errors. The *t*-test on group means stayed at 4.2% with five groups and 7.3% with 20. Part of the higher detection rate of the error-ratio test therefore comes from asking a different question. In the original data the mean squared error and the typical error ratio named different models as better in 4.9% of comparisons. Judged by the mean squared error, 0.47% of all studies gave a significant error-ratio result in favour of the worse model. The figure was 2.6% for the paired *t*-test."
+   "x": "**The two criteria differ.** The error-ratio test keeps to its level for its own question, which is whether the typical ratio is one. That is not the same as equal mean squared errors. When mean squared errors were made equal, the test still reported a difference in 6.3% of studies with five groups, 9.0% with ten and 13.0% with 20 (Table 3). In such cases one model is better in most groups, and the other avoids a few large errors. The *t*-test on group means stayed at 4.2% with five groups and 7.3% with 20. Part of the higher detection rate of the error-ratio test therefore comes from asking a different question. In the original data the mean squared error and the typical error ratio named different models as better in 4.9% of comparisons. Judged by the mean squared error, 0.47% of all studies gave a significant error-ratio result in favour of the worse model. The figure was 2.6% for the paired *t*-test. Weighting the true difference by samples instead of groups changed the better model in 3.0% of comparisons."
   },
   {
    "t": "h2",
