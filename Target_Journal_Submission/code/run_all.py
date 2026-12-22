@@ -36,6 +36,6 @@ def main():
         ct = tasks + [(n, None) for n in extra] + ([] if q else [(n, "cow") for n in extra if n.startswith("milk")])
         pool([(f"controls_{tag(n, g)}", ["experiments/controls.py", "--task", n, "--pred", pred, "--out", sim, "--B", B] + (["--group", g] if g else [])) for n, g in ct if not (sim / f"controls_{tag(n, g)}.csv.gz").exists()], a.workers, logs)
         pool([(f"sensitivity_{tag(n, g)}", ["experiments/sensitivity.py", "--task", n, "--pred", pred, "--out", sim, "--B", B] + (["--group", g] if g else [])) for n, g in ct if not (sim / f"sensitivity_{tag(n, g)}.csv.gz").exists()], a.workers, logs)
-    if "analyse" in run: pool([("analyse", ["experiments/analyse.py", "--pred", pred, "--sim", sim, "--results", res])], 1, logs); pool([("figures", ["experiments/figures.py", "--results", res])], 1, logs)
+    if "analyse" in run: pool([("analyse", ["experiments/analyse.py", "--pred", pred, "--sim", sim, "--results", res]), ("verdicts", ["experiments/verdicts.py", "--pred", pred, "--results", res, "--B", 1000])], 1, logs); pool([("figures", ["experiments/figures.py", "--results", res])], 1, logs)
     print("done:", a.mode, "->", res)
 if __name__ == "__main__": main()

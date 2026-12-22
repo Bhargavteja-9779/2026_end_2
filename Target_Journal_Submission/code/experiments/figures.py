@@ -3,9 +3,9 @@ import argparse, json, pathlib
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np, pandas as pd
 from matplotlib.patches import FancyBboxPatch
-INK, SUB, GRID = "#191919", "#666666", "#e4e4e4"; COL = dict(sample_signflip="#257de0", group_t="#f47230", moderated_same="#00b894")
-NAME = dict(sample_t="Paired t (samples)", sample_signflip="Randomisation test (samples)", sample_bootstrap="Bootstrap (samples)", sample_wilcoxon="Wilcoxon (samples)", f_test="F-test on MSE ratio", pitman="Pitman-Morgan", group_t="t on group means", group_signflip="Sign-flip (groups)", group_bootstrap="Bootstrap (groups)", moderated_same="Moderated group t", moderated_cross="Moderated group t, cross-matrix prior", fixedratio_same="Fixed variance ratio")
-SHORT = dict(NAME, sample_signflip="Sample-level randomisation test", group_t="Group-level t-test", moderated_same="Moderated group t-test"); MK = dict(sample_signflip="o", group_t="s", moderated_same="D"); DN = {"mir": "Soil, mid-infrared (projects)", "vis": "Soil, vis-NIR (projects)", "milk": "Milk, NIR (dates)", "milk (cows)": "Milk, NIR (cows)"}
+INK, SUB, GRID = "#191919", "#666666", "#e4e4e4"; COL = dict(sample_signflip="#257de0", group_t="#f47230", moderated_same="#00b894", group_logratio="#6a3fb5", iid="#8a8a8a", sample_t="#257de0")
+NAME = dict(sample_t="Paired t (samples)", sample_signflip="Randomisation test (samples)", sample_bootstrap="Bootstrap (samples)", sample_wilcoxon="Wilcoxon (samples)", f_test="F-test on MSE ratio", pitman="Pitman-Morgan", group_t="t on group means", group_signflip="Sign-flip (groups)", group_bootstrap="Bootstrap (groups)", moderated_same="Moderated group t", moderated_cross="Moderated group t, cross-matrix prior", fixedratio_same="Fixed variance ratio", group_logratio="t on log ratios (groups)")
+SHORT = dict(NAME, sample_signflip="Sample-level randomisation test", group_t="Group-level t-test", moderated_same="Moderated group t-test", group_logratio="Log-ratio t-test (groups)", sample_t="Paired t-test, grouped samples", iid="Paired t-test, ungrouped samples (control)"); MK = dict(group_logratio="^", iid="v", sample_t="o", sample_signflip="o", group_t="s", moderated_same="D"); DN = {"mir": "Soil, mid-infrared (projects)", "vis": "Soil, vis-NIR (projects)", "milk": "Milk, NIR (dates)", "milk (cows)": "Milk, NIR (cows)"}
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": SUB, "axes.labelcolor": INK, "xtick.color": SUB, "ytick.color": SUB, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": .6, "axes.axisbelow": True, "axes.linewidth": .7, "axes.titlesize": 8.5, "axes.titleweight": "bold", "axes.titlelocation": "left", "legend.frameon": False})
 def save(f, out, n): [f.savefig(out / f"{n}.{e}", dpi=400 if e == "png" else None, bbox_inches="tight", facecolor="white") for e in ("png", "pdf")]; plt.close(f)
 def nominal(ax, x): ax.axhline(5, color=INK, lw=.9, ls=(0, (4, 3)), zorder=1); ax.annotate("nominal 5%", (x, 5), xytext=(0, -4), textcoords="offset points", ha="right", va="top", color=SUB, fontsize=7)
@@ -27,23 +27,33 @@ def main():
         for i, d in enumerate(o): x = C[C.d == d][v] * (100 if v == "reversal" else 1); a.scatter(x, i + rg.uniform(-.24, .24, len(x)), s=9, color="#257de0", alpha=.35, lw=0); a.plot([x.median()] * 2, [i - .34, i + .34], color=INK, lw=1.8)
         a.set_xlabel(l); a.set_yticks(range(len(o)), [DN[d] for d in o]); a.invert_yaxis() if a is ax[0] else None; a.grid(axis="y", visible=False); a.set_xlim(left=0)
     ax[0].set_title("a"); ax[1].set_title("b"); save(f, out, "Fig2_variance_structure")
+    # controls: rates per task and pair, pilot data only
+    Q = pd.read_csv(r / "controls_results.csv.gz"); Q = Q[~Q.confirm]; mean = lambda q: q.groupby("K").rate.mean().reset_index()
+    def cl(ax, q, t, sc, key=None): g = mean(q[(q.test == t) & (q.scenario == sc)]); k = key or t; ax.plot(g.K, 100 * g.rate, color=COL[k], lw=1.8, ls="--" if k == "iid" else "-", marker=MK[k], ms=5, mec="white", mew=.8, label=SHORT[k], clip_on=False, zorder=3)
     # 3 false claims v K
-    o3 = [d for d in ("mir", "vis", "milk") if d in set(D.data)]; f, ax = plt.subplots(1, len(o3), figsize=(7.1, 2.6), sharey=True)
-    for i, (a, d) in enumerate(zip(np.atleast_1d(ax), o3)): lines(a, D[(D.data == d) & (D.m == 20)], ["sample_signflip", "group_t", "moderated_same"], "shift"); a.set_title(f"{'abc'[i]}  {DN[d].split(' (')[0]}"); nominal(a, ks[-1]); a.set_xlabel("Groups in the test set, K"); a.set_ylim(0); a.set_xscale("log"); a.set_xticks(tk, tk); a.minorticks_off()
-    np.atleast_1d(ax)[0].set_ylabel("False claims (%)"); h, l = np.atleast_1d(ax)[0].get_legend_handles_labels(); f.legend(h, l, loc="upper center", bbox_to_anchor=(.5, 1.1), ncol=3); save(f, out, "Fig3_false_claims")
+    o3 = ["mir", "vis", "milk (cows)", "milk"]; f, ax = plt.subplots(1, 4, figsize=(7.4, 2.4), sharey=True)
+    for i, (a, d) in enumerate(zip(ax, o3)):
+        w = Q[(Q.set == d) & (Q.m == 20)]; cl(a, w, "sample_t", "shift"); cl(a, w, "sample_t", "iid", "iid"); cl(a, w, "group_t", "shift"); cl(a, w, "group_logratio", "logratio_shift")
+        a.set_title("abcd"[i] + "  " + DN[d].replace(" (", "\n("), fontsize=7.6); a.axhline(5, color=INK, lw=.9, ls=(0, (4, 3)), zorder=1); a.set_xlabel("Groups, K"); a.set_ylim(0, 40); a.set_xscale("log"); a.set_xticks([2, 5, 10, 30], [2, 5, 10, 30]); a.minorticks_off()
+    ax[0].set_ylabel("False claims (%)"); h, l = ax[0].get_legend_handles_labels(); f.legend(h, l, loc="upper center", bbox_to_anchor=(.5, 1.2), ncol=2); save(f, out, "Fig3_false_claims")
     # 4 all tests at K=5 m=20
-    q = R[(R.K == 5) & (R.m == 20)]; ts = [t for t in NAME if t in set(q.test) and not t.startswith("fixed") and t != "moderated_cross"]; f, a = plt.subplots(figsize=(5.4, 3))
-    for sc, mk, dy, fc in (("shift", "o", -.13, "#257de0"), ("swap", "o", .13, "white")):
-        for i, t in enumerate(ts):
-            g = q[(q.test == t) & (q.scenario == sc)]
-            if len(g): g = g.iloc[0]; a.plot([100 * g.lo, 100 * g.hi], [i + dy] * 2, color="#257de0", lw=1.4); a.plot(100 * g["mean"], i + dy, mk, ms=5.5, mfc=fc, mec="#257de0", mew=1.3, label={"shift": "Null 1: shifted to the true difference", "swap": "Null 2: labels swapped by group"}[sc] if t == "sample_t" else None)
-    a.axvline(5, color=INK, lw=.9, ls=(0, (4, 3))); a.set_yticks(range(len(ts)), [NAME[t] for t in ts]); a.invert_yaxis(); a.set_xlim(0); a.set_xlabel("False claims at nominal 5% (%)"); a.grid(axis="y", visible=False); a.legend(loc="upper center", bbox_to_anchor=(.35, 1.2), ncol=1, fontsize=7.2); save(f, out, "Fig4_all_tests")
+    q = R[(R.K == 5) & (R.m == 20)]; V = Q[(Q.K == 5) & (Q.m == 20) & (Q.set != "milk (cows)")]; ts = ["sample_t", "sample_signflip", "sample_bootstrap", "sample_wilcoxon", "f_test", "pitman", "group_t", "group_signflip", "group_bootstrap", "moderated_same", "group_logratio"]; f, a = plt.subplots(figsize=(5.6, 3.5)); seen = set()
+    L = {"shift": "Grouped samples, null 1 (true difference subtracted)", "swap": "Grouped samples, null 2 (labels swapped by group)", "iid": "Ungrouped samples, labels swapped (control)"}
+    for i, t in enumerate(ts):
+        for sc, mk, dy, fc, col in (("shift", "o", -.2, "#257de0", "#257de0"), ("swap", "o", .02, "white", "#257de0"), ("iid", "v", .24, "#8a8a8a", "#8a8a8a")):
+            if sc == "iid": g = V[(V.test == t) & (V.scenario == "iid_swap")].rate; v = None if g.empty else (g.mean(), None, None)
+            elif t == "group_logratio": e = json.loads((r / "statistics.json").read_text())["controls"]["main"]["K5_m20"][f"logratio_{sc}|group_logratio"]; v = e
+            else: g = q[(q.test == t) & (q.scenario == sc)]; v = None if g.empty else (g.iloc[0]["mean"], g.iloc[0].lo, g.iloc[0].hi)
+            if v is None: continue
+            if v[1] is not None: a.plot([100 * v[1], 100 * v[2]], [i + dy] * 2, color=col, lw=1.4)
+            a.plot(100 * v[0], i + dy, mk, ms=5.2, mfc=fc, mec=col, mew=1.2, label=None if sc in seen else L[sc], clip_on=False, ls="none"); seen.add(sc)
+    a.axvline(5, color=INK, lw=.9, ls=(0, (4, 3))); a.axhline(5.5, color=GRID, lw=1); a.set_yticks(range(len(ts)), [NAME[t] for t in ts]); a.invert_yaxis(); a.set_xlim(0); a.set_xlabel("False claims at nominal 5% (%)"); a.grid(axis="y", visible=False); a.legend(loc="upper center", bbox_to_anchor=(.3, 1.24), ncol=1, fontsize=7.2); save(f, out, "Fig4_all_tests")
     # 5 few groups: error and power
-    f, ax = plt.subplots(1, 2, figsize=(7.1, 2.6)); w = R[(R.m == 10) & (R.K <= 10)]
-    for a, sc, t, yl in ((ax[0], "shift", "a", "False claims (%)"), (ax[1], "actual", "b", "Real differences detected (%)")): lines(a, w, ["group_t", "moderated_same"], sc); a.set_title(t); a.set_ylabel(yl); a.set_xlabel("Groups in the test set, K"); a.set_ylim(0); a.set_xticks([2, 3, 4, 5, 8, 10])
-    ax[0].set_ylim(0, max(12, ax[0].get_ylim()[1])); nominal(ax[0], 10); h, l = ax[0].get_legend_handles_labels(); f.legend(h, l, loc="upper center", bbox_to_anchor=(.5, 1.08), ncol=2); f.subplots_adjust(wspace=.28); save(f, out, "Fig5_few_groups")
+    f, ax = plt.subplots(1, 2, figsize=(7.1, 2.6)); w = R[(R.m == 10) & (R.K <= 10)]; u = Q[(Q.m == 10) & (Q.K <= 10) & (Q.set != "milk (cows)")]
+    for a, sc, t, yl in ((ax[0], "shift", "a", "False claims (%)"), (ax[1], "actual", "b", "Differences detected (%)")): lines(a, w, ["group_t", "moderated_same"], sc); cl(a, u, "group_logratio", "logratio_" + sc); a.set_title(t); a.set_ylabel(yl); a.set_xlabel("Groups in the test set, K"); a.set_ylim(0); a.set_xticks([2, 3, 4, 5, 8, 10])
+    ax[0].set_ylim(0, max(12, ax[0].get_ylim()[1])); ax[0].axhline(5, color=INK, lw=.9, ls=(0, (4, 3)), zorder=1); h, l = ax[0].get_legend_handles_labels(); f.legend(h, l, loc="upper center", bbox_to_anchor=(.5, 1.08), ncol=3); f.subplots_adjust(wspace=.28); save(f, out, "Fig5_few_groups")
     # 6 same 100 samples
-    f, a = plt.subplots(figsize=(3.6, 2.6)); P = [(5, 20), (10, 10), (20, 5)]
-    for t in ("group_t", "moderated_same"): a.plot(range(3), [100 * R[(R.K == K) & (R.m == m) & (R.test == t) & (R.scenario == "actual")]["mean"].iloc[0] for K, m in P], color=COL[t], lw=1.8, marker=MK[t], ms=5.5, mec="white", mew=.8, label=SHORT[t])
-    a.set_xticks(range(3), [f"{K} groups\n× {m}" for K, m in P]); a.set_ylabel("Real differences detected (%)"); a.set_ylim(0, a.get_ylim()[1] * 1.05); a.set_xlim(-.25, 2.25); a.legend(loc="lower right", fontsize=7); save(f, out, "Fig6_allocation"); print("figures ok")
+    f, a = plt.subplots(figsize=(3.6, 2.6)); P = [(5, 20), (10, 10), (20, 5)]; u = Q[Q.set != "milk (cows)"]
+    for t, sc in (("group_t", "actual"), ("group_logratio", "logratio_actual")): a.plot(range(3), [100 * u[(u.K == K) & (u.m == m) & (u.test == t) & (u.scenario == sc)].rate.mean() for K, m in P], color=COL[t], lw=1.8, marker=MK[t], ms=5.5, mec="white", mew=.8, label=SHORT[t])
+    a.set_xticks(range(3), [f"{K} groups\n× {m}" for K, m in P]); a.set_ylabel("Differences detected (%)"); a.set_ylim(0, 60); a.set_xlim(-.25, 2.25); a.legend(loc="lower right", fontsize=7); save(f, out, "Fig6_allocation"); print("figures ok")
 if __name__ == "__main__": main()
