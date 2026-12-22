@@ -1,0 +1,4 @@
+milk-protein-11 PLS-raw   RMSEP=0.1770 R2=0.728 3.5s
+milk-protein-11 PLS-d1    RMSEP=0.1146 R2=0.886 3.4s
+milk-protein-11 Ridge     RMSEP=0.0720 R2=0.955 5.1s
+milk-protein-11 SVR       RMSEP=0.1198 R2=0.876 29.6s

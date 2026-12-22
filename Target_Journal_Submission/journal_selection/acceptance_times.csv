@@ -1,0 +1,63 @@
+journal,n,q1_days,median_days,q3_days,share_within_72_days,source
+J Phys Chem Lett,198,36,51,66,0.83,PubMed
+Chem Sci,194,51,70,98,0.52,PubMed
+Anal Chim Acta,200,48,70,94,0.54,PubMed
+ACS Appl Mater Interfaces,200,56,73,91,0.49,PubMed
+Spectrochim Acta A Mol Biomol Spectrosc,200,55,73,109,0.48,PubMed
+J Chem Theory Comput,200,66,81,105,0.34,PubMed
+Carbohydr Polym,199,65,81,100,0.38,PubMed
+Talanta,200,54,82,107,0.41,PubMed
+Bioresour Technol,200,63,83,116,0.37,PubMed
+Comput Struct Biotechnol J,200,61,85,120,0.38,PubMed
+J Chem Inf Model,198,64,85,115,0.32,PubMed
+Environ Res,188,71,92,116,0.28,PubMed
+Water Res,200,67,92,116,0.3,PubMed
+J Colloid Interface Sci,200,71,95,120,0.27,PubMed
+ACS Nano,199,72,95,122,0.25,PubMed
+Biosens Bioelectron,200,69,96,122,0.28,PubMed
+Research (Wash D C),200,63,96,134,0.34,PubMed
+Comput Biol Chem,200,71,96,140,0.27,PubMed
+Environ Pollut,199,74,97,131,0.25,PubMed
+Chemosphere,197,70,97,127,0.27,PubMed
+ACS Sens,200,77,98,130,0.19,PubMed
+Anal Chem,200,69,99,135,0.27,PubMed
+Small,200,73,100,148,0.24,PubMed
+Nucleic Acids Res,196,43,106,213,0.37,PubMed
+J Hazard Mater,200,81,106,138,0.12,PubMed
+Food Res Int,200,70,106,141,0.28,PubMed
+J Agric Food Chem,200,87,108,142,0.14,PubMed
+Comput Biol Med,171,74,110,188,0.23,PubMed
+Waste Manag,200,78,110,157,0.2,PubMed
+Environ Int,199,89,114,149,0.09,PubMed
+Adv Sci (Weinh),200,81,114,160,0.19,PubMed
+J Am Med Inform Assoc,188,87,116,154,0.15,PubMed
+Int J Biol Macromol,195,91,118,160,0.12,PubMed
+Ecotoxicol Environ Saf,200,88,122,174,0.13,PubMed
+J Environ Manage,197,80,123,186,0.17,PubMed
+Digit Discov,59,91,124,178,0.15,PubMed
+Protein Sci,200,88,124,164,0.14,PubMed
+Ultrasonics,200,96,125,178,0.09,PubMed
+Brief Bioinform,200,86,126,178,0.14,PubMed
+Environ Sci Technol,197,99,130,162,0.1,PubMed
+J Cheminform,191,104,133,175,0.07,PubMed
+BMC Bioinformatics,199,98,136,219,0.11,PubMed
+Sci Total Environ,83,81,144,206,0.17,PubMed
+J Biomed Inform,149,112,149,192,0.03,PubMed
+NAR Genom Bioinform,154,109,150,205,0.07,PubMed
+Complex Intell Syst,148,105,158,252,0.06,Crossref
+Bioinformatics,200,132,161,203,0.01,PubMed
+Sci Data,200,124,164,223,0.06,PubMed
+Database (Oxford),79,130,166,225,0.01,PubMed
+Patterns (N Y),79,136,169,215,0.03,PubMed
+ISA Trans,200,136,172,238,0.04,PubMed
+J Pharm Anal,198,144,181,230,0.01,PubMed
+Artif Intell Rev,149,140,181,262,0.04,Crossref
+Food Chem,200,139,182,233,0.01,PubMed
+Gigascience,116,123,194,247,0.12,PubMed
+NPJ Digit Med,200,134,196,263,0.03,PubMed
+Comput Methods Programs Biomed,200,152,199,257,0.01,PubMed
+J Adv Res,199,152,214,286,0.02,PubMed
+Appl Intell,148,159,222,303,0.03,Crossref
+Neural Netw,200,177,225,310,0.01,PubMed
+J Big Data,150,179,246,353,0.02,Crossref
+Artif Intell Med,191,151,253,374,0.01,PubMed

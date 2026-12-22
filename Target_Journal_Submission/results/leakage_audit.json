@@ -1,0 +1,12 @@
+{
+ "sites": 20716,
+ "sites_in_more_than_one_project": 2,
+ "samples_at_shared_sites": 662,
+ "samples": 76813,
+ "near_duplicates_in_other_projects_of_3000_queried": {
+  "0.9999": 4,
+  "0.99995": 1,
+  "0.99999": 0
+ },
+ "near_duplicates_above_0.9999_with_identical_carbon": 0
+}
