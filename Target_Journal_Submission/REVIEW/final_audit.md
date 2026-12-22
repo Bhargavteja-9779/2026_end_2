@@ -21,7 +21,7 @@ complete the items below first; none of them can be done by the AI system that p
 | References | 27 DOIs match Crossref; 3 arXiv entries checked on arXiv |
 | Numbers in the text | Generated from result files; reviewed page by page in the PDF |
 | Data leakage | No shared projects between training and test; 2 of 20,716 sites occur in two projects |
-| Pre-registered hypotheses | 2 supported, 3 not supported; all reported in Table 2 |
+| Hypotheses fixed before training | 2 supported, 3 not supported; all reported in Table 2 |
 | Confirmatory criteria | 3 of 3 met; the interval for the detection gain reaches zero, and this is stated |
 | Fresh copy in **full** mode | **Not done.** The full study ran in stages; only quick mode ran from a fresh copy |
 
