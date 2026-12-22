@@ -5,3 +5,4 @@ vis-tc-11 SVR       RMSEP=0.2984 R2=0.950 7.9s
 vis-tc-11 RF        RMSEP=0.3565 R2=0.928 34.3s
 vis-tc-11 LightGBM  RMSEP=0.3117 R2=0.945 12.2s
 vis-tc-11 MLP       RMSEP=0.2858 R2=0.954 9.0s
+vis-tc-11 CNN       RMSEP=0.2670 R2=0.960 116.2s

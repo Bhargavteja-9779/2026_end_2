@@ -8,7 +8,7 @@ NAME = dict(sample_t="Paired t (samples)", sample_signflip="Randomisation test (
 SHORT = dict(NAME, sample_signflip="Sample-level randomisation test", group_t="Group-level t-test", moderated_same="Moderated group t-test"); MK = dict(sample_signflip="o", group_t="s", moderated_same="D"); DN = {"mir": "Soil, mid-infrared (projects)", "vis": "Soil, vis-NIR (projects)", "milk": "Milk, NIR (dates)", "milk (cows)": "Milk, NIR (cows)"}
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": SUB, "axes.labelcolor": INK, "xtick.color": SUB, "ytick.color": SUB, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": .6, "axes.axisbelow": True, "axes.linewidth": .7, "axes.titlesize": 8.5, "axes.titleweight": "bold", "axes.titlelocation": "left", "legend.frameon": False})
 def save(f, out, n): [f.savefig(out / f"{n}.{e}", dpi=400 if e == "png" else None, bbox_inches="tight", facecolor="white") for e in ("png", "pdf")]; plt.close(f)
-def nominal(ax, x): ax.axhline(5, color=INK, lw=.9, ls=(0, (4, 3)), zorder=1); ax.annotate("nominal 5%", (x, 5), xytext=(0, 3), textcoords="offset points", ha="right", va="bottom", color=SUB, fontsize=7)
+def nominal(ax, x): ax.axhline(5, color=INK, lw=.9, ls=(0, (4, 3)), zorder=1); ax.annotate("nominal 5%", (x, 5), xytext=(0, -4), textcoords="offset points", ha="right", va="top", color=SUB, fontsize=7)
 def lines(ax, D, tests, scen, x="K"):
     for t in tests:
         g = D[(D.test == t) & (D.scenario == scen)].sort_values(x); ax.plot(g[x], 100 * g["mean"], color=COL[t], lw=1.8, marker=MK[t], ms=5, mec="white", mew=.8, label=SHORT[t], clip_on=False, zorder=3)
@@ -16,9 +16,9 @@ def main():
     p = argparse.ArgumentParser(); p.add_argument("--results", type=pathlib.Path); r = p.parse_args().results; out = r / "figures"; out.mkdir(exist_ok=True); T = r / "tables"
     D, R, C = pd.read_csv(T / "rates_by_dataset.csv"), pd.read_csv(T / "rates_by_setting.csv"), pd.read_csv(r / "comparison_components.csv"); ks = sorted(D.K.unique()); tk = [k for k in ks if k not in (3, 4, 8, 15)]
     # 1 design
-    f, ax = plt.subplots(figsize=(7.1, 2.3)); ax.axis("off"); ax.set_xlim(0, 100); ax.set_ylim(0, 30)
-    B = [(0, "1  Train", "8 calibration models\ntuned on training\ngroups only"), (26, "2  Establish the truth", "Predict every sample of\nall unseen groups; mean\nloss difference = truth"), (52, "3  Virtual studies", "Draw K groups with m\nsamples each, 2000 times\nper setting"), (78, "4  Score each test", "How often does it claim\na difference that is\nnot there?")]
-    for x, h, b in B: ax.add_patch(FancyBboxPatch((x + .5, 5), 20.5, 20, boxstyle="round,pad=0.3,rounding_size=1.2", fc="#f4f8fe", ec="#257de0", lw=1)); ax.text(x + 2, 21.6, h, weight="bold", color=INK, va="center", fontsize=8.2); ax.text(x + 2, 12.6, b, color=INK, va="center", fontsize=7.4, linespacing=1.4)
+    f, ax = plt.subplots(figsize=(7.1, 1.9)); ax.axis("off"); ax.set_xlim(0, 100); ax.set_ylim(0, 30)
+    B = [(0, "1  Train", "8 calibration\nmodels, tuned on\ntraining groups"), (26, "2  Find the truth", "Mean loss difference\nover all samples of\nall unseen groups"), (52, "3  Virtual studies", "Draw K groups of m\nsamples, 2000 times\nper setting"), (78, "4  Score tests", "How often is a\ndifference claimed\nthat is not there?")]
+    for x, h, b in B: ax.add_patch(FancyBboxPatch((x + .5, 5), 20.5, 20, boxstyle="round,pad=0.3,rounding_size=1.2", fc="#f4f8fe", ec="#257de0", lw=1)); ax.text(x + 2, 21.6, h, weight="bold", color=INK, va="center", fontsize=7.4); ax.text(x + 2, 12.6, b, color=INK, va="center", fontsize=6.6, linespacing=1.4)
     for x in (22, 48, 74): ax.annotate("", (x + 4, 15), (x, 15), arrowprops=dict(arrowstyle="-|>", color=SUB, lw=1.2))
     save(f, out, "Fig1_design")
     # 2 variance structure
@@ -29,8 +29,8 @@ def main():
     ax[0].set_title("a"); ax[1].set_title("b"); save(f, out, "Fig2_variance_structure")
     # 3 false claims v K
     o3 = [d for d in ("mir", "vis", "milk") if d in set(D.data)]; f, ax = plt.subplots(1, len(o3), figsize=(7.1, 2.6), sharey=True)
-    for i, (a, d) in enumerate(zip(np.atleast_1d(ax), o3)): lines(a, D[(D.data == d) & (D.m == 20)], ["sample_signflip", "group_t", "moderated_same"], "shift"); a.set_title(f"{'abc'[i]}  {DN[d]}"); nominal(a, ks[-1]); a.set_xlabel("Groups in the test set, K"); a.set_ylim(0); a.set_xscale("log"); a.set_xticks(tk, tk); a.minorticks_off()
-    np.atleast_1d(ax)[0].set_ylabel("False claims (%)"); h, l = np.atleast_1d(ax)[0].get_legend_handles_labels(); f.legend(h, l, loc="upper center", bbox_to_anchor=(.5, 1.08), ncol=3); save(f, out, "Fig3_false_claims")
+    for i, (a, d) in enumerate(zip(np.atleast_1d(ax), o3)): lines(a, D[(D.data == d) & (D.m == 20)], ["sample_signflip", "group_t", "moderated_same"], "shift"); a.set_title(f"{'abc'[i]}  {DN[d].split(' (')[0]}"); nominal(a, ks[-1]); a.set_xlabel("Groups in the test set, K"); a.set_ylim(0); a.set_xscale("log"); a.set_xticks(tk, tk); a.minorticks_off()
+    np.atleast_1d(ax)[0].set_ylabel("False claims (%)"); h, l = np.atleast_1d(ax)[0].get_legend_handles_labels(); f.legend(h, l, loc="upper center", bbox_to_anchor=(.5, 1.1), ncol=3); save(f, out, "Fig3_false_claims")
     # 4 all tests at K=5 m=20
     q = R[(R.K == 5) & (R.m == 20)]; ts = [t for t in NAME if t in set(q.test) and not t.startswith("fixed") and t != "moderated_cross"]; f, a = plt.subplots(figsize=(5.4, 3))
     for sc, mk, dy, fc in (("shift", "o", -.13, "#257de0"), ("swap", "o", .13, "white")):
@@ -45,5 +45,5 @@ def main():
     # 6 same 100 samples
     f, a = plt.subplots(figsize=(3.6, 2.6)); P = [(5, 20), (10, 10), (20, 5)]
     for t in ("group_t", "moderated_same"): a.plot(range(3), [100 * R[(R.K == K) & (R.m == m) & (R.test == t) & (R.scenario == "actual")]["mean"].iloc[0] for K, m in P], color=COL[t], lw=1.8, marker=MK[t], ms=5.5, mec="white", mew=.8, label=SHORT[t])
-    a.set_xticks(range(3), [f"{K} groups\n× {m}" for K, m in P]); a.set_ylabel("Real differences detected (%)"); a.set_ylim(0); a.set_xlim(-.25, 2.25); a.legend(loc="lower right", fontsize=7); save(f, out, "Fig6_allocation"); print("figures ok")
+    a.set_xticks(range(3), [f"{K} groups\n× {m}" for K, m in P]); a.set_ylabel("Real differences detected (%)"); a.set_ylim(0, a.get_ylim()[1] * 1.05); a.set_xlim(-.25, 2.25); a.legend(loc="lower right", fontsize=7); save(f, out, "Fig6_allocation"); print("figures ok")
 if __name__ == "__main__": main()
