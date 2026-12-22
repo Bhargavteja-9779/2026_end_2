@@ -1,0 +1,7 @@
+mir-ph-11 PLS-raw   RMSEP=0.5925 R2=0.792 2.5s
+mir-ph-11 PLS-d1    RMSEP=0.6270 R2=0.767 2.3s
+mir-ph-11 Ridge     RMSEP=0.5870 R2=0.796 1.6s
+mir-ph-11 SVR       RMSEP=0.5583 R2=0.815 16.0s
+mir-ph-11 RF        RMSEP=0.6461 R2=0.752 35.4s
+mir-ph-11 LightGBM  RMSEP=0.6116 R2=0.778 8.6s
+mir-ph-11 MLP       RMSEP=0.5375 R2=0.829 10.0s

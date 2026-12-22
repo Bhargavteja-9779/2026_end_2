@@ -1,0 +1,7 @@
+milk-protein-33 PLS-raw   RMSEP=0.0924 R2=0.926 6.2s
+milk-protein-33 PLS-d1    RMSEP=0.0749 R2=0.951 6.5s
+milk-protein-33 Ridge     RMSEP=0.0720 R2=0.955 8.8s
+milk-protein-33 SVR       RMSEP=0.1205 R2=0.874 51.0s
+milk-protein-33 RF        RMSEP=0.1975 R2=0.661 281.6s
+milk-protein-33 LightGBM  RMSEP=0.1494 R2=0.806 105.3s
+milk-protein-33 MLP       RMSEP=0.1339 R2=0.845 152.8s

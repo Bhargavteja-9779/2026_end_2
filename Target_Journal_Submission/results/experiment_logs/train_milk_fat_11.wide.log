@@ -1,3 +1,7 @@
 milk-fat-11 PLS-raw   RMSEP=0.0932 R2=0.987 6.0s
 milk-fat-11 PLS-d1    RMSEP=0.0924 R2=0.987 6.4s
 milk-fat-11 Ridge     RMSEP=0.0903 R2=0.988 8.5s
+milk-fat-11 SVR       RMSEP=0.0991 R2=0.985 46.1s
+milk-fat-11 RF        RMSEP=0.2144 R2=0.930 279.9s
+milk-fat-11 LightGBM  RMSEP=0.1489 R2=0.966 115.5s
+milk-fat-11 MLP       RMSEP=0.1036 R2=0.984 239.5s

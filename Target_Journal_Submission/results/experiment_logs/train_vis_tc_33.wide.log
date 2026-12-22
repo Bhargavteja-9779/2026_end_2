@@ -1,0 +1,7 @@
+vis-tc-33 PLS-raw   RMSEP=0.3256 R2=0.934 1.2s
+vis-tc-33 PLS-d1    RMSEP=0.3623 R2=0.918 1.3s
+vis-tc-33 Ridge     RMSEP=0.3615 R2=0.919 0.5s
+vis-tc-33 SVR       RMSEP=0.3051 R2=0.942 13.5s
+vis-tc-33 RF        RMSEP=0.3598 R2=0.920 33.4s
+vis-tc-33 LightGBM  RMSEP=0.3538 R2=0.922 7.5s
+vis-tc-33 MLP       RMSEP=0.2865 R2=0.949 11.7s

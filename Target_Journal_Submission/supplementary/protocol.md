@@ -66,3 +66,8 @@ Logged after a reduced smoke test of the training code, before any full training
    leaves 85%; SVR kernel width 76%). All models except the CNN were retrained with wider grids and all virtual studies
    were rerun. The CNN grid had two values per setting, both chosen often. Group correlations from the first fits had been
    seen at this point; no test result had been.
+10. Post-hoc controls added after the main results were read (`experiments/controls.py`). Reason: false claims of sample-level
+    tests were about 14% for milk dates although the within-date correlation is near zero, so grouping cannot be the only
+    cause; and null 2 adds correlation of its own when two models differ strongly. The controls separate the effect of
+    grouping from that of the loss distribution. A t-test on per-group log MSE ratios is also examined. All of this is
+    exploratory and is labelled so in the manuscript.

@@ -1,0 +1,7 @@
+milk-lactose-11 PLS-raw   RMSEP=0.0724 R2=0.794 6.3s
+milk-lactose-11 PLS-d1    RMSEP=0.0689 R2=0.813 6.3s
+milk-lactose-11 Ridge     RMSEP=0.0688 R2=0.814 9.1s
+milk-lactose-11 SVR       RMSEP=0.1108 R2=0.517 48.6s
+milk-lactose-11 RF        RMSEP=0.1239 R2=0.396 302.7s
+milk-lactose-11 LightGBM  RMSEP=0.1153 R2=0.477 103.3s
+milk-lactose-11 MLP       RMSEP=0.1144 R2=0.485 103.4s

@@ -1,0 +1,7 @@
+milk-protein-22 PLS-raw   RMSEP=0.0924 R2=0.926 6.0s
+milk-protein-22 PLS-d1    RMSEP=0.0749 R2=0.951 6.6s
+milk-protein-22 Ridge     RMSEP=0.0720 R2=0.955 10.1s
+milk-protein-22 SVR       RMSEP=0.1200 R2=0.875 54.0s
+milk-protein-22 RF        RMSEP=0.1989 R2=0.657 279.9s
+milk-protein-22 LightGBM  RMSEP=0.1496 R2=0.806 104.6s
+milk-protein-22 MLP       RMSEP=0.1363 R2=0.839 143.2s

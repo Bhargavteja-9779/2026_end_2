@@ -1,0 +1,394 @@
+[
+ {
+  "data": "milk",
+  "target": "fat",
+  "model": "CNN",
+  "rmsep": 0.10463,
+  "r2": 0.98341
+ },
+ {
+  "data": "milk",
+  "target": "fat",
+  "model": "LightGBM",
+  "rmsep": 0.14773,
+  "r2": 0.96692
+ },
+ {
+  "data": "milk",
+  "target": "fat",
+  "model": "MLP",
+  "rmsep": 0.10457,
+  "r2": 0.98343
+ },
+ {
+  "data": "milk",
+  "target": "fat",
+  "model": "PLS-d1",
+  "rmsep": 0.09244,
+  "r2": 0.98705
+ },
+ {
+  "data": "milk",
+  "target": "fat",
+  "model": "PLS-raw",
+  "rmsep": 0.09316,
+  "r2": 0.98685
+ },
+ {
+  "data": "milk",
+  "target": "fat",
+  "model": "RF",
+  "rmsep": 0.21499,
+  "r2": 0.92997
+ },
+ {
+  "data": "milk",
+  "target": "fat",
+  "model": "Ridge",
+  "rmsep": 0.09007,
+  "r2": 0.98771
+ },
+ {
+  "data": "milk",
+  "target": "fat",
+  "model": "SVR",
+  "rmsep": 0.09884,
+  "r2": 0.9852
+ },
+ {
+  "data": "milk",
+  "target": "lactose",
+  "model": "CNN",
+  "rmsep": 0.13822,
+  "r2": 0.24839
+ },
+ {
+  "data": "milk",
+  "target": "lactose",
+  "model": "LightGBM",
+  "rmsep": 0.11479,
+  "r2": 0.48161
+ },
+ {
+  "data": "milk",
+  "target": "lactose",
+  "model": "MLP",
+  "rmsep": 0.11412,
+  "r2": 0.48762
+ },
+ {
+  "data": "milk",
+  "target": "lactose",
+  "model": "PLS-d1",
+  "rmsep": 0.06887,
+  "r2": 0.81339
+ },
+ {
+  "data": "milk",
+  "target": "lactose",
+  "model": "PLS-raw",
+  "rmsep": 0.07238,
+  "r2": 0.79393
+ },
+ {
+  "data": "milk",
+  "target": "lactose",
+  "model": "RF",
+  "rmsep": 0.12374,
+  "r2": 0.39767
+ },
+ {
+  "data": "milk",
+  "target": "lactose",
+  "model": "Ridge",
+  "rmsep": 0.06882,
+  "r2": 0.81368
+ },
+ {
+  "data": "milk",
+  "target": "lactose",
+  "model": "SVR",
+  "rmsep": 0.11088,
+  "r2": 0.51633
+ },
+ {
+  "data": "milk",
+  "target": "protein",
+  "model": "CNN",
+  "rmsep": 0.22784,
+  "r2": 0.54926
+ },
+ {
+  "data": "milk",
+  "target": "protein",
+  "model": "LightGBM",
+  "rmsep": 0.14952,
+  "r2": 0.806
+ },
+ {
+  "data": "milk",
+  "target": "protein",
+  "model": "MLP",
+  "rmsep": 0.13498,
+  "r2": 0.84189
+ },
+ {
+  "data": "milk",
+  "target": "protein",
+  "model": "PLS-d1",
+  "rmsep": 0.07489,
+  "r2": 0.95133
+ },
+ {
+  "data": "milk",
+  "target": "protein",
+  "model": "PLS-raw",
+  "rmsep": 0.09244,
+  "r2": 0.92585
+ },
+ {
+  "data": "milk",
+  "target": "protein",
+  "model": "RF",
+  "rmsep": 0.19777,
+  "r2": 0.66063
+ },
+ {
+  "data": "milk",
+  "target": "protein",
+  "model": "Ridge",
+  "rmsep": 0.07201,
+  "r2": 0.95501
+ },
+ {
+  "data": "milk",
+  "target": "protein",
+  "model": "SVR",
+  "rmsep": 0.11998,
+  "r2": 0.87508
+ },
+ {
+  "data": "mir",
+  "target": "clay",
+  "model": "CNN",
+  "rmsep": 5.39387,
+  "r2": 0.88701
+ },
+ {
+  "data": "mir",
+  "target": "clay",
+  "model": "LightGBM",
+  "rmsep": 6.48844,
+  "r2": 0.83677
+ },
+ {
+  "data": "mir",
+  "target": "clay",
+  "model": "MLP",
+  "rmsep": 5.34332,
+  "r2": 0.88928
+ },
+ {
+  "data": "mir",
+  "target": "clay",
+  "model": "PLS-d1",
+  "rmsep": 6.07181,
+  "r2": 0.8571
+ },
+ {
+  "data": "mir",
+  "target": "clay",
+  "model": "PLS-raw",
+  "rmsep": 5.74348,
+  "r2": 0.87161
+ },
+ {
+  "data": "mir",
+  "target": "clay",
+  "model": "RF",
+  "rmsep": 7.57089,
+  "r2": 0.77793
+ },
+ {
+  "data": "mir",
+  "target": "clay",
+  "model": "Ridge",
+  "rmsep": 6.06854,
+  "r2": 0.85745
+ },
+ {
+  "data": "mir",
+  "target": "clay",
+  "model": "SVR",
+  "rmsep": 5.18045,
+  "r2": 0.89596
+ },
+ {
+  "data": "mir",
+  "target": "oc",
+  "model": "CNN",
+  "rmsep": 0.13775,
+  "r2": 0.97751
+ },
+ {
+  "data": "mir",
+  "target": "oc",
+  "model": "LightGBM",
+  "rmsep": 0.19334,
+  "r2": 0.95573
+ },
+ {
+  "data": "mir",
+  "target": "oc",
+  "model": "MLP",
+  "rmsep": 0.13266,
+  "r2": 0.97916
+ },
+ {
+  "data": "mir",
+  "target": "oc",
+  "model": "PLS-d1",
+  "rmsep": 0.15225,
+  "r2": 0.97253
+ },
+ {
+  "data": "mir",
+  "target": "oc",
+  "model": "PLS-raw",
+  "rmsep": 0.15008,
+  "r2": 0.97315
+ },
+ {
+  "data": "mir",
+  "target": "oc",
+  "model": "RF",
+  "rmsep": 0.23256,
+  "r2": 0.93597
+ },
+ {
+  "data": "mir",
+  "target": "oc",
+  "model": "Ridge",
+  "rmsep": 0.15012,
+  "r2": 0.97331
+ },
+ {
+  "data": "mir",
+  "target": "oc",
+  "model": "SVR",
+  "rmsep": 0.13362,
+  "r2": 0.97879
+ },
+ {
+  "data": "mir",
+  "target": "ph",
+  "model": "CNN",
+  "rmsep": 0.50278,
+  "r2": 0.85374
+ },
+ {
+  "data": "mir",
+  "target": "ph",
+  "model": "LightGBM",
+  "rmsep": 0.58627,
+  "r2": 0.8009
+ },
+ {
+  "data": "mir",
+  "target": "ph",
+  "model": "MLP",
+  "rmsep": 0.52203,
+  "r2": 0.84228
+ },
+ {
+  "data": "mir",
+  "target": "ph",
+  "model": "PLS-d1",
+  "rmsep": 0.62536,
+  "r2": 0.77387
+ },
+ {
+  "data": "mir",
+  "target": "ph",
+  "model": "PLS-raw",
+  "rmsep": 0.58517,
+  "r2": 0.80196
+ },
+ {
+  "data": "mir",
+  "target": "ph",
+  "model": "RF",
+  "rmsep": 0.62459,
+  "r2": 0.77416
+ },
+ {
+  "data": "mir",
+  "target": "ph",
+  "model": "Ridge",
+  "rmsep": 0.57114,
+  "r2": 0.81118
+ },
+ {
+  "data": "mir",
+  "target": "ph",
+  "model": "SVR",
+  "rmsep": 0.54553,
+  "r2": 0.8278
+ },
+ {
+  "data": "vis",
+  "target": "tc",
+  "model": "CNN",
+  "rmsep": 0.2661,
+  "r2": 0.95821
+ },
+ {
+  "data": "vis",
+  "target": "tc",
+  "model": "LightGBM",
+  "rmsep": 0.34858,
+  "r2": 0.92808
+ },
+ {
+  "data": "vis",
+  "target": "tc",
+  "model": "MLP",
+  "rmsep": 0.28241,
+  "r2": 0.95298
+ },
+ {
+  "data": "vis",
+  "target": "tc",
+  "model": "PLS-d1",
+  "rmsep": 0.35571,
+  "r2": 0.92539
+ },
+ {
+  "data": "vis",
+  "target": "tc",
+  "model": "PLS-raw",
+  "rmsep": 0.32698,
+  "r2": 0.93703
+ },
+ {
+  "data": "vis",
+  "target": "tc",
+  "model": "RF",
+  "rmsep": 0.35761,
+  "r2": 0.92465
+ },
+ {
+  "data": "vis",
+  "target": "tc",
+  "model": "Ridge",
+  "rmsep": 0.35928,
+  "r2": 0.92392
+ },
+ {
+  "data": "vis",
+  "target": "tc",
+  "model": "SVR",
+  "rmsep": 0.3111,
+  "r2": 0.94305
+ }
+]

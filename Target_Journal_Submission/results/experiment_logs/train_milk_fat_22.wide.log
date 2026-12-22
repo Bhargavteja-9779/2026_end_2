@@ -1,3 +1,7 @@
 milk-fat-22 PLS-raw   RMSEP=0.0932 R2=0.987 5.8s
 milk-fat-22 PLS-d1    RMSEP=0.0924 R2=0.987 6.0s
 milk-fat-22 Ridge     RMSEP=0.0903 R2=0.988 7.9s
+milk-fat-22 SVR       RMSEP=0.0985 R2=0.985 44.8s
+milk-fat-22 RF        RMSEP=0.2142 R2=0.930 285.7s
+milk-fat-22 LightGBM  RMSEP=0.1442 R2=0.968 111.9s
+milk-fat-22 MLP       RMSEP=0.1055 R2=0.983 249.7s

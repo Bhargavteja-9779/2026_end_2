@@ -1,0 +1,7 @@
+mir-oc-33 PLS-raw   RMSEP=0.1400 R2=0.977 1.9s
+mir-oc-33 PLS-d1    RMSEP=0.1477 R2=0.974 2.0s
+mir-oc-33 Ridge     RMSEP=0.1464 R2=0.975 1.2s
+mir-oc-33 SVR       RMSEP=0.1249 R2=0.981 13.7s
+mir-oc-33 RF        RMSEP=0.2327 R2=0.936 41.2s
+mir-oc-33 LightGBM  RMSEP=0.1868 R2=0.959 8.6s
+mir-oc-33 MLP       RMSEP=0.1276 R2=0.981 12.5s

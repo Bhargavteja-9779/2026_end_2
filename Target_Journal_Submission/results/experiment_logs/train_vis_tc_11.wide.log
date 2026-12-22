@@ -1,0 +1,7 @@
+vis-tc-11 PLS-raw   RMSEP=0.3250 R2=0.940 1.3s
+vis-tc-11 PLS-d1    RMSEP=0.3531 R2=0.929 1.3s
+vis-tc-11 Ridge     RMSEP=0.3702 R2=0.922 0.5s
+vis-tc-11 SVR       RMSEP=0.3173 R2=0.943 12.0s
+vis-tc-11 RF        RMSEP=0.3565 R2=0.928 39.8s
+vis-tc-11 LightGBM  RMSEP=0.3218 R2=0.941 8.1s
+vis-tc-11 MLP       RMSEP=0.2858 R2=0.954 9.6s
