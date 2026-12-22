@@ -1,0 +1,3 @@
+milk-fat-33 PLS-raw   RMSEP=0.0932 R2=0.987 5.2s
+milk-fat-33 PLS-d1    RMSEP=0.0924 R2=0.987 6.5s
+milk-fat-33 Ridge     RMSEP=0.0896 R2=0.988 8.6s
