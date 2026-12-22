@@ -24,7 +24,7 @@ def main():
     names = [f"{d}_{t}_{s}" for d, t in TASKS for s in seeds]
     if "train" in run: pool([(f"train_{n}", ["experiments/train.py", "--data", n.split("_")[0], "--target", n.split("_")[1], "--seed", n.split("_")[2], "--out", pred] + (["--quick"] if q else [])) for n in names if not (pred / f"{n}.npz").exists()], a.workers, logs)
     if "train" in run:
-        while any((pred / f"{n}.claim").exists() for n in names): time.sleep(5)      # another worker is still training
+        while any((pred / f"{n}.claim").exists() and not (pred / f"{n}.npz").exists() for n in names): time.sleep(5)      # another worker is still training
         missing = [n for n in names if not (pred / f"{n}.npz").exists()]
         if missing: sys.exit(f"training outputs missing: {missing}")
     tasks = [(n, None) for n in names] + ([] if q else [(n, "cow") for n in names if n.startswith("milk")])

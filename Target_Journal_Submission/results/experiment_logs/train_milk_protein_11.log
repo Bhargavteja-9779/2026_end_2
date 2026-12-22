@@ -5,3 +5,4 @@ milk-protein-11 SVR       RMSEP=0.1198 R2=0.876 29.6s
 milk-protein-11 RF        RMSEP=0.1968 R2=0.664 226.9s
 milk-protein-11 LightGBM  RMSEP=0.1475 R2=0.811 141.7s
 milk-protein-11 MLP       RMSEP=0.1241 R2=0.866 125.9s
+milk-protein-11 CNN       RMSEP=0.2198 R2=0.581 1363.9s
