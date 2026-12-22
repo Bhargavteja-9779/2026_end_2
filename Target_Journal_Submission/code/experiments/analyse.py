@@ -45,5 +45,9 @@ def main():
     h["H3"] = h3; P = lambda K, x, t: tb(get(t, "actual", K, x))
     h["H4"] = {t: {"K5_m20": boot(P(5, 20, t), rng), "K10_m10": boot(P(10, 10, t), rng), "K20_m5": boot(P(20, 5, t), rng), "gain_K20m5_vs_K5m20": boot(P(20, 5, t) - P(5, 20, t), rng)} for t in ("group_t", "moderated_same")}
     h["H5"] = {d: {t: {sc: float(get(t, sc, 5, 20, m[(m.data == d) & ((m.grouping == "cow") == cow)]).rate.mean()) for sc in ("shift", "swap", "actual")} for t in SAMPLE + GROUP} for d, cow in (("mir", False), ("vis", False), ("milk", False))}
+    # Exploratory (not in the protocol): does the design effect alone predict the false-claim rate of a sample-level test?
+    from scipy import stats as ss
+    e = mm[(mm.test == "sample_t") & (mm.scenario == "shift")].merge(C[C.grouping != "cow"].groupby(["task", "pair"], as_index=False).icc.mean(), on=["task", "pair"]); e["predicted"] = 2 * ss.norm.sf(1.959964 / np.sqrt(1 + (e.m - 1) * e.icc)); e.to_csv(a.results / "design_effect_prediction.csv", index=False)
+    e5 = e[e.K >= 5]; st["exploratory_prediction"] = dict(n=len(e5), pearson=float(np.corrcoef(e5.rate, e5.predicted)[0, 1]), mean_abs_error=float((e5.rate - e5.predicted).abs().mean()), mean_error=float((e5.predicted - e5.rate).mean()))
     st["hypotheses"] = h; (a.results / "statistics.json").write_text(json.dumps(st, indent=1, default=lambda o: None)); print("ok", len(S), "rows")
 if __name__ == "__main__": main()

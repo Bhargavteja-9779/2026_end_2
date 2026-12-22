@@ -1,9 +1,19 @@
 """Train all models for one task and store per-sample predictions for unseen groups.
 python experiments/train.py --data mir --target oc --seed 11 [--quick]"""
-import argparse, json, pathlib, sys, time
+import argparse, json, os, pathlib, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 import numpy as np
 from src import models as M
+def claim(out, tag):
+    """Let several workers share one queue: False if the task is finished or a live process already holds it."""
+    out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True); f = out / f"{tag}.claim"
+    if (out / f"{tag}.npz").exists(): return None
+    try: fd = os.open(f, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        try: os.kill(int(f.read_text()), 0); return None
+        except (ProcessLookupError, ValueError): f.unlink(missing_ok=True); return claim(out, tag)
+    os.write(fd, str(os.getpid()).encode()); os.close(fd); return f
+
 def run(data, target, seed, quick, out, ntrain=6000, mingroup=20):
     if M.torch: M.torch.set_num_threads(1)
     z = np.load(ROOT / f"data/processed/{data}.npz"); y = z[f"y_{target}"]; ok = np.isfinite(y); X, y, g = z["X"][ok], y[ok], z["group"][ok]
@@ -27,4 +37,7 @@ def run(data, target, seed, quick, out, ntrain=6000, mingroup=20):
     np.savez_compressed(out / f"{data}_{target}_{seed}.npz", y=y[te], group=g[te], pred=P, models=np.array(list(sp)), **{k: v[te] for k, v in extra.items()}); (out / f"{data}_{target}_{seed}.json").write_text(json.dumps(info, indent=1))
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("--data"); p.add_argument("--target"); p.add_argument("--seed", type=int); p.add_argument("--quick", action="store_true"); p.add_argument("--out", default=str(ROOT / "data/predictions"))
-    a = p.parse_args(); run(a.data, a.target, a.seed, a.quick, a.out)
+    a = p.parse_args(); c = claim(a.out, f"{a.data}_{a.target}_{a.seed}")
+    if c is None: sys.exit(0)
+    try: run(a.data, a.target, a.seed, a.quick, a.out)
+    finally: c.unlink(missing_ok=True)

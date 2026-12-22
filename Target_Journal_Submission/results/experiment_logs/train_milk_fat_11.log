@@ -4,3 +4,4 @@ milk-fat-11 Ridge     RMSEP=0.0901 R2=0.988 4.9s
 milk-fat-11 SVR       RMSEP=0.1149 R2=0.980 23.7s
 milk-fat-11 RF        RMSEP=0.2144 R2=0.930 226.6s
 milk-fat-11 LightGBM  RMSEP=0.1445 R2=0.968 146.6s
+milk-fat-11 MLP       RMSEP=0.1036 R2=0.984 210.0s

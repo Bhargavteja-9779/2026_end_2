@@ -2,7 +2,7 @@
 python run_all.py --mode quick|full [--raw-ossl ossl.parquet --raw-milk data_table.csv] [--workers N] [--from data|train|simulate|analyse]
 quick: small training sets and few virtual studies, written to data/quick and ../results/quick; checks the pipeline only.
 full : the complete experiment. Existing outputs of a finished stage are reused; delete them to recompute."""
-import argparse, os, pathlib, subprocess, sys
+import argparse, os, pathlib, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parent
 TASKS = [("mir", "oc"), ("mir", "clay"), ("mir", "ph"), ("vis", "tc"), ("milk", "fat"), ("milk", "protein"), ("milk", "lactose")]; SEEDS = (11, 22, 33); STAGES = ["data", "train", "simulate", "analyse"]
@@ -23,6 +23,10 @@ def main():
         pool([("data", ["-m", "src.data", a.raw_ossl, a.raw_milk, ROOT / "data/processed"])], 1, logs)
     names = [f"{d}_{t}_{s}" for d, t in TASKS for s in seeds]
     if "train" in run: pool([(f"train_{n}", ["experiments/train.py", "--data", n.split("_")[0], "--target", n.split("_")[1], "--seed", n.split("_")[2], "--out", pred] + (["--quick"] if q else [])) for n in names if not (pred / f"{n}.npz").exists()], a.workers, logs)
+    if "train" in run:
+        while any((pred / f"{n}.claim").exists() for n in names): time.sleep(5)      # another worker is still training
+        missing = [n for n in names if not (pred / f"{n}.npz").exists()]
+        if missing: sys.exit(f"training outputs missing: {missing}")
     tasks = [(n, None) for n in names] + ([] if q else [(n, "cow") for n in names if n.startswith("milk")])
     if "simulate" in run:
         f = lambda st, n, g: (f"{st}_{n}{'@' + g if g else ''}", ["experiments/simulate.py", st, "--task", n, "--pred", pred, "--out", sim, "--priors", sim / "priors.json", "--B", B] + (["--group", g] if g else []))
