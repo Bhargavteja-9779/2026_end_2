@@ -17,7 +17,7 @@ def d1snv(X): return snv(savgol_filter(X, 11, 2, deriv=1, axis=1))
 PREP = dict(raw=lambda X: X, snv=snv, d1=d1snv)
 
 class PLS:
-    grid = [dict(a=a) for a in (2, 4, 6, 8, 10, 12, 15, 18, 22, 26, 30)]
+    grid = [dict(a=a) for a in (2, 4, 6, 8, 10, 12, 15, 18, 22, 26, 30, 35, 40, 50, 60)]
     def __init__(s, prep="d1", a=10, seed=0): s.prep, s.a = PREP[prep], a
     def fit(s, X, y):
         Z = s.prep(X).astype(float); s.mu, s.ym = Z.mean(0), y.mean(); s.m = PLSRegression(min(s.a, len(y) - 1), scale=False).fit(Z - s.mu, y - s.ym); return s
@@ -57,14 +57,14 @@ def _lgbm(seed, **k):
     return LGBMRegressor(n_estimators=400, learning_rate=.05, subsample=.8, subsample_freq=1, colsample_bytree=.8, random_state=seed, n_jobs=1, verbose=-1, **k)
 
 def specs(seed, quick=False):
-    """name -> (factory(params), grid). Four to nine settings each; PLS and ridge use their regularisation path."""
+    """name -> (factory(params), grid). Four to sixteen settings each; PLS and ridge use their regularisation path."""
     ep = 4 if quick else 60
     s = {"PLS-raw": (lambda **k: PLS("raw", **k), PLS.grid), "PLS-d1": (lambda **k: PLS("d1", **k), PLS.grid),
-         "Ridge": (lambda alpha: Skl(lambda: Ridge(alpha)), [dict(alpha=float(a)) for a in np.logspace(-1, 4, 9)]),
-         "SVR": (lambda C, g: Skl(lambda: SVR(C=C, gamma=g / 40, epsilon=.05), 40, seed), [dict(C=C, g=g) for C in (1, 4, 16) for g in (.1, .3, 1.)]),
-         "RF": (lambda mf: Skl(lambda: RandomForestRegressor(200, max_features=mf, min_samples_leaf=2, n_jobs=1, random_state=seed), 40, seed), [dict(mf=v) for v in (.2, .33, .5, .8)]),
-         "LightGBM": (lambda **k: Skl(lambda: _lgbm(seed, **k), 40, seed), [dict(num_leaves=l, min_child_samples=c) for l in (7, 15, 31) for c in (10, 30)]),
-         "MLP": (lambda alpha, h: Skl(lambda: MLPRegressor(hidden_layer_sizes=(h, h // 2), alpha=alpha, early_stopping=True, max_iter=200, random_state=seed), 40, seed), [dict(alpha=a, h=h) for a in (1e-3, 1e-1, 1.) for h in (64, 128)])}
+         "Ridge": (lambda alpha: Skl(lambda: Ridge(alpha)), [dict(alpha=float(a)) for a in np.logspace(-4, 4, 9)]),
+         "SVR": (lambda C, g: Skl(lambda: SVR(C=C, gamma=g / 40, epsilon=.05), 40, seed), [dict(C=C, g=g) for C in (1, 4, 16, 64) for g in (.01, .03, .1, .3)]),
+         "RF": (lambda mf: Skl(lambda: RandomForestRegressor(200, max_features=mf, min_samples_leaf=2, n_jobs=1, random_state=seed), 40, seed), [dict(mf=v) for v in (.33, .5, .8, 1.)]),
+         "LightGBM": (lambda **k: Skl(lambda: _lgbm(seed, **k), 40, seed), [dict(num_leaves=l, min_child_samples=c) for l in (3, 5, 7, 15) for c in (10, 30)]),
+         "MLP": (lambda alpha, h: Skl(lambda: MLPRegressor(hidden_layer_sizes=(h, h // 2), alpha=alpha, early_stopping=True, max_iter=200, random_state=seed), 40, seed), [dict(alpha=a, h=h) for a in (.1, 1., 10., 100.) for h in (64, 128)])}
     if torch: s["CNN"] = (lambda **k: CNN(epochs=ep, seed=seed, **k), [dict(lr=l, wd=w) for l in (5e-4, 1e-3) for w in (1e-3, 1e-1)])
     return s
 

@@ -4,17 +4,18 @@ import argparse, json, os, pathlib, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 import numpy as np
 from src import models as M
-def claim(out, tag):
+def claim(out, tag, redo=False):
     """Let several workers share one queue: False if the task is finished or a live process already holds it."""
     out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True); f = out / f"{tag}.claim"
-    if (out / f"{tag}.npz").exists(): return None
+    if (out / f"{tag}.npz").exists() and not redo: return None
     try: fd = os.open(f, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
         try: os.kill(int(f.read_text()), 0); return None
-        except (ProcessLookupError, ValueError): f.unlink(missing_ok=True); return claim(out, tag)
+        except (ProcessLookupError, ValueError): f.unlink(missing_ok=True); return claim(out, tag, redo)
     os.write(fd, str(os.getpid()).encode()); os.close(fd); return f
 
-def run(data, target, seed, quick, out, ntrain=6000, mingroup=20):
+def run(data, target, seed, quick, out, ntrain=6000, mingroup=20, keep=()):
+    """keep: models whose stored predictions are reused, not retrained."""
     if M.torch: M.torch.set_num_threads(1)
     z = np.load(ROOT / f"data/processed/{data}.npz"); y = z[f"y_{target}"]; ok = np.isfinite(y); X, y, g = z["X"][ok], y[ok], z["group"][ok]
     extra = {"cow": z["cow"][ok]} if "cow" in z else {}; rng = np.random.default_rng(seed); info = dict(data=data, target=target, seed=seed, quick=quick, torch=bool(M.torch), models={})
@@ -24,7 +25,10 @@ def run(data, target, seed, quick, out, ntrain=6000, mingroup=20):
         te = np.where(~tr & np.isin(g, np.unique(g)[n >= mingroup]))[0]; tr = np.where(tr)[0]; tr = rng.choice(tr, min(600 if quick else ntrain, len(tr)), replace=False)
         folds = [(np.sort(tr), te[:3000] if quick else te)]
     sp = M.specs(seed, quick); te = np.concatenate([b for _, b in folds]); P = np.zeros((len(te), len(sp)), "float32")
+    old = pathlib.Path(out) / f"{data}_{target}_{seed}"
+    if keep: oz, oj = np.load(f"{old}.npz"), json.loads(pathlib.Path(f"{old}.json").read_text()); assert (oz["y"] == y[te]).all() and (oz["group"] == g[te]).all()
     for j, (name, (fac, grid)) in enumerate(sp.items()):
+        if name in keep: P[:, j] = oz["pred"][:, list(oz["models"]).index(name)]; info["models"][name] = oj["models"][name]; continue
         t0 = time.time(); tt = tp = 0; ps, best = [], []
         for a, b in folds:
             assert not set(g[a]) & set(g[b]), "group leakage"
@@ -36,8 +40,8 @@ def run(data, target, seed, quick, out, ntrain=6000, mingroup=20):
     info.update(n_train=int(np.mean([len(a) for a, _ in folds])), n_test=len(te), test_groups=int(len(np.unique(g[te])))); out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out / f"{data}_{target}_{seed}.npz", y=y[te], group=g[te], pred=P, models=np.array(list(sp)), **{k: v[te] for k, v in extra.items()}); (out / f"{data}_{target}_{seed}.json").write_text(json.dumps(info, indent=1))
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(); p.add_argument("--data"); p.add_argument("--target"); p.add_argument("--seed", type=int); p.add_argument("--quick", action="store_true"); p.add_argument("--out", default=str(ROOT / "data/predictions"))
-    a = p.parse_args(); c = claim(a.out, f"{a.data}_{a.target}_{a.seed}")
+    p = argparse.ArgumentParser(); p.add_argument("--data"); p.add_argument("--target"); p.add_argument("--seed", type=int); p.add_argument("--quick", action="store_true"); p.add_argument("--keep", nargs="*", default=[]); p.add_argument("--out", default=str(ROOT / "data/predictions"))
+    a = p.parse_args(); c = claim(a.out, f"{a.data}_{a.target}_{a.seed}", bool(a.keep))
     if c is None: sys.exit(0)
-    try: run(a.data, a.target, a.seed, a.quick, a.out)
+    try: run(a.data, a.target, a.seed, a.quick, a.out, keep=a.keep)
     finally: c.unlink(missing_ok=True)

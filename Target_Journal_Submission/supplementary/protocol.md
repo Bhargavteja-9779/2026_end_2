@@ -61,3 +61,8 @@ Logged after a reduced smoke test of the training code, before any full training
 7. Pitman-Morgan test for equal error variances added as a sample-level comparator, because Fearn's 2024 tutorial
    (J. Chemometrics, e3549) recommends it over the F-test for paired predictions. Added before any virtual study was run.
 8. Milk is additionally analysed with cows as groups (predictions still from leave-one-date-out training).
+9. Tuning ranges widened. A check of the trained models, made before any false-claim or power result was read, showed
+   choices at the edge of the grid (PLS on raw spectra: 30 components in 100% of fits; MLP regularisation 98%; LightGBM
+   leaves 85%; SVR kernel width 76%). All models except the CNN were retrained with wider grids and all virtual studies
+   were rerun. The CNN grid had two values per setting, both chosen often. Group correlations from the first fits had been
+   seen at this point; no test result had been.
