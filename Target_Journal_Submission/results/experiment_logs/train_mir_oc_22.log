@@ -1,3 +1,5 @@
 mir-oc-22 PLS-raw   RMSEP=0.1496 R2=0.972 1.2s
 mir-oc-22 PLS-d1    RMSEP=0.1507 R2=0.972 1.4s
 mir-oc-22 Ridge     RMSEP=0.1488 R2=0.973 0.7s
+mir-oc-22 SVR       RMSEP=0.1276 R2=0.980 11.8s
+mir-oc-22 RF        RMSEP=0.2255 R2=0.937 37.0s
