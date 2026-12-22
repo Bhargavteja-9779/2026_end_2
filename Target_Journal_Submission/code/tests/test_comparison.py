@@ -1,0 +1,34 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import numpy as np, pytest
+from scipy import stats
+from src import comparison as c
+def sim(B, K, m, rho, rng, mu=0.0): return mu + np.sqrt(rho) * rng.normal(size=(B, K, 1)) + np.sqrt(1 - rho) * rng.normal(size=(B, K, m))
+def rate(p): return (p < 0.05).mean()
+def test_sample_t_matches_scipy():
+    D = sim(5, 4, 6, .2, np.random.default_rng(0)); assert np.allclose(c.sample_t(D), stats.ttest_1samp(D.reshape(5, -1), 0, axis=1).pvalue)
+def test_group_t_matches_scipy():
+    D = sim(5, 4, 6, .2, np.random.default_rng(1)); assert np.allclose(c.group_t(D), stats.ttest_1samp(D.mean(2), 0, axis=1).pvalue)
+def test_f_test_reference():
+    r = np.random.default_rng(2); a, b = r.chisquare(1, (3, 4, 5)), r.chisquare(1, (3, 4, 5)); q = a.mean((1, 2)) / b.mean((1, 2))
+    assert np.allclose(c.f_test(a, b), 2 * np.minimum(stats.f.sf(q, 20, 20), stats.f.cdf(q, 20, 20)))
+def test_nominal_when_independent():
+    r = np.random.default_rng(3); D = sim(6000, 5, 10, 0, r)
+    for p in (c.sample_t(D), c.sample_signflip(D, r), c.sample_wilcoxon(D), c.group_t(D)): assert abs(rate(p) - .05) < .015
+def test_clustering_breaks_sample_but_not_group():
+    D = sim(6000, 5, 20, .3, np.random.default_rng(4)); assert rate(c.sample_t(D)) > .3; assert abs(rate(c.group_t(D)) - .05) < .012
+def test_prior_recovers_known_scaled_f():
+    r = np.random.default_rng(5); d0, ratio, K, m = 8., .4, 5, 40; ref = []
+    for _ in range(300):
+        v = ratio * d0 / r.chisquare(d0, (200, 1, 1)); e = r.normal(size=(200, K, m)); e -= e.mean(2, keepdims=True)
+        ref.append(np.sqrt(v) * r.normal(size=(200, K, 1)) + e)
+    p = c.fit_prior(ref); assert abs(p["d0"] - d0) < 1.5; assert abs(p["ratio"] - ratio) < .05
+def test_moderated_nominal_and_more_powerful():
+    r = np.random.default_rng(6); pr = c.fit_prior([sim(4000, 3, 10, .3, r)]); D = sim(8000, 3, 10, .3, r); E = sim(8000, 3, 10, .3, r, .9)
+    assert abs(rate(c.moderated_t(D, pr)) - .05) < .015; assert rate(c.moderated_t(E, pr)) > rate(c.group_t(E)) + .1
+def test_moderated_reduces_to_group_t():
+    D = sim(10, 4, 6, .2, np.random.default_rng(7)); assert np.allclose(c.moderated_t(D, dict(ratio=1., d0=1e-9)), c.group_t(D))
+def test_draw_stays_in_group():
+    size = np.array([3, 7, 5]); start = np.array([0, 3, 10]); i = c.draw(start, size, 500, 4, 6, np.random.default_rng(8)); lab = np.repeat([0, 1, 2], size)[i]
+    assert (lab == lab[:, :, :1]).all() and i.max() < 15
+def test_icc():
+    r = np.random.default_rng(9); g = np.repeat(np.arange(800), 10); assert abs(c.icc(np.sqrt(.3) * r.normal(size=800)[g] + np.sqrt(.7) * r.normal(size=8000), g)[0] - .3) < .03

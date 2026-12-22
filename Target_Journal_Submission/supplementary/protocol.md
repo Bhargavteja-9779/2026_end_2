@@ -48,4 +48,13 @@ A hypothesis that fails will be reported as failed. Unit of inference for summar
 intervals by bootstrap over targets and pairs. Any deviation is logged below with its reason.
 
 ## Deviations
-None yet.
+Logged after a reduced smoke test of the training code, before any full training run and before any virtual study:
+1. Virtual studies draw groups, and samples within groups, with replacement, so that the reference set acts exactly as the
+   population and delta_true is known without a finite-population correction.
+2. The shifted null (delta = delta_true) is only defined for tests on the mean difference. A second null is added that is
+   valid for every test, including Wilcoxon and the F-test: the labels A and B are swapped at random for whole groups, so
+   the two models are exchangeable while within-group correlation is preserved. Both nulls are reported.
+3. Milk has 23 dates, too few for a 50/50 split. Its predictions come from leave-one-date-out training with nested tuning.
+4. The prior of the moderated test is fitted by moment matching to virtual studies from the other targets.
+5. PLS appears twice (raw spectra; first derivative + SNV), giving 8 models and 28 pairs per task.
+6. Tuning uses at most 1500 training samples (700 for milk); PLS uses all of them. Final fits use up to 6000 samples.
