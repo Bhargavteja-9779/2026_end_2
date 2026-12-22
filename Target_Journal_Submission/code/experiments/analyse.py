@@ -64,6 +64,10 @@ def main():
     c5 = ct["confirm"].get("K5_m20")
     if c5: ct["criteria"] = dict(C1=c5["logratio_shift|group_logratio"][0] <= .075, C2=c5["gain_logratio"][0] > 0, C3=c5["shift|sample_t"][0] > .15)
     st["controls"] = ct
+    if list(__import__("pathlib").Path(a.sim).glob("review_*")):
+        V = read(a.sim, "review", ".csv.gz"); V["task"] = V.data + "_" + V.target; V["confirm"] = V.target.isin(["cec", "nitrogen", "urea"]); V["set"] = np.where(V.grouping == "cow", "milk (cows)", V.data); V = V.groupby(["confirm", "set", "task", "pair", "cond", "test", "K"], as_index=False).rate.mean(); V.to_csv(a.results / "review_results.csv.gz", index=False)
+        V.groupby(["confirm", "set", "cond", "test", "K"], as_index=False).rate.mean().to_csv(tab / "review_by_dataset.csv", index=False); z = V[(~V.confirm) & (V.set != "milk (cows)")]; st["review"] = {f"{cd}_K{K}": {t: boot(tb(g), rng) for t, g in w.groupby("test")} for (cd, K), w in z[z.cond.isin(["equal_mse", "distinct", "uneven_cr"])].groupby(["cond", "K"])}
+        w = V[V.set == "milk (cows)"]; st["wrong_level"] = {f"{c_}_K{K}": float(g.rate.mean()) for (c_, K), g in w[w.cond.isin(["wrong_level", "right_level"])].groupby(["cond", "K"])}
     if list(__import__("pathlib").Path(a.sim).glob("sensitivity_*")):
         V = read(a.sim, "sensitivity", ".csv.gz"); V["task"] = V.data + "_" + V.target; V["set"] = np.where(V.grouping == "cow", "milk (cows)", V.data); V.to_csv(a.results / "sensitivity_results.csv.gz", index=False)
         V = V.groupby(["cond", "K", "test", "set", "task", "pair"], as_index=False)[["rate", "rate01"]].mean(); V.groupby(["cond", "K", "test", "set"], as_index=False)[["rate", "rate01"]].mean().to_csv(tab / "sensitivity_by_dataset.csv", index=False)

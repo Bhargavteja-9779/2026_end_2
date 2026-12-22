@@ -83,3 +83,12 @@ pairs, properties and seeds:
 The same spectra and projects are used as before, so this confirms transfer to new properties, not to new laboratories.
 The log ratio has its own target: the typical proportional difference per group, not the mean difference in squared error.
 How often the two targets disagree in sign is reported.
+
+## Further additions after the main results (exploratory)
+11. Sensitivity checks (`experiments/sensitivity.py`): very small and unequal groups, distinct samples, absolute errors, families
+    of comparisons.
+12. Checks prompted by internal review (`experiments/review_checks.py`, `seed_ranking.py`, `pls_components.py`): equal mean squared
+    errors, distinct groups, cluster-robust and mixed-model tests, wrong grouping variable, stability over training seeds, PLS
+    component limit. The equal-error check showed that the log-ratio test can report a difference when mean squared errors are
+    equal. The recommendation was changed because of this result.
+13. The sample-weighted true difference named under "Estimand" was computed late, during the review rounds.

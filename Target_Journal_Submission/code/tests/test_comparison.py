@@ -45,3 +45,9 @@ def test_user_tool_matches_reference_code():
 
 def test_log_ratio_level_under_grouped_null():
     r = np.random.default_rng(5); n, K, m = 20000, 5, 10; s = np.exp(.5 * r.normal(size=(2, n, K, 1))); e = (s * r.normal(size=(2, n, K, m))) ** 2; q = np.log(e[0].mean(2) / e[1].mean(2)); p = c.group_t(q[:, :, None]); assert .04 < (p < .05).mean() < .06
+
+def test_equivalences_stated_in_the_paper():
+    r = np.random.default_rng(7); K, m = 6, 9; D = r.normal(size=(4, K, m)) + r.normal(size=(4, K, 1)); s = D.sum(2); mu = D.mean((1, 2)); N = K * m
+    v = K / (K - 1) * ((s - m * mu[:, None]) ** 2).sum(1) / N ** 2; assert np.allclose(c._t_p(mu, v, K - 1), c.group_t(D))        # cluster-robust = t on group means
+    a, b = np.abs(r.normal(size=(2, 40))); y = np.stack([a, b], 1); g = y.mean(); ssm = 40 * ((y.mean(0) - g) ** 2).sum(); e = y - y.mean(0) - y.mean(1, keepdims=True) + g
+    F = ssm / ((e ** 2).sum() / 39); assert np.isclose(stats.f.sf(F, 1, 39), stats.ttest_rel(a, b).pvalue)                           # two-way ANOVA = paired t

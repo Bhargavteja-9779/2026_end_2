@@ -1,0 +1,397 @@
+confirm,set,cond,test,K,rate
+False,milk,distinct,group_logratio,3,0.04439484126984127
+False,milk,distinct,group_logratio,5,0.0399047619047619
+False,milk,distinct,group_logratio,10,0.03361309523809524
+False,milk,distinct,group_logratio,20,0.01695436507936508
+False,milk,distinct,group_t,3,0.05207539682539682
+False,milk,distinct,group_t,5,0.05536507936507937
+False,milk,distinct,group_t,10,0.04746230158730159
+False,milk,distinct,group_t,20,0.02934126984126984
+False,milk,distinct,sample_t,3,0.14485515873015875
+False,milk,distinct,sample_t,5,0.1339484126984127
+False,milk,distinct,sample_t,10,0.1076765873015873
+False,milk,distinct,sample_t,20,0.07207936507936508
+False,milk,equal_mse,abs_t,3,0.1470456349206349
+False,milk,equal_mse,abs_t,5,0.15921428571428572
+False,milk,equal_mse,abs_t,10,0.18078769841269843
+False,milk,equal_mse,abs_t,20,0.21601587301587302
+False,milk,equal_mse,f_test,3,0.1134047619047619
+False,milk,equal_mse,f_test,5,0.12489880952380952
+False,milk,equal_mse,f_test,10,0.13807142857142857
+False,milk,equal_mse,f_test,20,0.1539265873015873
+False,milk,equal_mse,group_logratio,3,0.04999007936507936
+False,milk,equal_mse,group_logratio,5,0.056523809523809525
+False,milk,equal_mse,group_logratio,10,0.07057142857142858
+False,milk,equal_mse,group_logratio,20,0.09757539682539683
+False,milk,equal_mse,group_t,3,0.04110515873015873
+False,milk,equal_mse,group_t,5,0.04601388888888889
+False,milk,equal_mse,group_t,10,0.05554960317460317
+False,milk,equal_mse,group_t,20,0.06244246031746032
+False,milk,equal_mse,pitman,3,0.21010714285714288
+False,milk,equal_mse,pitman,5,0.2248829365079365
+False,milk,equal_mse,pitman,10,0.24075396825396825
+False,milk,equal_mse,pitman,20,0.258359126984127
+False,milk,equal_mse,sample_t,3,0.1307579365079365
+False,milk,equal_mse,sample_t,5,0.13634722222222223
+False,milk,equal_mse,sample_t,10,0.14059722222222223
+False,milk,equal_mse,sample_t,20,0.14535714285714288
+False,milk,equal_mse,sample_wilcoxon,3,0.14896031746031746
+False,milk,equal_mse,sample_wilcoxon,5,0.16484722222222223
+False,milk,equal_mse,sample_wilcoxon,10,0.19618253968253968
+False,milk,equal_mse,sample_wilcoxon,20,0.23721230158730158
+False,milk,right_level,group_logratio,3,0.04599603174603174
+False,milk,right_level,group_logratio,5,0.047075396825396826
+False,milk,right_level,group_logratio,10,0.04828174603174604
+False,milk,right_level,group_logratio,20,0.050097222222222224
+False,milk,uneven_cr,cluster_robust,3,0.07583531746031746
+False,milk,uneven_cr,cluster_robust,5,0.08132738095238096
+False,milk,uneven_cr,cluster_robust,10,0.07578571428571428
+False,milk,uneven_cr,cluster_robust,20,0.0679563492063492
+False,milk,uneven_cr,group_t,3,0.054271825396825395
+False,milk,uneven_cr,group_t,5,0.061172619047619045
+False,milk,uneven_cr,group_t,10,0.06458531746031745
+False,milk,uneven_cr,group_t,20,0.0628670634920635
+False,milk,uneven_cr,mixed_model,3,0.008898809523809524
+False,milk,uneven_cr,mixed_model,5,0.03382142857142857
+False,milk,uneven_cr,mixed_model,10,0.05481944444444445
+False,milk,uneven_cr,mixed_model,20,0.060476190476190475
+False,milk,wrong_level,group_logratio,3,0.05000198412698413
+False,milk,wrong_level,group_logratio,5,0.04609722222222222
+False,milk,wrong_level,group_logratio,10,0.038432539682539686
+False,milk,wrong_level,group_logratio,20,0.026765873015873017
+False,milk (cows),distinct,group_logratio,3,0.04439880952380952
+False,milk (cows),distinct,group_logratio,5,0.042801587301587306
+False,milk (cows),distinct,group_logratio,10,0.03531150793650793
+False,milk (cows),distinct,group_logratio,20,0.020873015873015873
+False,milk (cows),distinct,group_t,3,0.08683928571428572
+False,milk (cows),distinct,group_t,5,0.09401190476190477
+False,milk (cows),distinct,group_t,10,0.07542261904761904
+False,milk (cows),distinct,group_t,20,0.04601587301587301
+False,milk (cows),distinct,sample_t,3,0.32920436507936507
+False,milk (cows),distinct,sample_t,5,0.30967063492063496
+False,milk (cows),distinct,sample_t,10,0.2745515873015873
+False,milk (cows),distinct,sample_t,20,0.20892658730158728
+False,milk (cows),equal_mse,abs_t,3,0.254593253968254
+False,milk (cows),equal_mse,abs_t,5,0.2636924603174603
+False,milk (cows),equal_mse,abs_t,10,0.2829503968253968
+False,milk (cows),equal_mse,abs_t,20,0.31414484126984127
+False,milk (cows),equal_mse,f_test,3,0.17866071428571428
+False,milk (cows),equal_mse,f_test,5,0.19377380952380954
+False,milk (cows),equal_mse,f_test,10,0.21257142857142858
+False,milk (cows),equal_mse,f_test,20,0.2252380952380952
+False,milk (cows),equal_mse,group_logratio,3,0.05109126984126985
+False,milk (cows),equal_mse,group_logratio,5,0.05906150793650794
+False,milk (cows),equal_mse,group_logratio,10,0.07907142857142857
+False,milk (cows),equal_mse,group_logratio,20,0.11476785714285713
+False,milk (cows),equal_mse,group_t,3,0.037507936507936504
+False,milk (cows),equal_mse,group_t,5,0.04211507936507936
+False,milk (cows),equal_mse,group_t,10,0.0564781746031746
+False,milk (cows),equal_mse,group_t,20,0.06664087301587301
+False,milk (cows),equal_mse,pitman,3,0.2968313492063492
+False,milk (cows),equal_mse,pitman,5,0.31179563492063495
+False,milk (cows),equal_mse,pitman,10,0.33662896825396826
+False,milk (cows),equal_mse,pitman,20,0.3536031746031746
+False,milk (cows),equal_mse,sample_t,3,0.23846031746031748
+False,milk (cows),equal_mse,sample_t,5,0.2449603174603175
+False,milk (cows),equal_mse,sample_t,10,0.246625
+False,milk (cows),equal_mse,sample_t,20,0.24411309523809527
+False,milk (cows),equal_mse,sample_wilcoxon,3,0.2580515873015873
+False,milk (cows),equal_mse,sample_wilcoxon,5,0.2729940476190476
+False,milk (cows),equal_mse,sample_wilcoxon,10,0.30224007936507935
+False,milk (cows),equal_mse,sample_wilcoxon,20,0.3422420634920635
+False,milk (cows),right_level,group_logratio,3,0.04755357142857143
+False,milk (cows),right_level,group_logratio,5,0.04831150793650794
+False,milk (cows),right_level,group_logratio,10,0.050418650793650786
+False,milk (cows),right_level,group_logratio,20,0.05104563492063492
+False,milk (cows),uneven_cr,cluster_robust,3,0.11457142857142857
+False,milk (cows),uneven_cr,cluster_robust,5,0.12551388888888887
+False,milk (cows),uneven_cr,cluster_robust,10,0.11783531746031746
+False,milk (cows),uneven_cr,cluster_robust,20,0.09753571428571428
+False,milk (cows),uneven_cr,group_t,3,0.0873670634920635
+False,milk (cows),uneven_cr,group_t,5,0.10021825396825397
+False,milk (cows),uneven_cr,group_t,10,0.09869047619047618
+False,milk (cows),uneven_cr,group_t,20,0.08425198412698413
+False,milk (cows),uneven_cr,mixed_model,3,0.04978769841269841
+False,milk (cows),uneven_cr,mixed_model,5,0.08913095238095238
+False,milk (cows),uneven_cr,mixed_model,10,0.0998015873015873
+False,milk (cows),uneven_cr,mixed_model,20,0.08845238095238095
+False,milk (cows),wrong_level,group_logratio,3,0.07875793650793651
+False,milk (cows),wrong_level,group_logratio,5,0.07459920634920636
+False,milk (cows),wrong_level,group_logratio,10,0.06807936507936507
+False,milk (cows),wrong_level,group_logratio,20,0.05462103174603175
+False,mir,distinct,group_logratio,3,0.04484920634920635
+False,mir,distinct,group_logratio,5,0.04518055555555556
+False,mir,distinct,group_logratio,10,0.04643452380952381
+False,mir,distinct,group_logratio,20,0.04644246031746032
+False,mir,distinct,group_t,3,0.0695436507936508
+False,mir,distinct,group_t,5,0.08470039682539683
+False,mir,distinct,group_t,10,0.09579365079365079
+False,mir,distinct,group_t,20,0.10501388888888889
+False,mir,distinct,sample_t,3,0.3596765873015873
+False,mir,distinct,sample_t,5,0.3543948412698413
+False,mir,distinct,sample_t,10,0.3526011904761905
+False,mir,distinct,sample_t,20,0.3542896825396825
+False,mir,equal_mse,abs_t,3,0.35738690476190477
+False,mir,equal_mse,abs_t,5,0.3778888888888889
+False,mir,equal_mse,abs_t,10,0.41352579365079367
+False,mir,equal_mse,abs_t,20,0.4565654761904762
+False,mir,equal_mse,f_test,3,0.27156547619047616
+False,mir,equal_mse,f_test,5,0.2968650793650794
+False,mir,equal_mse,f_test,10,0.3351507936507937
+False,mir,equal_mse,f_test,20,0.36791865079365077
+False,mir,equal_mse,group_logratio,3,0.05419246031746031
+False,mir,equal_mse,group_logratio,5,0.07272420634920634
+False,mir,equal_mse,group_logratio,10,0.11812698412698412
+False,mir,equal_mse,group_logratio,20,0.18296825396825397
+False,mir,equal_mse,group_t,3,0.030936507936507936
+False,mir,equal_mse,group_t,5,0.03986904761904762
+False,mir,equal_mse,group_t,10,0.0675218253968254
+False,mir,equal_mse,group_t,20,0.09068253968253967
+False,mir,equal_mse,pitman,3,0.4312460317460317
+False,mir,equal_mse,pitman,5,0.4624761904761905
+False,mir,equal_mse,pitman,10,0.5028492063492064
+False,mir,equal_mse,pitman,20,0.5343551587301587
+False,mir,equal_mse,sample_t,3,0.32398015873015873
+False,mir,equal_mse,sample_t,5,0.332172619047619
+False,mir,equal_mse,sample_t,10,0.3460634920634921
+False,mir,equal_mse,sample_t,20,0.3521289682539682
+False,mir,equal_mse,sample_wilcoxon,3,0.35621230158730155
+False,mir,equal_mse,sample_wilcoxon,5,0.3812718253968254
+False,mir,equal_mse,sample_wilcoxon,10,0.42857142857142855
+False,mir,equal_mse,sample_wilcoxon,20,0.48730753968253965
+False,mir,uneven_cr,cluster_robust,3,0.09122619047619047
+False,mir,uneven_cr,cluster_robust,5,0.1054265873015873
+False,mir,uneven_cr,cluster_robust,10,0.10852380952380952
+False,mir,uneven_cr,cluster_robust,20,0.11238492063492063
+False,mir,uneven_cr,group_t,3,0.06702976190476191
+False,mir,uneven_cr,group_t,5,0.08436309523809524
+False,mir,uneven_cr,group_t,10,0.09547420634920634
+False,mir,uneven_cr,group_t,20,0.10395238095238095
+False,mir,uneven_cr,mixed_model,3,0.0357281746031746
+False,mir,uneven_cr,mixed_model,5,0.0738154761904762
+False,mir,uneven_cr,mixed_model,10,0.09675595238095237
+False,mir,uneven_cr,mixed_model,20,0.10838492063492063
+False,vis,distinct,group_logratio,3,0.04533333333333334
+False,vis,distinct,group_logratio,5,0.044833333333333336
+False,vis,distinct,group_logratio,10,0.04076190476190476
+False,vis,distinct,group_logratio,20,0.0315952380952381
+False,vis,distinct,group_t,3,0.05304166666666667
+False,vis,distinct,group_t,5,0.0663452380952381
+False,vis,distinct,group_t,10,0.07044642857142856
+False,vis,distinct,group_t,20,0.05211309523809524
+False,vis,distinct,sample_t,3,0.1860952380952381
+False,vis,distinct,sample_t,5,0.1829047619047619
+False,vis,distinct,sample_t,10,0.1712440476190476
+False,vis,distinct,sample_t,20,0.13208333333333333
+False,vis,equal_mse,abs_t,3,0.15335714285714283
+False,vis,equal_mse,abs_t,5,0.16703571428571426
+False,vis,equal_mse,abs_t,10,0.19323214285714285
+False,vis,equal_mse,abs_t,20,0.24326785714285717
+False,vis,equal_mse,f_test,3,0.10536904761904763
+False,vis,equal_mse,f_test,5,0.12275
+False,vis,equal_mse,f_test,10,0.1344047619047619
+False,vis,equal_mse,f_test,20,0.14823214285714287
+False,vis,equal_mse,group_logratio,3,0.0479047619047619
+False,vis,equal_mse,group_logratio,5,0.051351190476190474
+False,vis,equal_mse,group_logratio,10,0.0609702380952381
+False,vis,equal_mse,group_logratio,20,0.07038095238095239
+False,vis,equal_mse,group_t,3,0.03446428571428571
+False,vis,equal_mse,group_t,5,0.03588095238095238
+False,vis,equal_mse,group_t,10,0.04543452380952381
+False,vis,equal_mse,group_t,20,0.05182738095238095
+False,vis,equal_mse,pitman,3,0.24325
+False,vis,equal_mse,pitman,5,0.26986309523809526
+False,vis,equal_mse,pitman,10,0.28774404761904765
+False,vis,equal_mse,pitman,20,0.305422619047619
+False,vis,equal_mse,sample_t,3,0.12393452380952381
+False,vis,equal_mse,sample_t,5,0.13377380952380952
+False,vis,equal_mse,sample_t,10,0.13974404761904763
+False,vis,equal_mse,sample_t,20,0.1464642857142857
+False,vis,equal_mse,sample_wilcoxon,3,0.1544345238095238
+False,vis,equal_mse,sample_wilcoxon,5,0.17445833333333333
+False,vis,equal_mse,sample_wilcoxon,10,0.21951190476190477
+False,vis,equal_mse,sample_wilcoxon,20,0.2974404761904762
+False,vis,uneven_cr,cluster_robust,3,0.0778154761904762
+False,vis,uneven_cr,cluster_robust,5,0.08891071428571429
+False,vis,uneven_cr,cluster_robust,10,0.09473214285714285
+False,vis,uneven_cr,cluster_robust,20,0.09236904761904763
+False,vis,uneven_cr,group_t,3,0.05536309523809524
+False,vis,uneven_cr,group_t,5,0.06907142857142858
+False,vis,uneven_cr,group_t,10,0.0798154761904762
+False,vis,uneven_cr,group_t,20,0.0804107142857143
+False,vis,uneven_cr,mixed_model,3,0.007238095238095238
+False,vis,uneven_cr,mixed_model,5,0.03933333333333333
+False,vis,uneven_cr,mixed_model,10,0.07108928571428572
+False,vis,uneven_cr,mixed_model,20,0.08232738095238094
+True,milk,distinct,group_logratio,3,0.0384047619047619
+True,milk,distinct,group_logratio,5,0.036297619047619044
+True,milk,distinct,group_logratio,10,0.02961309523809524
+True,milk,distinct,group_logratio,20,0.009166666666666667
+True,milk,distinct,group_t,3,0.0409047619047619
+True,milk,distinct,group_t,5,0.03838690476190476
+True,milk,distinct,group_t,10,0.03005952380952381
+True,milk,distinct,group_t,20,0.01044642857142857
+True,milk,distinct,sample_t,3,0.16192857142857142
+True,milk,distinct,sample_t,5,0.14704166666666668
+True,milk,distinct,sample_t,10,0.11805952380952381
+True,milk,distinct,sample_t,20,0.059952380952380945
+True,milk,equal_mse,abs_t,3,0.16802380952380952
+True,milk,equal_mse,abs_t,5,0.17059523809523808
+True,milk,equal_mse,abs_t,10,0.17270833333333332
+True,milk,equal_mse,abs_t,20,0.18025595238095238
+True,milk,equal_mse,f_test,3,0.008142857142857143
+True,milk,equal_mse,f_test,5,0.007011904761904762
+True,milk,equal_mse,f_test,10,0.005166666666666667
+True,milk,equal_mse,f_test,20,0.004922619047619048
+True,milk,equal_mse,group_logratio,3,0.04248214285714286
+True,milk,equal_mse,group_logratio,5,0.043541666666666666
+True,milk,equal_mse,group_logratio,10,0.04570833333333334
+True,milk,equal_mse,group_logratio,20,0.04945833333333333
+True,milk,equal_mse,group_t,3,0.044071428571428574
+True,milk,equal_mse,group_t,5,0.04595238095238095
+True,milk,equal_mse,group_t,10,0.046351190476190476
+True,milk,equal_mse,group_t,20,0.04863095238095238
+True,milk,equal_mse,pitman,3,0.15184523809523812
+True,milk,equal_mse,pitman,5,0.15476785714285715
+True,milk,equal_mse,pitman,10,0.1458095238095238
+True,milk,equal_mse,pitman,20,0.14797619047619048
+True,milk,equal_mse,sample_t,3,0.16378571428571428
+True,milk,equal_mse,sample_t,5,0.1634404761904762
+True,milk,equal_mse,sample_t,10,0.1571845238095238
+True,milk,equal_mse,sample_t,20,0.15877380952380954
+True,milk,equal_mse,sample_wilcoxon,3,0.1710297619047619
+True,milk,equal_mse,sample_wilcoxon,5,0.17407142857142857
+True,milk,equal_mse,sample_wilcoxon,10,0.17677380952380953
+True,milk,equal_mse,sample_wilcoxon,20,0.19003571428571428
+True,milk,right_level,group_logratio,3,0.04264880952380952
+True,milk,right_level,group_logratio,5,0.044226190476190474
+True,milk,right_level,group_logratio,10,0.046297619047619046
+True,milk,right_level,group_logratio,20,0.04826785714285714
+True,milk,uneven_cr,cluster_robust,3,0.06410714285714285
+True,milk,uneven_cr,cluster_robust,5,0.0665
+True,milk,uneven_cr,cluster_robust,10,0.059505952380952375
+True,milk,uneven_cr,cluster_robust,20,0.056089285714285717
+True,milk,uneven_cr,group_t,3,0.042732142857142864
+True,milk,uneven_cr,group_t,5,0.04416071428571428
+True,milk,uneven_cr,group_t,10,0.04581547619047619
+True,milk,uneven_cr,group_t,20,0.04757142857142858
+True,milk,uneven_cr,mixed_model,3,0.002630952380952381
+True,milk,uneven_cr,mixed_model,5,0.024553571428571428
+True,milk,uneven_cr,mixed_model,10,0.04366071428571429
+True,milk,uneven_cr,mixed_model,20,0.05055952380952381
+True,milk,wrong_level,group_logratio,3,0.052797619047619045
+True,milk,wrong_level,group_logratio,5,0.05276190476190477
+True,milk,wrong_level,group_logratio,10,0.048541666666666664
+True,milk,wrong_level,group_logratio,20,0.03733928571428572
+True,milk (cows),distinct,group_logratio,3,0.041273809523809525
+True,milk (cows),distinct,group_logratio,5,0.040910714285714286
+True,milk (cows),distinct,group_logratio,10,0.03511904761904762
+True,milk (cows),distinct,group_logratio,20,0.021017857142857144
+True,milk (cows),distinct,group_t,3,0.037547619047619045
+True,milk (cows),distinct,group_t,5,0.03667857142857143
+True,milk (cows),distinct,group_t,10,0.03244642857142857
+True,milk (cows),distinct,group_t,20,0.02172619047619048
+True,milk (cows),distinct,sample_t,3,0.19077976190476192
+True,milk (cows),distinct,sample_t,5,0.1830297619047619
+True,milk (cows),distinct,sample_t,10,0.16377380952380952
+True,milk (cows),distinct,sample_t,20,0.12516666666666668
+True,milk (cows),equal_mse,abs_t,3,0.19785119047619046
+True,milk (cows),equal_mse,abs_t,5,0.20336309523809523
+True,milk (cows),equal_mse,abs_t,10,0.21000595238095238
+True,milk (cows),equal_mse,abs_t,20,0.21464880952380952
+True,milk (cows),equal_mse,f_test,3,0.012916666666666668
+True,milk (cows),equal_mse,f_test,5,0.013351190476190477
+True,milk (cows),equal_mse,f_test,10,0.015029761904761905
+True,milk (cows),equal_mse,f_test,20,0.012720238095238095
+True,milk (cows),equal_mse,group_logratio,3,0.044226190476190474
+True,milk (cows),equal_mse,group_logratio,5,0.048553571428571425
+True,milk (cows),equal_mse,group_logratio,10,0.05547023809523809
+True,milk (cows),equal_mse,group_logratio,20,0.06295238095238095
+True,milk (cows),equal_mse,group_t,3,0.04089285714285714
+True,milk (cows),equal_mse,group_t,5,0.0440297619047619
+True,milk (cows),equal_mse,group_t,10,0.05049404761904762
+True,milk (cows),equal_mse,group_t,20,0.05113690476190476
+True,milk (cows),equal_mse,pitman,3,0.20161904761904761
+True,milk (cows),equal_mse,pitman,5,0.20971428571428571
+True,milk (cows),equal_mse,pitman,10,0.21576785714285715
+True,milk (cows),equal_mse,pitman,20,0.2156607142857143
+True,milk (cows),equal_mse,sample_t,3,0.2011011904761905
+True,milk (cows),equal_mse,sample_t,5,0.2070595238095238
+True,milk (cows),equal_mse,sample_t,10,0.21077976190476191
+True,milk (cows),equal_mse,sample_t,20,0.20680357142857142
+True,milk (cows),equal_mse,sample_wilcoxon,3,0.1975595238095238
+True,milk (cows),equal_mse,sample_wilcoxon,5,0.20348809523809525
+True,milk (cows),equal_mse,sample_wilcoxon,10,0.21272023809523807
+True,milk (cows),equal_mse,sample_wilcoxon,20,0.2287857142857143
+True,milk (cows),right_level,group_logratio,3,0.04405952380952381
+True,milk (cows),right_level,group_logratio,5,0.0469047619047619
+True,milk (cows),right_level,group_logratio,10,0.05144642857142857
+True,milk (cows),right_level,group_logratio,20,0.050386904761904765
+True,milk (cows),uneven_cr,cluster_robust,3,0.059696428571428574
+True,milk (cows),uneven_cr,cluster_robust,5,0.060738095238095244
+True,milk (cows),uneven_cr,cluster_robust,10,0.059321428571428574
+True,milk (cows),uneven_cr,cluster_robust,20,0.05466666666666666
+True,milk (cows),uneven_cr,group_t,3,0.039107142857142854
+True,milk (cows),uneven_cr,group_t,5,0.040607142857142856
+True,milk (cows),uneven_cr,group_t,10,0.04598809523809524
+True,milk (cows),uneven_cr,group_t,20,0.04794047619047619
+True,milk (cows),uneven_cr,mixed_model,3,0.0023809523809523807
+True,milk (cows),uneven_cr,mixed_model,5,0.022226190476190476
+True,milk (cows),uneven_cr,mixed_model,10,0.04592261904761905
+True,milk (cows),uneven_cr,mixed_model,20,0.05117261904761905
+True,milk (cows),wrong_level,group_logratio,3,0.05096428571428572
+True,milk (cows),wrong_level,group_logratio,5,0.046672619047619046
+True,milk (cows),wrong_level,group_logratio,10,0.04094642857142857
+True,milk (cows),wrong_level,group_logratio,20,0.030273809523809526
+True,mir,distinct,group_logratio,3,0.04505357142857143
+True,mir,distinct,group_logratio,5,0.047005952380952384
+True,mir,distinct,group_logratio,10,0.046375
+True,mir,distinct,group_logratio,20,0.045663690476190476
+True,mir,distinct,group_t,3,0.0830952380952381
+True,mir,distinct,group_t,5,0.10213690476190476
+True,mir,distinct,group_t,10,0.10955952380952381
+True,mir,distinct,group_t,20,0.10897619047619048
+True,mir,distinct,sample_t,3,0.35642261904761907
+True,mir,distinct,sample_t,5,0.3431577380952381
+True,mir,distinct,sample_t,10,0.3332380952380953
+True,mir,distinct,sample_t,20,0.3363035714285714
+True,mir,equal_mse,abs_t,3,0.30139880952380954
+True,mir,equal_mse,abs_t,5,0.30811607142857145
+True,mir,equal_mse,abs_t,10,0.3282946428571428
+True,mir,equal_mse,abs_t,20,0.3615982142857143
+True,mir,equal_mse,f_test,3,0.23983035714285714
+True,mir,equal_mse,f_test,5,0.26653571428571426
+True,mir,equal_mse,f_test,10,0.3064375
+True,mir,equal_mse,f_test,20,0.3436071428571429
+True,mir,equal_mse,group_logratio,3,0.046964285714285715
+True,mir,equal_mse,group_logratio,5,0.05119642857142857
+True,mir,equal_mse,group_logratio,10,0.06733630952380952
+True,mir,equal_mse,group_logratio,20,0.09649702380952381
+True,mir,equal_mse,group_t,3,0.024458333333333332
+True,mir,equal_mse,group_t,5,0.025398809523809525
+True,mir,equal_mse,group_t,10,0.03482738095238095
+True,mir,equal_mse,group_t,20,0.04558035714285714
+True,mir,equal_mse,pitman,3,0.39831249999999996
+True,mir,equal_mse,pitman,5,0.4277470238095238
+True,mir,equal_mse,pitman,10,0.46957440476190476
+True,mir,equal_mse,pitman,20,0.5061845238095238
+True,mir,equal_mse,sample_t,3,0.26232738095238095
+True,mir,equal_mse,sample_t,5,0.26091964285714286
+True,mir,equal_mse,sample_t,10,0.2647738095238095
+True,mir,equal_mse,sample_t,20,0.2709970238095238
+True,mir,equal_mse,sample_wilcoxon,3,0.3027053571428571
+True,mir,equal_mse,sample_wilcoxon,5,0.3100595238095238
+True,mir,equal_mse,sample_wilcoxon,10,0.337077380952381
+True,mir,equal_mse,sample_wilcoxon,20,0.3804494047619048
+True,mir,uneven_cr,cluster_robust,3,0.10741369047619047
+True,mir,uneven_cr,cluster_robust,5,0.12277678571428571
+True,mir,uneven_cr,cluster_robust,10,0.12570238095238095
+True,mir,uneven_cr,cluster_robust,20,0.12033035714285714
+True,mir,uneven_cr,group_t,3,0.08174107142857143
+True,mir,uneven_cr,group_t,5,0.100875
+True,mir,uneven_cr,group_t,10,0.11024404761904762
+True,mir,uneven_cr,group_t,20,0.10975
+True,mir,uneven_cr,mixed_model,3,0.04549107142857143
+True,mir,uneven_cr,mixed_model,5,0.08593452380952381
+True,mir,uneven_cr,mixed_model,10,0.10964285714285714
+True,mir,uneven_cr,mixed_model,20,0.11430059523809523

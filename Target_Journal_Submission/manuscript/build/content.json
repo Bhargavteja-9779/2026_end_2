@@ -16,7 +16,7 @@
   },
   {
    "t": "p",
-   "x": "A lower prediction error on a test set is often presented, with a significance test, as proof that one multivariate calibration model is better than another. The usual tests treat test samples as independent, although samples from one survey, animal or day are related. We measured the consequences. Eight models were trained on public mid-infrared and near-infrared spectra of soil and milk, and their true ranking was taken from hundreds of unseen groups. Two thousand small test sets were then drawn per setting. With five groups of 20 samples, sample-level tests claimed a difference that did not exist in 24 to 42% of studies at a nominal 5% level. The paired *t*-test made 24% false claims with grouped samples and 8% with the same number of ungrouped samples. A *t*-test on group means was better but still exceeded 5% because of a few very large errors. A test that borrows variance information from other properties found more differences but did not control false claims. A simple *t*-test on the logarithm of the error ratio in each group kept false claims at 4.6% and detected more differences than group means (37% against 28%). It met criteria fixed in advance on three further properties. For the same 100 samples, 20 groups of five revealed 51% of differences and five groups of 20 revealed 37%. We recommend testing error ratios over groups, reporting the number of groups, and adding groups before samples."
+   "x": "A lower prediction error on a test set is often presented, with a significance test, as proof that one multivariate calibration model is better than another. The usual tests treat test samples as independent, although samples from one survey, animal or day are related. We measured the consequences. Eight models were trained on public infrared spectra of soil and milk, and their true ranking was taken from all unseen groups, up to several hundred per property. Two thousand small test sets were then drawn per setting. With five groups of 20 samples, sample-level tests claimed a difference that did not exist in 24 to 42% of studies at a nominal 5% level. The paired *t*-test made 24% false claims with grouped samples and 8% with the same number of ungrouped samples. A *t*-test on group means reduced false claims to 7%. A *t*-test on the logarithm of the error ratio in each group kept them at 5% and detected more differences (37% against 28%). It met criteria fixed in advance on three further properties. It asks about a typical group, however, not about the mean squared error: when mean squared errors were equal, it still reported a difference in 6% of studies with five groups and 13% with 20. For the same 100 samples, 20 groups of five revealed 51% of differences and five groups of 20 revealed 37%. We recommend testing over groups, choosing the criterion beforehand, and adding groups before samples."
   },
   {
    "t": "p",
@@ -36,7 +36,7 @@
   },
   {
    "t": "p",
-   "x": "The statistical principle is not new. It is known as pseudoreplication in ecology [4], as the design effect in cluster-randomised trials [5], and as clustered errors in econometrics [6]. Clustered standard errors have been recommended for comparing language models on related questions [7], and clustered data have been considered for performance metrics in general [8]. Work in machine learning has mainly addressed a separate problem, the dependence caused by overlapping training sets [9,10]. Chemometrics has long stressed that test sets should reflect future samples [11,12], and that RMSEP itself is uncertain [13]. Validation on new seasons or sites is increasingly common [14]. In earlier work on prediction intervals we found that gains which looked consistent were mostly not significant once groups, not samples, were counted [15]."
+   "x": "The statistical principle is not new. It is known as pseudoreplication in ecology [4], as the design effect in cluster-randomised trials [5], and as clustered errors in econometrics [6]. Clustered standard errors have been recommended for comparing language models on related questions [7], clustered data have been considered for performance metrics in general [8], and forecasts have been compared over panels of related series [9]. Work in machine learning has mainly addressed a separate problem, the dependence caused by overlapping training sets [10,11]. Chemometrics has long stressed that test sets should reflect future samples [12,13], and that RMSEP itself is uncertain [14]. Validation on new seasons or sites is increasingly common [15]. In earlier work on prediction intervals we found that gains which looked consistent were mostly not significant once groups, not samples, were counted [16]."
   },
   {
    "t": "p",
@@ -56,7 +56,7 @@
   },
   {
    "t": "p",
-   "x": "Three public data sets were used (Table 1). The first two come from the Kellogg Soil Survey Laboratory (KSSL) records of the Open Soil Spectral Library, version 1.2 [16]: mid-infrared spectra (600-4000 cm^-1^, resampled to 8 cm^-1^) with organic carbon, clay and pH, and visible and near-infrared spectra (400-2490 nm, resampled to 10 nm) with total carbon. The group is the survey project. Carbon contents were transformed as ln(1 + *x*), with *x* in mass per cent. The third is a set of 1224 near-infrared transmittance spectra of raw milk from 41 cows on 23 dates, with fat, protein and lactose [17]. Its groups are dates in the main analysis and cows in a second analysis."
+   "x": "Three public data sets were used (Table 1). The first two come from the Kellogg Soil Survey Laboratory (KSSL) records of the Open Soil Spectral Library, version 1.2 [17]: mid-infrared spectra (600-4000 cm^-1^, resampled to 8 cm^-1^) with organic carbon, clay and pH, and visible and near-infrared spectra (400-2490 nm, resampled to 10 nm) with total carbon. The group is the survey project. Carbon contents were transformed as ln(1 + *x*), with *x* in mass per cent. The third is a set of 1224 near-infrared transmittance spectra of raw milk from 41 cows on 23 dates, with fat, protein and lactose [18]. Its groups are dates in the main analysis and cows in a second analysis. The same cows were sampled on many dates, so the analysis by date refers to new dates for these cows, and the analysis by cow to new cows."
   },
   {
    "t": "h2",
@@ -64,7 +64,7 @@
   },
   {
    "t": "p",
-   "x": "Eight models were trained: PLS regression [18] on raw spectra and on first-derivative spectra [19] with standard normal variate correction [20]; ridge regression; support vector regression; random forest [21]; gradient boosting [22]; a multilayer perceptron; and a one-dimensional convolutional network. The aim was not to find the best model but to obtain realistic pairs of models, from near-identical to clearly different. The eight models give 28 pairs per property."
+   "x": "Eight models were trained: PLS regression [19] on raw spectra and on first-derivative spectra [20] with standard normal variate correction [21]; ridge regression; support vector regression; random forest [22]; gradient boosting [23]; a multilayer perceptron; and a one-dimensional convolutional network. The aim was not to find the best model but to obtain realistic pairs of models, from near-identical to clearly different. The eight models give 28 pairs per property."
   },
   {
    "t": "p",
@@ -177,7 +177,7 @@
   },
   {
    "t": "p",
-   "x": "With *m* samples in each of *K* groups, the variance of the mean difference is larger than under independence by the design effect 1 + (*m* − 1)ρ [5]. For a sample-level test at the 5% level, the expected rate of false claims is then approximately"
+   "x": "With *m* samples in each of *K* groups, the variance of the mean difference is larger than under independence by the design effect 1 + (*m* − 1)ρ [5]. For a sample-level test at the 5% level, the expected rate of false claims is then approximately [24]"
   },
   {
    "t": "eq",
@@ -224,7 +224,7 @@
   },
   {
    "t": "p",
-   "x": "Six sample-level tests were included: the paired *t*-test on squared errors, which corresponds to the Diebold-Mariano test without serial correlation [23]; the randomisation test [1]; a bootstrap over samples; the Wilcoxon signed-rank test; the *F*-test on the ratio of mean squared errors; and the Pitman-Morgan test for paired error variances recommended by Fearn [3]. Three tests used one value per group: a *t*-test on the *K* group means, a sign-flip test on group means [24] and a bootstrap over groups [25]."
+   "x": "Six sample-level tests were included: the paired *t*-test on squared errors, which corresponds to the Diebold-Mariano test without serial correlation [25]; the randomisation test [1]; a bootstrap over samples; the Wilcoxon signed-rank test; the *F*-test on the ratio of mean squared errors; and the Pitman-Morgan test for paired error variances recommended by Fearn [3]. Three tests used one value per group: a *t*-test on the *K* group means, a sign-flip test on group means [26] and a bootstrap over groups [27]. Two further recommendations are covered by these tests. Two-way analysis of variance of absolute errors [2] is, for two models, identical to a paired *t*-test on absolute errors, which is included in the sensitivity checks. With equal group sizes, a cluster-robust standard error with the usual small-sample factor [6] and *K* − 1 degrees of freedom is identical to the *t*-test on group means. With unequal sizes they differ, and both were compared."
   },
   {
    "t": "h2",
@@ -232,7 +232,7 @@
   },
   {
    "t": "p",
-   "x": "With few groups, the *t*-test on group means has few degrees of freedom and little power. Its weak point is the estimate of the variance of the group means, *S*^2^. We borrowed the idea of the moderated *t*-test used for gene expression [26], in which a variance is shrunk towards a value learned from many similar problems. Raw variances cannot be shared between calibration problems, because properties have different units. The ratio of *S*^2^ to the within-group variance *s*~w~^2^ has no units and can be shared. We assumed"
+   "x": "With few groups, the *t*-test on group means has few degrees of freedom and little power. Its weak point is the estimate of the variance of the group means, *S*^2^. We borrowed the idea of the moderated *t*-test used for gene expression [28], in which a variance is shrunk towards a value learned from many similar problems. Raw variances cannot be shared between calibration problems, because properties have different units. The ratio of *S*^2^ to the within-group variance *s*~w~^2^ has no units and can be shared. We assumed"
   },
   {
    "t": "eq",
@@ -259,7 +259,7 @@
       ]
      ]
     },
-    " ~ r · F(K − 1, ",
+    " ∼ r · F(K − 1, ",
     {
      "sub": [
       "d",
@@ -384,7 +384,7 @@
   },
   {
    "t": "p",
-   "x": "and the *K* values *q*~i~ are compared with zero by an ordinary one-sample *t*-test with *K* − 1 degrees of freedom. The logarithm makes estimated variances closer to normal [27]. The back-transformed mean, exp(*q̄*), is the typical ratio of the two RMSEP values in a group, with a confidence interval. RMSEP ratios are already used to summarise benchmarks over many data sets [28]; here they are applied to the groups within one test set. The test answers a slightly different question from the mean difference. It asks which model has the smaller error in a typical group, in relative terms, and it does not let groups with large errors dominate. For null 1 the test was centred on its own true value, the mean of *q*~i~ over the reference population. How often the two criteria disagree about the better model is reported."
+   "x": "and the *K* values *q*~i~ are compared with zero by an ordinary one-sample *t*-test with *K* − 1 degrees of freedom. The logarithm makes estimated variances closer to normal [29]. The back-transformed mean, exp(*q̄*), is the typical ratio of the two RMSEP values in a group, with a confidence interval. RMSEP ratios are already used to summarise benchmarks over many data sets [30]; here they are applied to the groups within one test set. The test answers a slightly different question from the mean difference. It asks which model has the smaller error in a typical group, in relative terms, and it does not let groups with large errors dominate. For null 1 the test was centred on its own true value, the mean of *q*~i~ over the reference population. How often the two criteria disagree about the better model is reported."
   },
   {
    "t": "h2",
@@ -400,7 +400,11 @@
   },
   {
    "t": "p",
-   "x": "**Sensitivity.** The tests were repeated with one to three samples per group, with unequal group sizes (3 to 40), without replacement within groups, with absolute instead of squared errors, at a threshold of 0.01, and for one model compared with seven others with and without Holm's correction. The whole study was also repeated with narrower tuning ranges."
+   "x": "**Equal mean squared errors.** As a stricter check, the errors of one model in each pair were multiplied by a constant so that both models had exactly the same mean squared error over the reference population. No labels need to be swapped, so all tests can be judged. This also shows how the error-ratio test behaves when the mean squared errors are equal but the typical ratios are not."
+  },
+  {
+   "t": "p",
+   "x": "**Sensitivity.** The tests were repeated with one to three samples per group, with unequal group sizes (3 to 40), without replacement within groups, with groups drawn without replacement, with samples analysed by date when they had been drawn by cow, with absolute instead of squared errors, at a threshold of 0.01, and for one model compared with seven others with and without Holm's correction. The whole study was also repeated with narrower tuning ranges."
   },
   {
    "t": "h2",
@@ -551,11 +555,11 @@
   },
   {
    "t": "p",
-   "x": "**How much is due to grouping?** The control answers this. With the same number of samples but no grouping, the paired *t*-test made 7.9% false claims, against 24.0% with grouping. For mid-infrared soil the figures were 9.3% and 35.3%. Most of the excess over 5% is thus due to grouping, and a smaller part to the skewed distribution of squared errors. Null 3, which adds no correlation of its own, gave 20.4%. Null 2 can overstate the problem when two models differ strongly, and null 1 is therefore used for the main figures wherever it applies."
+   "x": "**How much is due to grouping?** The control answers this. With the same number of samples but no grouping, the paired *t*-test made 7.9% false claims, against 24.0% with grouping. For mid-infrared soil the figures were 9.3% and 35.3%. Most of the excess over 5% is thus due to grouping, and a smaller part to the skewed distribution of squared errors. Null 3, which adds no correlation of its own, gave 20.4%. Null 2 can overstate the problem when two models differ strongly, and null 1 is therefore used for the main figures wherever it applies. When the two models were given equal mean squared errors, the sample-level tests on squared errors claimed a difference in 20 to 33% of studies, so the conclusion does not depend on how the null hypothesis was created."
   },
   {
    "t": "p",
-   "x": "The control also separates the tests from one another. Without grouping and with labels swapped at random, the paired *t*-test (4.1%) and the Wilcoxon test (4.9%) were close to the nominal level. The *F*-test (9.4%) and the Pitman-Morgan test (18.0%) were not. Both assume normal errors, and Fearn warned that tests on variances are sensitive to outliers [3]. Real calibration errors are heavy-tailed enough for this to matter."
+   "x": "The control also separates the tests from one another. Without grouping and with labels swapped at random, the paired *t*-test (4.1%) and the Wilcoxon test (4.9%) were close to the nominal level. The *F*-test (9.4%) and the Pitman-Morgan test (18.0%) were not. Both assume normal errors, and Fearn warned that tests on variances are sensitive to outliers [3]. The errors here had a median excess kurtosis of 6.2 (a normal distribution has 0), which is enough for this to matter."
   },
   {
    "t": "fig",
@@ -643,6 +647,7 @@
      "Test",
      "False claims, first properties",
      "False claims, new properties",
+     "Claims when mean squared errors are equal, 5 / 20 groups",
      "Differences detected, first properties",
      "Differences detected, new properties"
     ],
@@ -650,6 +655,7 @@
      "Paired *t*-test, samples",
      "24.0 (16.8-31.8)",
      "28.4 (17.0-35.4)",
+     "22.0 / 23.4",
      "57.5 (45.2-71.6)^a^",
      "39.5 (30.0-49.3)^a^"
     ],
@@ -657,6 +663,7 @@
      "*t*-test, group means",
      "7.3 (6.0-9.1)",
      "8.4 (4.8-11.6)",
+     "4.2 / 7.3",
      "28.5 (13.9-45.6)",
      "8.2 (6.0-10.4)"
     ],
@@ -664,30 +671,36 @@
      "*t*-test, error ratios",
      "4.6 (4.5-4.7)",
      "4.6 (4.5-4.7)",
+     "6.3 / 13.0",
      "36.8 (21.0-54.0)",
      "13.5 (9.3-18.8)"
     ]
    ],
    "w": [
-    22,
-    19,
-    19,
-    20,
-    20
+    18,
+    16,
+    16,
+    18,
+    16,
+    16
    ],
    "note": "^a^ Not comparable with the other rows, because the false-claim rate is several times higher."
   },
   {
    "t": "p",
-   "x": "**Confirmation.** On the three properties that had not been modelled before, all three criteria were met. The error-ratio test made 4.6% false claims, and the paired *t*-test 28.4%. The error-ratio test detected 13.5% of differences and the group *t*-test 8.2%. The gain of 5.4 points is less certain than the control of false claims: with only three properties its 95% interval reaches zero (-0.0 to 9.5), and for milk urea there was no gain."
+   "x": "**Confirmation.** On the three properties that had not been modelled before, all three criteria were met. The error-ratio test made 4.6% false claims, and the paired *t*-test 28.4%. The error-ratio test detected 13.5% of differences and the group *t*-test 8.2%. The gain of 5.4 points is less certain than the control of false claims: with only three properties its 95% interval reaches zero (0.0 to 9.5), and for milk urea there was no gain."
   },
   {
    "t": "p",
-   "x": "**Sensitivity.** The error-ratio test made between 3.4% and 4.9% false claims in every sensitivity check, including one sample per group and unequal group sizes. With unequal groups the paired *t*-test rose to 28.4%. When one model was compared with seven others, the chance of at least one false claim was 57% with the paired *t*-test and still 29% after Holm's correction. With the error-ratio test, the corrected figure was 4%. Narrower tuning ranges left the paired *t*-test at 24.2% false claims, against 24.1% with the final ranges."
+   "x": "**Sensitivity.** The error-ratio test made between 3.4% and 4.9% false claims when repeated with one to three samples per group, unequal group sizes, distinct samples or absolute errors. With unequal groups the paired *t*-test rose to 28.4%. When one model was compared with seven others, the chance of at least one false claim was 57% with the paired *t*-test and still 29% after Holm's correction. With the error-ratio test, the corrected figure was 4%. Narrower tuning ranges left the paired *t*-test at 24.2% false claims, against 24.1% with the final ranges."
   },
   {
    "t": "p",
-   "x": "**Different criteria.** The mean squared error and the typical error ratio named different models as better in 4.9% of comparisons. Judged by the mean squared error, 0.47% of all studies gave a significant error-ratio result in favour of the worse model. The figure was 2.6% for the paired *t*-test."
+   "x": "Drawing each group at most once gave similar results: 23.5% false claims for the paired *t*-test and 4.3% for the error-ratio test. The two-way analysis of variance of absolute errors, equivalent here to a paired *t*-test, made 14.5%. With unequal group sizes, a cluster-robust standard error on the pooled mean difference gave 9.3%, a random-intercept model 5.2% rising to 8.4% with 20 groups, and the *t*-test on group means 7.2%. The choice of group matters too. When milk samples were drawn by cow but analysed by date, the error-ratio test made 6.8% false claims instead of 4.8%."
+  },
+  {
+   "t": "p",
+   "x": "**The two criteria differ.** The error-ratio test keeps to its level for its own question, which is whether the typical ratio is one. That is not the same as equal mean squared errors. When mean squared errors were made equal, the test still reported a difference in 6.3% of studies with five groups, 9.0% with ten and 13.0% with 20 (Table 3). In such cases one model is better in most groups, and the other avoids a few large errors. The *t*-test on group means stayed at 4.2% with five groups and 7.3% with 20. Part of the higher detection rate of the error-ratio test therefore comes from asking a different question. In the original data the mean squared error and the typical error ratio named different models as better in 4.9% of comparisons. Judged by the mean squared error, 0.47% of all studies gave a significant error-ratio result in favour of the worse model. The figure was 2.6% for the paired *t*-test."
   },
   {
    "t": "h2",
@@ -696,6 +709,10 @@
   {
    "t": "p",
    "x": "Of the results that the paired *t*-test called significant with five groups of 20 samples, 54% remained significant with the error-ratio test. The rest are not all false. Some are real differences that five groups cannot establish."
+  },
+  {
+   "t": "p",
+   "x": "A test on one test set also says nothing about training the models again. When the models were trained on three different random halves of the soil projects, the model with the lower mean squared error was the same in all three cases for 80% of soil pairs. For the rest, the ranking depended on the training projects. The three test sets differed as well, so this figure reflects both sources of variation."
   },
   {
    "t": "p",
@@ -785,7 +802,11 @@
   },
   {
    "t": "li",
-   "x": "Compute the RMSEP of both models in each group, take the logarithm of their ratio, and apply a one-sample *t*-test to these values. Report the typical ratio with its confidence interval."
+   "x": "Decide before testing which question matters. If it is which model will usually have the lower error in a new group, compute the RMSEP of both models in each group, take the logarithm of their ratio, and apply a one-sample *t*-test. Report the typical ratio with its confidence interval."
+  },
+  {
+   "t": "li",
+   "x": "If it is the mean squared error over all future samples, for example because rare large errors are costly, apply the *t*-test to the group means of the difference in squared errors, and treat *p*-values just below 0.05 with caution. If the two tests disagree, say so. The disagreement usually means that a few groups dominate."
   },
   {
    "t": "li",
@@ -797,7 +818,7 @@
   },
   {
    "t": "li",
-   "x": "If large errors in a few groups carry a high cost, examine the mean squared error as well, because the error ratio gives every group equal weight."
+   "x": "Do not use the *F*-test or the Pitman-Morgan test on errors with outliers, even when samples are independent."
   },
   {
    "t": "h2",
@@ -805,7 +826,7 @@
   },
   {
    "t": "p",
-   "x": "The recommendation to analyse at the level of the independent unit is long established in other fields [4,5,6], and clustered standard errors have been proposed for evaluating language models [7]. We claim neither idea. The contribution is the measurement of the effect for spectroscopic calibration against a known truth, the separation of the parts due to grouping and to the error distribution, and the finding that the scale on which groups are compared matters. The *t*-test on group mean differences, the most direct application of the standard advice, was not fully satisfactory on real calibration errors. The attempt to borrow strength across properties, which works well for gene expression [26], failed here. The results agree with our earlier finding that gains in prediction intervals were mostly not significant when groups were counted [15]."
+   "x": "The recommendation to analyse at the level of the independent unit is long established in other fields [4,5,6], and clustered standard errors have been proposed for evaluating language models [7]. We claim neither idea. The contribution is the measurement of the effect for spectroscopic calibration against a known truth, the separation of the parts due to grouping and to the error distribution, and the finding that the scale on which groups are compared matters. The *t*-test on group mean differences, the most direct application of the standard advice, was not fully satisfactory on real calibration errors. The attempt to borrow strength across properties, which works well for gene expression [28], failed here. The results agree with our earlier finding that gains in prediction intervals were mostly not significant when groups were counted [16]."
   },
   {
    "t": "h2",
@@ -813,7 +834,7 @@
   },
   {
    "t": "p",
-   "x": "First, the data cover two materials and vibrational spectra. Other techniques may show weaker or stronger correlation. Second, the soil data come from one laboratory. Groups from different laboratories or instruments may differ more. The confirmation used the same spectra and largely the same projects, and so shows transfer to new properties, not to new laboratories. Third, the virtual studies draw groups at random from the reference population. Real test sets are often chosen for convenience, which no test can correct. Fourth, vis-NIR soil and milk have only 39 and 23 test groups, so their reference values are less general than those for mid-infrared soil. Fifth, the variation from training a model again on other data was not studied. The tests compare two trained models, not two modelling methods [9,10]. Sixth, PLS regression often chose the largest number of components allowed (60). Allowing up to 120 would have lowered its RMSEP by at most 7.5% in the cases checked, with a median of 1.5%. This affects which model wins but, as the narrower tuning ranges showed, hardly affects the behaviour of the tests. Finally, the error-ratio test was found after the main results had been seen. The confirmation reduces, but does not remove, the risk that it was selected by chance."
+   "x": "First, the data cover two materials and vibrational spectra. Other techniques may show weaker or stronger correlation. Second, the soil data come from one laboratory. Groups from different laboratories or instruments may differ more. The confirmation used the same spectra and largely the same projects, and so shows transfer to new properties, not to new laboratories. Third, the virtual studies draw groups at random from the reference population. Real test sets are often chosen for convenience, which no test can correct. Fourth, vis-NIR soil and milk have only 39 and 23 test groups, so their reference values are less general than those for mid-infrared soil. Fifth, the tests compare two trained models, not two modelling methods [10,11]. Sixth, PLS regression often chose the largest number of components allowed (60). Allowing up to 120 would have lowered its RMSEP by at most 7.5% in the cases checked, with a median of 1.5%. This affects which model wins but, as the narrower tuning ranges showed, hardly affects the behaviour of the tests. Finally, the error-ratio test was found after the main results had been seen. The confirmation reduces, but does not remove, the risk that it was selected by chance."
   },
   {
    "t": "h1",
@@ -821,7 +842,7 @@
   },
   {
    "t": "p",
-   "x": "Significance tests that treat related test samples as independent often declare one calibration model better when it is not. With five groups of 20 samples, false claims were about five to eight times the nominal rate. Most of the excess came from grouping. Working with one value per group removes most of the problem, and using the logarithm of the error ratio removed nearly all of it in our data while detecting more real differences than group mean differences. The test needs no special software. The more important step comes earlier, when the test set is planned: a comparison is only as strong as the number of independent groups behind it."
+   "x": "Significance tests that treat related test samples as independent often declare one calibration model better when it is not. With five groups of 20 samples, false claims were about five to eight times the nominal rate. Most of the excess came from grouping. Working with one value per group removes most of the problem. A test on the logarithm of the error ratio in each group stayed closest to its nominal level and found more differences, but it judges the typical group and not the mean squared error, and it is not immune to a wrong choice of group. The criterion should be chosen before the test. Neither test needs special software. The more important step comes earlier, when the test set is planned: a comparison is only as strong as the number of independent groups behind it."
   },
   {
    "t": "h1",
@@ -853,7 +874,7 @@
   },
   {
    "t": "p",
-   "x": "The Open Soil Spectral Library and the milk data set are public [16,17]. The code, protocol, model predictions and result files will be available at [repository link and DOI to be added by the authors]."
+   "x": "The Open Soil Spectral Library and the milk data set are public [17,18]. The code, protocol, model predictions and result files will be available at [repository link and DOI to be added by the authors]."
   },
   {
    "t": "h1",
@@ -869,7 +890,7 @@
   },
   {
    "t": "p",
-   "x": "The Supplementary Material contains the protocol with all deviations, tuning ranges and chosen settings, results for every data set and setting, and the data-leakage checks."
+   "x": "The Supplementary Material contains the protocol with all deviations, tuning ranges and chosen settings, results for every data set and setting, a worked example, and the data-leakage checks."
   },
   {
    "t": "h1",
@@ -925,121 +946,133 @@
   },
   {
    "t": "p",
-   "x": "[9] T.G. Dietterich, Approximate statistical tests for comparing supervised classification learning algorithms, Neural Comput. 10 (1998) 1895-1923. https://doi.org/10.1162/089976698300017197",
+   "x": "[9] R. Qu, A. Timmermann, Y. Zhu, Comparing forecasting performance with panel data, Int. J. Forecast. 40 (2024) 918-941. https://doi.org/10.1016/j.ijforecast.2023.08.001",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[10] C. Nadeau, Y. Bengio, Inference for the generalization error, Mach. Learn. 52 (2003) 239-281. https://doi.org/10.1023/A:1024068626366",
+   "x": "[10] T.G. Dietterich, Approximate statistical tests for comparing supervised classification learning algorithms, Neural Comput. 10 (1998) 1895-1923. https://doi.org/10.1162/089976698300017197",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[11] K.H. Esbensen, P. Geladi, Principles of proper validation: use and abuse of re-sampling for validation, J. Chemom. 24 (2010) 168-187. https://doi.org/10.1002/cem.1310",
+   "x": "[11] C. Nadeau, Y. Bengio, Inference for the generalization error, Mach. Learn. 52 (2003) 239-281. https://doi.org/10.1023/A:1024068626366",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[12] F. Westad, F. Marini, Validation of chemometric models - A tutorial, Anal. Chim. Acta 893 (2015) 14-24. https://doi.org/10.1016/j.aca.2015.06.056",
+   "x": "[12] K.H. Esbensen, P. Geladi, Principles of proper validation: use and abuse of re-sampling for validation, J. Chemom. 24 (2010) 168-187. https://doi.org/10.1002/cem.1310",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[13] N.M. Faber, Estimating the uncertainty in estimates of root mean square error of prediction: application to determining the size of an adequate test set in multivariate calibration, Chemom. Intell. Lab. Syst. 49 (1999) 79-89. https://doi.org/10.1016/S0169-7439(99)00027-1",
+   "x": "[13] F. Westad, F. Marini, Validation of chemometric models - A tutorial, Anal. Chim. Acta 893 (2015) 14-24. https://doi.org/10.1016/j.aca.2015.06.056",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[14] N.T. Anderson, K.B. Walsh, P.P. Subedi, C.H. Hayes, Achieving robustness across season, location and cultivar for a NIRS model for intact mango fruit dry matter content, Postharvest Biol. Technol. 168 (2020) 111202. https://doi.org/10.1016/j.postharvbio.2020.111202",
+   "x": "[14] N.M. Faber, Estimating the uncertainty in estimates of root mean square error of prediction: application to determining the size of an adequate test set in multivariate calibration, Chemom. Intell. Lab. Syst. 49 (1999) 79-89. https://doi.org/10.1016/S0169-7439(99)00027-1",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[15] P.N. Bhargav Teja, S. Divya Meena, Group-conformal calibration of near-infrared prediction intervals for new seasons, instruments and regions using PLS diagnostics, Talanta 314 (2027) 130941. https://doi.org/10.1016/j.talanta.2026.130941",
+   "x": "[15] N.T. Anderson, K.B. Walsh, P.P. Subedi, C.H. Hayes, Achieving robustness across season, location and cultivar for a NIRS model for intact mango fruit dry matter content, Postharvest Biol. Technol. 168 (2020) 111202. https://doi.org/10.1016/j.postharvbio.2020.111202",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[16] J.L. Safanelli, T. Hengl, L.L. Parente, R. Minarik, et al., Open Soil Spectral Library (OSSL): building reproducible soil calibration models through open development and community engagement, PLoS One 20 (2025) e0296545. https://doi.org/10.1371/journal.pone.0296545",
+   "x": "[16] P.N. Bhargav Teja, S. Divya Meena, Group-conformal calibration of near-infrared prediction intervals for new seasons, instruments and regions using PLS diagnostics, Talanta 314 (2027) 130941. https://doi.org/10.1016/j.talanta.2026.130941",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[17] J.A. Diaz-Olivares, A. van Nuenen, M.J. Gote, V. Fonseca Díaz, W. Saeys, I. Adriaens, B. Aernouts, Near-infrared spectra dataset of milk composition in transmittance mode, Data Brief 51 (2023) 109767. https://doi.org/10.1016/j.dib.2023.109767",
+   "x": "[17] J.L. Safanelli, T. Hengl, L.L. Parente, R. Minarik, et al., Open Soil Spectral Library (OSSL): building reproducible soil calibration models through open development and community engagement, PLoS One 20 (2025) e0296545. https://doi.org/10.1371/journal.pone.0296545",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[18] S. Wold, M. Sjöström, L. Eriksson, PLS-regression: a basic tool of chemometrics, Chemom. Intell. Lab. Syst. 58 (2001) 109-130. https://doi.org/10.1016/S0169-7439(01)00155-1",
+   "x": "[18] J.A. Diaz-Olivares, A. van Nuenen, M.J. Gote, V. Fonseca Díaz, W. Saeys, I. Adriaens, B. Aernouts, Near-infrared spectra dataset of milk composition in transmittance mode, Data Brief 51 (2023) 109767. https://doi.org/10.1016/j.dib.2023.109767",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[19] A. Savitzky, M.J.E. Golay, Smoothing and differentiation of data by simplified least squares procedures, Anal. Chem. 36 (1964) 1627-1639. https://doi.org/10.1021/ac60214a047",
+   "x": "[19] S. Wold, M. Sjöström, L. Eriksson, PLS-regression: a basic tool of chemometrics, Chemom. Intell. Lab. Syst. 58 (2001) 109-130. https://doi.org/10.1016/S0169-7439(01)00155-1",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[20] R.J. Barnes, M.S. Dhanoa, S.J. Lister, Standard normal variate transformation and de-trending of near-infrared diffuse reflectance spectra, Appl. Spectrosc. 43 (1989) 772-777. https://doi.org/10.1366/0003702894202201",
+   "x": "[20] A. Savitzky, M.J.E. Golay, Smoothing and differentiation of data by simplified least squares procedures, Anal. Chem. 36 (1964) 1627-1639. https://doi.org/10.1021/ac60214a047",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[21] L. Breiman, Random forests, Mach. Learn. 45 (2001) 5-32. https://doi.org/10.1023/A:1010933404324",
+   "x": "[21] R.J. Barnes, M.S. Dhanoa, S.J. Lister, Standard normal variate transformation and de-trending of near-infrared diffuse reflectance spectra, Appl. Spectrosc. 43 (1989) 772-777. https://doi.org/10.1366/0003702894202201",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[22] J.H. Friedman, Greedy function approximation: a gradient boosting machine, Ann. Stat. 29 (2001) 1189-1232. https://doi.org/10.1214/aos/1013203451",
+   "x": "[22] L. Breiman, Random forests, Mach. Learn. 45 (2001) 5-32. https://doi.org/10.1023/A:1010933404324",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[23] F.X. Diebold, R.S. Mariano, Comparing predictive accuracy, J. Bus. Econ. Stat. 13 (1995) 253-263. https://doi.org/10.1080/07350015.1995.10524599",
+   "x": "[23] J.H. Friedman, Greedy function approximation: a gradient boosting machine, Ann. Stat. 29 (2001) 1189-1232. https://doi.org/10.1214/aos/1013203451",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[24] I.A. Canay, J.P. Romano, A.M. Shaikh, Randomization tests under an approximate symmetry assumption, Econometrica 85 (2017) 1013-1030. https://doi.org/10.3982/ECTA13081",
+   "x": "[24] L.V. Hedges, Correcting a significance test for clustering, J. Educ. Behav. Stat. 32 (2007) 151-179. https://doi.org/10.3102/1076998606298040",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[25] A.C. Cameron, J.B. Gelbach, D.L. Miller, Bootstrap-based improvements for inference with clustered errors, Rev. Econ. Stat. 90 (2008) 414-427. https://doi.org/10.1162/rest.90.3.414",
+   "x": "[25] F.X. Diebold, R.S. Mariano, Comparing predictive accuracy, J. Bus. Econ. Stat. 13 (1995) 253-263. https://doi.org/10.1080/07350015.1995.10524599",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[26] G.K. Smyth, Linear models and empirical Bayes methods for assessing differential expression in microarray experiments, Stat. Appl. Genet. Mol. Biol. 3 (2004) 1-25. https://doi.org/10.2202/1544-6115.1027",
+   "x": "[26] I.A. Canay, J.P. Romano, A.M. Shaikh, Randomization tests under an approximate symmetry assumption, Econometrica 85 (2017) 1013-1030. https://doi.org/10.3982/ECTA13081",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[27] M.S. Bartlett, D.G. Kendall, The statistical analysis of variance-heterogeneity and the logarithmic transformation, Suppl. J. R. Stat. Soc. 8 (1946) 128-138. https://doi.org/10.2307/2983618",
+   "x": "[27] A.C. Cameron, J.B. Gelbach, D.L. Miller, Bootstrap-based improvements for inference with clustered errors, Rev. Econ. Stat. 90 (2008) 414-427. https://doi.org/10.1162/rest.90.3.414",
    "line": 300,
    "after": 80
   },
   {
    "t": "p",
-   "x": "[28] G. Beurier, R. Reiter, C. Noûs, L. Rouan, D. Cornet, Reframing preprocessing selection as model-internal calibration in near-infrared spectroscopy: a large-scale benchmark of operator-adaptive PLS and Ridge models, arXiv:2605.13587 (2026).",
+   "x": "[28] G.K. Smyth, Linear models and empirical Bayes methods for assessing differential expression in microarray experiments, Stat. Appl. Genet. Mol. Biol. 3 (2004) 1-25. https://doi.org/10.2202/1544-6115.1027",
+   "line": 300,
+   "after": 80
+  },
+  {
+   "t": "p",
+   "x": "[29] M.S. Bartlett, D.G. Kendall, The statistical analysis of variance-heterogeneity and the logarithmic transformation, Suppl. J. R. Stat. Soc. 8 (1946) 128-138. https://doi.org/10.2307/2983618",
+   "line": 300,
+   "after": 80
+  },
+  {
+   "t": "p",
+   "x": "[30] G. Beurier, R. Reiter, C. Noûs, L. Rouan, D. Cornet, Reframing preprocessing selection as model-internal calibration in near-infrared spectroscopy: a large-scale benchmark of operator-adaptive PLS and Ridge models, arXiv:2605.13587 (2026).",
    "line": 300,
    "after": 80
   }
