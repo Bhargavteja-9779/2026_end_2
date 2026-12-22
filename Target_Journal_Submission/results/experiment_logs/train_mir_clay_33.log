@@ -1,0 +1,8 @@
+mir-clay-33 PLS-raw   RMSEP=6.2495 R2=0.841 1.3s
+mir-clay-33 PLS-d1    RMSEP=6.4404 R2=0.832 1.6s
+mir-clay-33 Ridge     RMSEP=5.8053 R2=0.863 0.8s
+mir-clay-33 SVR       RMSEP=5.1959 R2=0.890 11.5s
+mir-clay-33 RF        RMSEP=7.5072 R2=0.771 26.8s
+mir-clay-33 LightGBM  RMSEP=6.5615 R2=0.825 13.4s
+mir-clay-33 MLP       RMSEP=5.3086 R2=0.886 8.4s
+mir-clay-33 CNN       RMSEP=5.5482 R2=0.875 179.5s

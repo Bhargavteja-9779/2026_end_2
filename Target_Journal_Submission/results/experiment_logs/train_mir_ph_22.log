@@ -5,3 +5,4 @@ mir-ph-22 SVR       RMSEP=0.5388 R2=0.832 16.1s
 mir-ph-22 RF        RMSEP=0.6078 R2=0.786 32.3s
 mir-ph-22 LightGBM  RMSEP=0.5619 R2=0.817 13.5s
 mir-ph-22 MLP       RMSEP=0.5052 R2=0.852 9.4s
+mir-ph-22 CNN       RMSEP=0.4781 R2=0.868 192.5s

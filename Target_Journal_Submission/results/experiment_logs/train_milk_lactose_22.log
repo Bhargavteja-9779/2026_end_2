@@ -1,0 +1,8 @@
+milk-lactose-22 PLS-raw   RMSEP=0.1023 R2=0.589 3.4s
+milk-lactose-22 PLS-d1    RMSEP=0.0804 R2=0.746 4.0s
+milk-lactose-22 Ridge     RMSEP=0.0679 R2=0.819 5.6s
+milk-lactose-22 SVR       RMSEP=0.1107 R2=0.518 27.8s
+milk-lactose-22 RF        RMSEP=0.1236 R2=0.399 234.2s
+milk-lactose-22 LightGBM  RMSEP=0.1142 R2=0.487 144.6s
+milk-lactose-22 MLP       RMSEP=0.1163 R2=0.468 59.1s
+milk-lactose-22 CNN       RMSEP=0.1403 R2=0.226 1252.5s
