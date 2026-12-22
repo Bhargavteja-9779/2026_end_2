@@ -27,6 +27,12 @@ def f_test(LA, LB):
     n = LA.shape[1] * LA.shape[2]; r = LA.mean((1, 2)) / LB.mean((1, 2))
     return 2 * np.minimum(stats.f.sf(r, n, n), stats.f.cdf(r, n, n))
 
+def pitman(EA, EB):
+    """Pitman-Morgan test of equal error variances with paired predictions (recommended by Fearn, 2024). Signed errors."""
+    B = EA.shape[0]; s, d = (EA + EB).reshape(B, -1), (EA - EB).reshape(B, -1); n = s.shape[1]
+    s = s - s.mean(1, keepdims=True); d = d - d.mean(1, keepdims=True); r = (s * d).sum(1) / np.sqrt((s ** 2).sum(1) * (d ** 2).sum(1) + 1e-300)
+    return 2 * stats.t.sf(np.abs(r) * np.sqrt((n - 2) / np.maximum(1 - r ** 2, 1e-300)), n - 2)
+
 def group_t(D):
     G = D.mean(2); K = G.shape[1]; return _t_p(G.mean(1), G.var(1, ddof=1) / K, K - 1)
 
@@ -50,18 +56,19 @@ def _trigamma_inv(y):
         if abs(step / x) < 1e-10: break
     return x
 
+def log_ratio_moments(D):
+    """First two moments of log(S2/MSW), where S2 is the variance of group means and MSW the within-group variance."""
+    s2, w = _components(D); ok = (s2 > 0) & (w > 0); x = np.log(s2[ok] / w[ok]); return float(x.mean()), float((x ** 2).mean())
+
+def prior_from_moments(m1, m2, K):
+    """Fit S2/MSW ~ ratio * F(K-1, d0) by matching the mean and variance of the log (as limma does for gene variances).
+    m1, m2: one entry per reference comparison, equally weighted."""
+    mu = float(np.mean(m1)); var = float(np.mean(m2)) - mu ** 2; h = (K - 1) / 2; ex = var - special.polygamma(1, h)
+    d0 = 2e3 if ex <= 1e-3 else float(np.clip(2 * _trigamma_inv(ex), 1e-3, 2e3))
+    return dict(ratio=float(np.exp(mu - special.digamma(h) + np.log(h) + special.digamma(d0 / 2) - np.log(d0 / 2))), d0=d0)
+
 def fit_prior(ref):
-    """Prior on V/MSW from reference studies (list of (B,K,m) arrays); moment matching to a scaled F as in limma."""
-    v, k = [], None
-    for D in ref:
-        k = D.shape[1]; s2, w = _components(D); ok = (s2 > 0) & (w > 0); v.append(np.log(s2[ok] / w[ok]))
-    # equal weight for each reference task
-    mu = np.mean([x.mean() for x in v]); var = np.mean([((x - mu) ** 2).mean() for x in v]); h = (k - 1) / 2
-    ex = var - special.polygamma(1, h)
-    if ex <= 1e-3: d0 = 2e3
-    else: d0 = float(np.clip(2 * _trigamma_inv(ex), 1e-3, 2e3))
-    log_r = mu - special.digamma(h) + np.log(h) + special.digamma(d0 / 2) - np.log(d0 / 2)
-    return dict(ratio=float(np.exp(log_r)), d0=d0)
+    m = np.array([log_ratio_moments(D) for D in ref]); return prior_from_moments(m[:, 0], m[:, 1], ref[0].shape[1])
 
 def moderated_t(D, prior):
     """Group t-test whose variance is shrunk towards MSW * ratio with d0 prior degrees of freedom."""

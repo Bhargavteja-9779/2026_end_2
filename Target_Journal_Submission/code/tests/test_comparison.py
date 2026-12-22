@@ -32,3 +32,7 @@ def test_draw_stays_in_group():
     assert (lab == lab[:, :, :1]).all() and i.max() < 15
 def test_icc():
     r = np.random.default_rng(9); g = np.repeat(np.arange(800), 10); assert abs(c.icc(np.sqrt(.3) * r.normal(size=800)[g] + np.sqrt(.7) * r.normal(size=8000), g)[0] - .3) < .03
+def test_pitman():
+    r = np.random.default_rng(10); z = r.normal(size=(6000, 5, 10)); a, b = z + r.normal(size=z.shape), z + r.normal(size=z.shape)
+    assert abs(rate(c.pitman(a, b)) - .05) < .012; assert rate(c.pitman(1.5 * a, b)) > .5
+    q = stats.pearsonr((a + b)[0].ravel(), (a - b)[0].ravel()).pvalue; assert np.isclose(c.pitman(a, b)[0], q)

@@ -58,3 +58,6 @@ Logged after a reduced smoke test of the training code, before any full training
 4. The prior of the moderated test is fitted by moment matching to virtual studies from the other targets.
 5. PLS appears twice (raw spectra; first derivative + SNV), giving 8 models and 28 pairs per task.
 6. Tuning uses at most 1500 training samples (700 for milk); PLS uses all of them. Final fits use up to 6000 samples.
+7. Pitman-Morgan test for equal error variances added as a sample-level comparator, because Fearn's 2024 tutorial
+   (J. Chemometrics, e3549) recommends it over the F-test for paired predictions. Added before any virtual study was run.
+8. Milk is additionally analysed with cows as groups (predictions still from leave-one-date-out training).
