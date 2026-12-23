@@ -27,7 +27,7 @@ The experiments support the claims as written. This is not a prediction of accep
 | Data leakage | No shared groups between training and test; no spectrum in two groups of the extension data |
 | Criteria fixed before training the extension models | First extension 4 of 6 met, second 1 of 4; all failures reported |
 | Hypotheses of the first study | 2 of 5 supported; all reported |
-| Fresh copy in **full** mode | **Running.** Tissue (seed 11) and SERS (532 nm, seed 22) models retrained so far give exactly the stored predictions |
+| Fresh copy in **full** mode | Completed from the processed data. All simulations and analyses were repeated and all 48 result files are identical to the stored ones. Four of 60 model sets were deleted and retrained (tissue, SERS, soil, milk); their predictions are identical on this processor. The other sets were not retrained. A first attempt failed: three first-study scripts read extension files as well. This was corrected before the run reported here |
 
 ## Claims and evidence
 | Claim | Evidence | Strength |

@@ -13,3 +13,4 @@ Reviewer role: analyst who will use the method, and editor. State of the manuscr
 | 4 | Two supplement sections were both numbered S9, and two result sections 3.7. | Low | Renumbered. | Supplement, Section 3 | Fixed |
 | 5 | "Counting spectra did no harm" in tissue is true for the McNemar test; the paired *t*-test still made 7% false claims. | Medium | Text names the test; the conclusion says "little or no harm". | Sections 3.2 and 5 | Fixed |
 | 6 | No own measurement. | High | Stated in the limitations and the risk report. Only the authors can change this. | Section 4.3 | Open |
+| 7 | A full run from a fresh copy stopped with an error: three first-study scripts also read the extension's prediction files. | Critical | Corrected; the run was repeated after deleting all old results. All 48 result files are identical, so no published number changes. | `final_audit.md` | Fixed |

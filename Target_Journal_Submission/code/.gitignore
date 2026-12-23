@@ -4,3 +4,6 @@ data/predictions/*.claim
 __pycache__/
 *.pyc
 .pytest_cache/
+!data/sim_v1_narrow_grids/
+data/sim_v1_narrow_grids/*
+!data/sim_v1_narrow_grids/studies_*
