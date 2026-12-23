@@ -3,7 +3,8 @@ import glob, json, pathlib, itertools, sys
 import numpy as np
 from scipy import stats
 ROOT = pathlib.Path(__file__).resolve().parents[1]; out = {}; rng = np.random.default_rng(987654321)
-for f in sorted(glob.glob(str(ROOT / "data/predictions/*.npz"))):
+FIRST = ("mir_", "vis_", "milk_")      # first study; the extension is recomputed in experiments/extension_checks.py
+for f in sorted(f for f in glob.glob(str(ROOT / "data/predictions/*.npz")) if pathlib.Path(f).name.startswith(FIRST)):
     z = np.load(f); task = "_".join(pathlib.Path(f).stem.split("_")[:2]); lab = np.unique(z["group"]); idx = [np.flatnonzero(z["group"] == g) for g in lab]; idx = [i for i in idx if len(i) >= 10]; e2 = (z["pred"].astype(float) - z["y"][:, None]) ** 2
     means = np.array([e2[i].mean(0) for i in idx]); pick = [[rng.choice(idx[k], 20) for k in rng.integers(len(idx), size=5)] for _ in range(400)]; X = e2[np.array(pick)]                          # study, group, sample, model
     LX = np.log(X.mean(2)); centre = np.mean([np.log(np.array([e2[rng.choice(i, 20)].mean(0) for i in idx])).mean(0) for _ in range(150)], 0)

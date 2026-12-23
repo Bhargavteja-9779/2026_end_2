@@ -32,7 +32,7 @@ def main():
     ax[0].set_ylabel("False claims (%)"); h, l = ax[0].get_legend_handles_labels(); f.legend(h, l, loc="upper center", bbox_to_anchor=(.5, 1.2), ncol=2); save(f, out, "FigS1_false_claims_by_groups")
     # 4 all tests at K=5 m=20
     q = R[(R.K == 5) & (R.m == 20)]; V = Q[(Q.K == 5) & (Q.m == 20) & (Q.set != "milk (cows)")]; ts = ["sample_t", "sample_signflip", "sample_bootstrap", "sample_wilcoxon", "f_test", "pitman", "group_t", "group_signflip", "group_bootstrap", "moderated_same", "group_logratio"]; f, a = plt.subplots(figsize=(5.6, 3.5)); seen = set()
-    L = {"shift": "Grouped samples, null 1 (true difference subtracted)", "swap": "Grouped samples, null 2 (labels swapped by group)", "iid": "Ungrouped samples, labels swapped (control)"}
+    L = {"shift": "Grouped, true difference subtracted", "swap": "Grouped, labels swapped by group", "iid": "Ungrouped, labels swapped (control)"}
     for i, t in enumerate(ts):
         for sc, mk, dy, fc, col in (("shift", "o", -.2, "#257de0", "#257de0"), ("swap", "o", .02, "white", "#257de0"), ("iid", "v", .24, "#8a8a8a", "#8a8a8a")):
             if sc == "iid": g = V[(V.test == t) & (V.scenario == "iid_swap")].rate; v = None if g.empty else (g.mean(), None, None)

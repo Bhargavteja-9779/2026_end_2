@@ -1,0 +1,9 @@
+Collection,Technique,Property or classes,Spectra tested,Groups tested,R2 or accuracy
+"KSSL, soil",Mid-infrared,"Organic carbon, clay, pH, CEC, nitrogen",22360-35935,365-449 projects,0.77-0.98
+"KSSL, soil",vis-NIR,Total carbon,10154,39 projects,0.92-0.96
+Milk,Near-infrared,"Fat, protein, lactose, urea",1224,23 dates (or 41 cows),0.01-0.99
+"AfSIS, soil a",Mid-infrared,"Total carbon, clay, pH",1830-1838,58 sites,0.65-0.94
+"ICRAF-ISRIC, soil a",Mid-infrared,"Clay, pH, CEC",3652-3774,659-675 profiles,0.77-0.86
+Urine a,Raman,Diabetic or not,1979,200 urine samples,0.64-0.73
+Urine a,"SERS, 532 nm",Stroke or control,4003,101 participants,0.71-0.74
+Urine a,"SERS, 633 nm",Stroke or control,4014,101 participants,0.68-0.72

@@ -133,3 +133,12 @@ Practice audit: open-access full texts (Europe PMC) from analytical journals, 20
 spectra with machine learning or chemometrics. Papers are drawn at random with a fixed seed. Recorded per paper: are predictive
 models compared; is a test or interval used for that comparison; are there several spectra per specimen; is the data split by
 specimen stated. The rules are fixed in `experiments/practice_audit.py` before reading; no paper is named as faulty.
+
+### Outcome and additions after the extension results were read
+E1, E2, E3 and E6 were met. E4 (72% instead of 80%) and E5 (SERS 12.9%, not above 15%) were not. No setting was changed and no model
+was retrained after the results had been seen. Added afterwards and exploratory:
+- Virtual studies in which no group and no spectrum is drawn twice (`distinct_soil.py`, `extension_checks.py`). They give lower rates
+  for tests over spectra (SERS 8.6%), and the abstract uses these lower figures.
+- Comparison of the planning formula with virtual studies (`planning_check.py`), and in populations with a known gain in accuracy
+  (`planning_classes.py`). The planned numbers of patients gave 70 to 76% instead of 80% detection for a gain of ten points.
+- Leakage audit of the new collections (`leakage_audit_extension.py`).

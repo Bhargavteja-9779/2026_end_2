@@ -1,7 +1,7 @@
-# Comparing calibration models when test samples come in groups
+# Counting spectra or counting samples?
 
-Code for the study of how often standard significance tests claim a difference between two calibration models that does
-not exist, when test samples are grouped by project, day or animal.
+Code for the study of how often standard significance tests claim that one model is better than another when it is not,
+because test spectra come in groups (patient, specimen, batch, site, day). Infrared, Raman and SERS data.
 
 ## Install
 Python 3.13, CPU only. No GPU is used or needed.
@@ -17,13 +17,16 @@ On Linux, `pip install torch --index-url https://download.pytorch.org/whl/cpu` f
 |---|---|---|
 | `ossl_all_L0_v1.2.csv.gz` (992 MB) | https://storage.googleapis.com/soilspec4gg-public/ossl_all_L0_v1.2.csv.gz | KSSL part: CC-BY |
 | `data_table.csv` (11 MB) | https://doi.org/10.5281/zenodo.8263430 | CC-BY 4.0 |
+| `data_urine_raw_n1979.tsv` (as `raw.tsv`) and its metadata table (as `meta.tsv`) | https://doi.org/10.5281/zenodo.7343559 | CC-BY |
+| SERS archive, unpacked | https://doi.org/10.5281/zenodo.19369604 | CC-BY 4.0 |
 
 Convert the first file to Parquet, then build the modelling tables:
 
     python scripts/ossl_to_parquet.py ossl_all_L0_v1.2.csv.gz ossl.parquet
     python -m src.data ossl.parquet data_table.csv data/processed
 
-Only KSSL records of the OSSL file are used.
+The first study uses the KSSL records of the OSSL file, the extension its AfSIS and ICRAF-ISRIC records. `run_all.py` builds the
+extension data when `--raw-ossl`, `--raw-urine` and `--raw-sers` are given; `--first-study-only` leaves the extension out.
 
 ## Run
     python run_all.py --mode quick     # checks the pipeline; its numbers are not results
@@ -35,19 +38,23 @@ Stages are `data`, `train`, `simulate`, `analyse`; `--from simulate` starts part
 ## Layout
 - `src/comparison.py` the significance tests, including the moderated group t-test
 - `src/models.py` the eight calibration models and grouped tuning
+- `src/extra_data.py`, `experiments/classify.py`, `experiments/extension*.py` the extension: data, classifiers, virtual studies, criteria
+- `experiments/practice_audit.py` search and sampling rules of the audit of published papers
 - `experiments/` training, simulation, controls, sensitivity and review checks, analysis, figures, leakage audit
 - `compare_models.py` the comparison tool for other data
 - `../supplementary/protocol.md` the analysis protocol, committed before any model was trained
 - `../results/` machine-written results; every number in the manuscript is read from here
 
 ## Compare two models on your own data
-One row per test sample, with the reference value, both predictions and the group (batch, animal, day, site):
+One row per test spectrum or sample, with the reference value or class, both predictions and the group:
 
     python compare_models.py example/example.csv --y reference --a pls --b cnn --group project
+    python compare_models.py example/example_classes.csv --y label --a plsda --b svm --group patient --classes
 
-Decide first which question matters. The test on error ratios asks which model is usually better in a new group. The test on
-group means asks about the mean squared error. They can disagree when a few groups have very large errors. The moderated
-test in `src/comparison.py` made too many false claims in this study and is kept only to reproduce that result.
+For concentrations the tool applies the two-scale rule: a lower error is claimed only if the t-test on group means and the
+t-test on group error ratios are both significant in the same direction. For classes it compares the error rates of the two
+models patient by patient. The moderated test in `src/comparison.py` made too many false claims in this study and is kept only
+to reproduce that result.
 
 ## Checks
     python scripts/independent_check.py                      # headline numbers recomputed without the project code
