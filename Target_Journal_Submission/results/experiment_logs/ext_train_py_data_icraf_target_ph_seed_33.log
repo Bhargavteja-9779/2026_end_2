@@ -1,0 +1,8 @@
+icraf-ph-33 PLS-raw   RMSEP=0.6475 R2=0.787 5.2s
+icraf-ph-33 PLS-d1    RMSEP=0.6427 R2=0.790 6.0s
+icraf-ph-33 Ridge     RMSEP=0.6257 R2=0.801 6.1s
+icraf-ph-33 SVR       RMSEP=0.6145 R2=0.808 54.4s
+icraf-ph-33 RF        RMSEP=0.6763 R2=0.768 179.2s
+icraf-ph-33 LightGBM  RMSEP=0.6446 R2=0.789 39.8s
+icraf-ph-33 MLP       RMSEP=0.6169 R2=0.807 50.2s
+icraf-ph-33 CNN       RMSEP=0.6232 R2=0.803 768.2s

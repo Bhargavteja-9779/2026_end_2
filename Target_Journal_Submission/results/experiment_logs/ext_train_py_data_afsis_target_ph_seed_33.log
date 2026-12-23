@@ -1,0 +1,8 @@
+afsis-ph-33 PLS-raw   RMSEP=0.5921 R2=0.696 3.4s
+afsis-ph-33 PLS-d1    RMSEP=0.5807 R2=0.707 2.6s
+afsis-ph-33 Ridge     RMSEP=0.5440 R2=0.743 5.6s
+afsis-ph-33 SVR       RMSEP=0.5170 R2=0.768 49.2s
+afsis-ph-33 RF        RMSEP=0.5963 R2=0.692 160.0s
+afsis-ph-33 LightGBM  RMSEP=0.5480 R2=0.739 42.7s
+afsis-ph-33 MLP       RMSEP=0.5094 R2=0.775 58.0s
+afsis-ph-33 CNN       RMSEP=0.5133 R2=0.771 866.5s

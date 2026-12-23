@@ -1,0 +1,8 @@
+afsis-clay-11 PLS-raw   RMSEP=13.6526 R2=0.680 3.4s
+afsis-clay-11 PLS-d1    RMSEP=13.6037 R2=0.682 3.9s
+afsis-clay-11 Ridge     RMSEP=13.6898 R2=0.678 7.3s
+afsis-clay-11 SVR       RMSEP=13.3900 R2=0.692 46.9s
+afsis-clay-11 RF        RMSEP=13.6076 R2=0.682 137.0s
+afsis-clay-11 LightGBM  RMSEP=12.9383 R2=0.713 41.2s
+afsis-clay-11 MLP       RMSEP=13.1608 R2=0.703 42.9s
+afsis-clay-11 CNN       RMSEP=13.4517 R2=0.689 706.0s

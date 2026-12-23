@@ -1,0 +1,8 @@
+afsis-ph-22 PLS-raw   RMSEP=0.7135 R2=0.558 2.8s
+afsis-ph-22 PLS-d1    RMSEP=0.5609 R2=0.727 2.5s
+afsis-ph-22 Ridge     RMSEP=0.6994 R2=0.576 5.5s
+afsis-ph-22 SVR       RMSEP=0.5317 R2=0.755 64.8s
+afsis-ph-22 RF        RMSEP=0.5817 R2=0.706 179.8s
+afsis-ph-22 LightGBM  RMSEP=0.5465 R2=0.741 44.0s
+afsis-ph-22 MLP       RMSEP=0.5164 R2=0.769 61.8s
+afsis-ph-22 CNN       RMSEP=0.4890 R2=0.793 819.0s

@@ -1,0 +1,8 @@
+icraf-ph-22 PLS-raw   RMSEP=0.6325 R2=0.797 5.9s
+icraf-ph-22 PLS-d1    RMSEP=0.6406 R2=0.792 5.4s
+icraf-ph-22 Ridge     RMSEP=0.6159 R2=0.807 6.1s
+icraf-ph-22 SVR       RMSEP=0.6116 R2=0.810 52.0s
+icraf-ph-22 RF        RMSEP=0.6618 R2=0.778 188.3s
+icraf-ph-22 LightGBM  RMSEP=0.6425 R2=0.790 48.1s
+icraf-ph-22 MLP       RMSEP=0.5924 R2=0.822 60.5s
+icraf-ph-22 CNN       RMSEP=0.5971 R2=0.819 832.3s

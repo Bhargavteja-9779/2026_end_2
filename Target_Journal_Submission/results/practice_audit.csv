@@ -1,0 +1,61 @@
+doi,journal,year,eligible,compare,test,repeats,grouped
+10.1016/j.fochx.2024.101220,Food chemistry: X,2024,y,y,n,no,-
+10.1021/acssensors.3c01938,ACS sensors,2024,y,n,n,yes,not_stated
+10.1016/j.fochx.2024.101322,Food chemistry: X,2024,y,y,n,no,-
+10.1016/j.fochx.2024.101300,Food chemistry: X,2024,y,n,n,unclear,-
+10.1021/acs.analchem.4c00383,Analytical chemistry,2024,y,y,n,yes,not_stated
+10.1016/j.fochx.2024.101481,Food chemistry: X,2024,y,y,n,no,-
+10.1016/j.fochx.2024.101507,Food chemistry: X,2024,y,y,n,yes,not_stated
+10.1039/d4an00762j,The Analyst,2024,y,n,n,unclear,-
+10.1016/j.fochx.2024.101583,Food chemistry: X,2024,y,y,n,no,-
+10.1016/j.fochx.2024.101759,Food chemistry: X,2024,y,y,n,yes,not_stated
+10.1016/j.fochx.2024.101798,Food chemistry: X,2024,y,y,n,unclear,-
+10.1016/j.fochx.2024.101881,Food chemistry: X,2024,y,y,n,no,-
+10.1016/j.fochx.2024.101923,Food chemistry: X,2024,y,n,n,unclear,-
+10.1007/s00216-024-05685-z,Analytical and bioanalytical chemistry,2025,y,n,n,unclear,-
+10.1007/s00216-025-05779-2,Analytical and bioanalytical chemistry,2025,y,n,n,no,-
+10.1007/s00216-025-05745-y,Analytical and bioanalytical chemistry,2025,n,-,-,-,-
+10.1021/acs.analchem.4c05581,Analytical chemistry,2025,n,-,-,-,-
+10.1016/j.fochx.2025.102351,Food chemistry: X,2025,y,y,n,unclear,-
+10.1021/acs.analchem.4c06966,Analytical chemistry,2025,y,n,n,yes,not_stated
+10.1021/acssensors.4c03621,ACS sensors,2025,y,n,n,yes,not_stated
+10.1021/acssensors.4c03260,ACS sensors,2025,y,y,n,yes,not_stated
+10.1021/acs.analchem.5c00182,Analytical chemistry,2025,y,n,n,yes,yes
+10.1021/acs.analchem.4c06775,Analytical chemistry,2025,y,y,n,unclear,-
+10.1021/acs.analchem.5c01677,Analytical chemistry,2025,y,n,n,yes,not_stated
+10.1021/acs.analchem.4c06014,Analytical chemistry,2025,n,-,-,-,-
+10.1021/acs.analchem.5c00410,Analytical chemistry,2025,y,n,n,yes,not_stated
+10.1016/j.fochx.2025.102548,Food chemistry: X,2025,y,n,n,no,-
+10.1021/acssensors.4c03397,ACS sensors,2025,y,n,n,yes,not_stated
+10.1016/j.fochx.2025.102770,Food chemistry: X,2025,y,y,n,no,-
+10.1021/acs.analchem.5c01182,Analytical chemistry,2025,y,y,n,yes,yes
+10.1021/acs.analchem.5c02465,Analytical chemistry,2025,y,n,n,yes,not_stated
+10.1016/j.fochx.2025.103019,Food chemistry: X,2025,y,y,n,no,-
+10.1021/acssensors.5c01058,ACS sensors,2025,y,y,n,yes,yes
+10.1021/acs.analchem.5c02683,Analytical chemistry,2025,n,-,-,-,-
+10.1007/s00216-025-05983-0,Analytical and bioanalytical chemistry,2025,y,n,n,yes,yes
+10.1007/s00216-025-05945-6,Analytical and bioanalytical chemistry,2025,y,y,F-test,no,-
+10.1021/acs.analchem.5c03049,Analytical chemistry,2025,y,n,n,unclear,-
+10.1021/acs.analchem.5c03502,Analytical chemistry,2025,n,-,-,-,-
+10.1016/j.fochx.2025.103300,Food chemistry: X,2025,y,y,F-test,yes,not_stated
+10.1021/acs.analchem.5c04238,Analytical chemistry,2025,y,y,n,yes,yes
+10.1021/acs.analchem.5c05023,Analytical chemistry,2025,y,y,n,yes,not_stated
+10.1021/acs.analchem.5c04616,Analytical chemistry,2026,y,y,n,no,-
+10.1021/acs.analchem.5c07446,Analytical chemistry,2026,y,y,n,yes,not_stated
+10.1039/d5ay01973g,Analytical methods : advancing methods and applications,2026,y,n,n,yes,not_stated
+10.1021/acs.analchem.5c06692,Analytical chemistry,2026,y,y,n,no,-
+10.1016/j.fochx.2026.103876,Food chemistry: X,2026,y,n,n,unclear,-
+10.1021/acs.analchem.6c00176,Analytical chemistry,2026,y,n,n,yes,not_stated
+10.1021/acs.analchem.6c01358,Analytical chemistry,2026,y,n,n,unclear,-
+10.1021/acs.analchem.6c00513,Analytical chemistry,2026,n,-,-,-,-
+10.1021/acs.analchem.6c00848,Analytical chemistry,2026,y,y,n,yes,yes
+10.1021/acs.analchem.6c01635,Analytical chemistry,2026,y,n,n,yes,yes
+10.1021/acs.analchem.6c00075,Analytical chemistry,2026,y,y,n,yes,not_stated
+10.1016/j.fochx.2026.104193,Food chemistry: X,2026,y,y,n,unclear,-
+10.1007/s00216-026-06459-5,Analytical and bioanalytical chemistry,2026,y,y,n,yes,not_stated
+10.1039/d6ay00142d,Analytical methods : advancing methods and applications,2026,n,-,-,-,-
+10.1039/d6an00649c,The Analyst,2026,y,y,corrected_resampled_t,no,-
+10.1007/s00216-026-06671-3,Analytical and bioanalytical chemistry,2026,y,y,DeLong_over_spectra,yes,yes
+10.1016/j.fochx.2026.104771,Food chemistry: X,2026,y,y,McNemar,no,-
+10.1016/j.fochx.2026.104826,Food chemistry: X,2026,y,y,n,no,-
+10.1016/j.bios.2025.117587,Biosensors & bioelectronics,2025,y,y,paired_t_over_100_resamples,no,-

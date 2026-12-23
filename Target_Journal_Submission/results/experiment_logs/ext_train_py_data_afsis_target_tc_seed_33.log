@@ -1,0 +1,8 @@
+afsis-tc-33 PLS-raw   RMSEP=0.1162 R2=0.930 3.0s
+afsis-tc-33 PLS-d1    RMSEP=0.1092 R2=0.938 3.7s
+afsis-tc-33 Ridge     RMSEP=0.1034 R2=0.945 5.9s
+afsis-tc-33 SVR       RMSEP=0.1198 R2=0.926 43.3s
+afsis-tc-33 RF        RMSEP=0.2005 R2=0.792 145.2s
+afsis-tc-33 LightGBM  RMSEP=0.1502 R2=0.883 42.8s
+afsis-tc-33 MLP       RMSEP=0.1174 R2=0.929 59.7s
+afsis-tc-33 CNN       RMSEP=0.1161 R2=0.930 847.5s

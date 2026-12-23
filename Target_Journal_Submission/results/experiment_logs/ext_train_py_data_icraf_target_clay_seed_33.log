@@ -1,0 +1,8 @@
+icraf-clay-33 PLS-raw   RMSEP=9.8932 R2=0.803 4.9s
+icraf-clay-33 PLS-d1    RMSEP=10.3214 R2=0.785 5.4s
+icraf-clay-33 Ridge     RMSEP=10.3406 R2=0.784 5.6s
+icraf-clay-33 SVR       RMSEP=9.9104 R2=0.802 48.0s
+icraf-clay-33 RF        RMSEP=10.6610 R2=0.771 149.3s
+icraf-clay-33 LightGBM  RMSEP=10.0312 R2=0.797 47.5s
+icraf-clay-33 MLP       RMSEP=9.5370 R2=0.817 62.8s
+icraf-clay-33 CNN       RMSEP=9.9513 R2=0.800 871.6s

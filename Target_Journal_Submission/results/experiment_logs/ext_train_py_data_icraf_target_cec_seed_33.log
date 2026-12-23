@@ -1,0 +1,8 @@
+icraf-cec-33 PLS-raw   RMSEP=0.3733 R2=0.840 6.0s
+icraf-cec-33 PLS-d1    RMSEP=0.3687 R2=0.844 6.0s
+icraf-cec-33 Ridge     RMSEP=0.3698 R2=0.843 6.5s
+icraf-cec-33 SVR       RMSEP=0.3607 R2=0.851 54.2s
+icraf-cec-33 RF        RMSEP=0.4161 R2=0.801 161.1s
+icraf-cec-33 LightGBM  RMSEP=0.3931 R2=0.823 39.0s
+icraf-cec-33 MLP       RMSEP=0.3524 R2=0.858 52.0s
+icraf-cec-33 CNN       RMSEP=0.3861 R2=0.829 759.0s

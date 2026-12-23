@@ -51,3 +51,17 @@ def test_equivalences_stated_in_the_paper():
     v = K / (K - 1) * ((s - m * mu[:, None]) ** 2).sum(1) / N ** 2; assert np.allclose(c._t_p(mu, v, K - 1), c.group_t(D))        # cluster-robust = t on group means
     a, b = np.abs(r.normal(size=(2, 40))); y = np.stack([a, b], 1); g = y.mean(); ssm = 40 * ((y.mean(0) - g) ** 2).sum(); e = y - y.mean(0) - y.mean(1, keepdims=True) + g
     F = ssm / ((e ** 2).sum() / 39); assert np.isclose(stats.f.sf(F, 1, 39), stats.ttest_rel(a, b).pvalue)                           # two-way ANOVA = paired t
+
+def test_two_scale_is_never_smaller_than_its_parts():
+    r = np.random.default_rng(1); A, B = np.exp(r.normal(size=(500, 6))), np.exp(r.normal(size=(500, 6))); p = c.two_scale(A, B)
+    assert (p >= c.mean_t(A - B) - 1e-12).all() and (p >= c.mean_t(np.log(A / B)) - 1e-9).all()
+
+def test_mcnemar_matches_scipy():
+    from scipy import stats
+    r = np.random.default_rng(2); A, B = (r.random((40, 4, 5)) < .4) * 1., (r.random((40, 4, 5)) < .2) * 1.; p = c.mcnemar(A, B)
+    for k in range(40):
+        b, q = int(((A[k] > B[k])).sum()), int((B[k] > A[k]).sum()); assert abs(p[k] - (stats.binomtest(b, b + q).pvalue if b + q else 1)) < 1e-9
+
+def test_tilt_makes_mean_zero_and_keeps_equal_weights_when_nothing_to_do():
+    r = np.random.default_rng(3); d = r.normal(.4, 1, 60); w = c.tilt(d); assert abs((w * d).sum()) < 1e-9 and abs(w.sum() - 1) < 1e-12 and (w > 0).all()
+    e = np.r_[d - d.mean()]; assert np.allclose(c.tilt(e), 1 / 60, atol=1e-6); assert c.tilt(np.abs(d)) is None

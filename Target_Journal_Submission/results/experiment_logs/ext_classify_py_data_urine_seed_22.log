@@ -1,0 +1,8 @@
+urine 22 PLSDA-snv {'accuracy': 0.7, 'balanced_accuracy': 0.64, 'total_s': 9.021}
+urine 22 PLSDA-d1 {'accuracy': 0.723, 'balanced_accuracy': 0.655, 'total_s': 8.113}
+urine 22 Logistic {'accuracy': 0.734, 'balanced_accuracy': 0.679, 'total_s': 3.394}
+urine 22 SVM {'accuracy': 0.74, 'balanced_accuracy': 0.675, 'total_s': 19.223}
+urine 22 RF {'accuracy': 0.718, 'balanced_accuracy': 0.635, 'total_s': 39.447}
+urine 22 LightGBM {'accuracy': 0.728, 'balanced_accuracy': 0.671, 'total_s': 15.744}
+urine 22 MLP {'accuracy': 0.73, 'balanced_accuracy': 0.675, 'total_s': 11.783}
+urine 22 CNN {'accuracy': 0.638, 'balanced_accuracy': 0.586, 'total_s': 193.183}

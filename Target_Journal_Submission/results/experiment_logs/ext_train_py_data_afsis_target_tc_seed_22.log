@@ -1,0 +1,8 @@
+afsis-tc-22 PLS-raw   RMSEP=0.1235 R2=0.921 3.6s
+afsis-tc-22 PLS-d1    RMSEP=0.1242 R2=0.920 3.8s
+afsis-tc-22 Ridge     RMSEP=0.1161 R2=0.930 7.3s
+afsis-tc-22 SVR       RMSEP=0.1553 R2=0.875 61.0s
+afsis-tc-22 RF        RMSEP=0.2221 R2=0.745 198.1s
+afsis-tc-22 LightGBM  RMSEP=0.1752 R2=0.841 53.3s
+afsis-tc-22 MLP       RMSEP=0.1276 R2=0.916 62.9s
+afsis-tc-22 CNN       RMSEP=0.1202 R2=0.925 875.9s

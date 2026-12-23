@@ -1,0 +1,8 @@
+afsis-tc-11 PLS-raw   RMSEP=0.1170 R2=0.929 2.3s
+afsis-tc-11 PLS-d1    RMSEP=0.1108 R2=0.936 3.4s
+afsis-tc-11 Ridge     RMSEP=0.1082 R2=0.939 7.9s
+afsis-tc-11 SVR       RMSEP=0.1188 R2=0.927 47.3s
+afsis-tc-11 RF        RMSEP=0.2044 R2=0.784 134.0s
+afsis-tc-11 LightGBM  RMSEP=0.1429 R2=0.894 39.3s
+afsis-tc-11 MLP       RMSEP=0.1219 R2=0.923 59.1s
+afsis-tc-11 CNN       RMSEP=0.1104 R2=0.937 717.5s

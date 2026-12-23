@@ -1,0 +1,8 @@
+sers633 11 PLSDA-snv {'accuracy': 0.711, 'balanced_accuracy': 0.712, 'total_s': 16.01}
+sers633 11 PLSDA-d1 {'accuracy': 0.675, 'balanced_accuracy': 0.671, 'total_s': 16.591}
+sers633 11 Logistic {'accuracy': 0.67, 'balanced_accuracy': 0.665, 'total_s': 2.691}
+sers633 11 SVM {'accuracy': 0.69, 'balanced_accuracy': 0.685, 'total_s': 24.366}
+sers633 11 RF {'accuracy': 0.71, 'balanced_accuracy': 0.705, 'total_s': 51.701}
+sers633 11 LightGBM {'accuracy': 0.711, 'balanced_accuracy': 0.707, 'total_s': 15.936}
+sers633 11 MLP {'accuracy': 0.691, 'balanced_accuracy': 0.686, 'total_s': 12.411}
+sers633 11 CNN {'accuracy': 0.718, 'balanced_accuracy': 0.714, 'total_s': 197.725}

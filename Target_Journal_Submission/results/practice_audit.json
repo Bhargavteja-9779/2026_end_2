@@ -1,0 +1,33 @@
+{
+ "frame": 108,
+ "by_journal": {
+  "Talanta": 0,
+  "Analytica chimica acta": 0,
+  "Analytical chemistry": 46,
+  "The Analyst": 4,
+  "Analytical and bioanalytical chemistry": 13,
+  "Analytical methods : advancing methods and applications": 3,
+  "ACS sensors": 9,
+  "Biosensors & bioelectronics": 2,
+  "Food chemistry": 0,
+  "Food chemistry: X": 31,
+  "Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy": 0
+ },
+ "drawn": 60,
+ "eligible": 53,
+ "compare": 32,
+ "test": 6,
+ "tests": [
+  "F-test",
+  "F-test",
+  "corrected_resampled_t",
+  "DeLong_over_spectra",
+  "McNemar",
+  "paired_t_over_100_resamples"
+ ],
+ "tests_over_repeated_spectra": 2,
+ "repeats": 26,
+ "repeats_unclear": 11,
+ "grouped": 8,
+ "compare_and_repeats": 14
+}

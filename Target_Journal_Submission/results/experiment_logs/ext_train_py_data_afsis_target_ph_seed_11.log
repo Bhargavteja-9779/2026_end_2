@@ -1,0 +1,8 @@
+afsis-ph-11 PLS-raw   RMSEP=0.5807 R2=0.708 3.2s
+afsis-ph-11 PLS-d1    RMSEP=0.6233 R2=0.663 3.4s
+afsis-ph-11 Ridge     RMSEP=0.5748 R2=0.713 6.9s
+afsis-ph-11 SVR       RMSEP=0.5381 R2=0.749 43.7s
+afsis-ph-11 RF        RMSEP=0.5894 R2=0.699 146.4s
+afsis-ph-11 LightGBM  RMSEP=0.5520 R2=0.736 39.2s
+afsis-ph-11 MLP       RMSEP=0.4897 R2=0.792 47.9s
+afsis-ph-11 CNN       RMSEP=0.4864 R2=0.795 744.1s
