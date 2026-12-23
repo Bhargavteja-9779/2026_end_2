@@ -6,7 +6,8 @@ The experiments support the claims as written. This is not a prediction of accep
 
 ## Only the authors can do these
 1. Read and check the manuscript, and confirm the responsibility statement in the AI declaration.
-2. Add names, affiliations, corresponding author, CRediT roles, funding and competing interests.
+2. Confirm the names, affiliation and corresponding author, which were copied from the public record of the authors' earlier
+   Talanta paper. Add CRediT roles, funding and competing interests.
 3. Compare the manuscript with Talanta's current Guide for Authors, which could not be read automatically.
 4. Confirm the quartile in JCR and the publication charge.
 5. Check whether their institution requires approval for the secondary use of public, coded patient data.

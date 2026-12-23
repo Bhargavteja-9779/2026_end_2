@@ -8,7 +8,15 @@
   },
   {
    "t": "p",
-   "x": "[Author names, affiliations and corresponding-author details to be completed by the authors]"
+   "x": "P.N. Bhargav Teja, S. Divya Meena*"
+  },
+  {
+   "t": "p",
+   "x": "School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, Tamil Nadu, India"
+  },
+  {
+   "t": "p",
+   "x": "* Corresponding author. E-mail address: divyameena.s@vit.ac.in"
   },
   {
    "t": "h1",
