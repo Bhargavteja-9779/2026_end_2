@@ -8,7 +8,7 @@
   },
   {
    "t": "p",
-   "x": "P.N. Bhargav Teja, S. Divya Meena*"
+   "x": "P.N. Bhargav Teja^1^, S. Divya Meena^1,^*"
   },
   {
    "t": "p",
@@ -17,6 +17,10 @@
   {
    "t": "p",
    "x": "* Corresponding author. E-mail address: divyameena.s@vit.ac.in"
+  },
+  {
+   "t": "p",
+   "x": "^1^ These authors contributed equally to this work."
   },
   {
    "t": "h1",
@@ -914,7 +918,7 @@
   },
   {
    "t": "p",
-   "x": "[to be completed by the authors]"
+   "x": "**P.N. Bhargav Teja:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing - original draft, Writing - review & editing. **S. Divya Meena:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing - original draft, Writing - review & editing. Both authors contributed equally to this work."
   },
   {
    "t": "h1",

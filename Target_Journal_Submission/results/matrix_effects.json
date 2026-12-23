@@ -1,0 +1,59 @@
+{
+ "afsis": {
+  "groups": 58,
+  "cv_r2_median": -0.10212115912446074,
+  "cv_r2_quartiles": [
+   -0.17743333129754868,
+   -0.012502583403358136
+  ],
+  "linear_against_trees": {
+   "cv_r2_median": -0.11386695179745421,
+   "concentration": 0.01876403457504076,
+   "distance_from_mean": -0.019563813097911352,
+   "score_distance": 0.11769048571164908,
+   "spectral_residual": 0.10584761143068075,
+   "concentration_negative": 0.46296296296296297,
+   "distance_from_mean_negative": 0.5740740740740741,
+   "score_distance_negative": 0.25925925925925924,
+   "spectral_residual_negative": 0.2037037037037037
+  }
+ },
+ "icraf": {
+  "groups": 496,
+  "cv_r2_median": 0.0039089627647680425,
+  "cv_r2_quartiles": [
+   -0.005987049156979285,
+   0.03252584554136753
+  ],
+  "linear_against_trees": {
+   "cv_r2_median": 0.030439401827693113,
+   "concentration": -0.050760291963486665,
+   "distance_from_mean": -0.020197675486552408,
+   "score_distance": 0.02604453701682234,
+   "spectral_residual": -0.0042338586750217825,
+   "concentration_negative": 0.7407407407407407,
+   "distance_from_mean_negative": 0.5370370370370371,
+   "score_distance_negative": 0.4074074074074074,
+   "spectral_residual_negative": 0.5555555555555556
+  }
+ },
+ "mir": {
+  "groups": 453,
+  "cv_r2_median": 0.02874147355183987,
+  "cv_r2_quartiles": [
+   0.005452784416729001,
+   0.06329790149846976
+  ],
+  "linear_against_trees": {
+   "cv_r2_median": 0.03200482482786349,
+   "concentration": -0.002156488427732463,
+   "distance_from_mean": 0.005651074175442016,
+   "score_distance": 0.07908357152960158,
+   "spectral_residual": 0.07392898124986697,
+   "concentration_negative": 0.5,
+   "distance_from_mean_negative": 0.4888888888888889,
+   "score_distance_negative": 0.3,
+   "spectral_residual_negative": 0.26666666666666666
+  }
+ }
+}

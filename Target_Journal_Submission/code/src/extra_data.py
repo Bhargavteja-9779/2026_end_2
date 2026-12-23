@@ -2,6 +2,7 @@
 python -m src.extra_data soil  OSSL_PARQUET OUT_DIR
 python -m src.extra_data urine RAW_TSV META_TSV OUT_DIR
 python -m src.extra_data tissue EXTRACTED_DIR OUT_DIR
+python -m src.extra_data oes    DOWNLOAD_DIR OUT_DIR       (reads an 8.4 GB file)
 python -m src.extra_data stroke EXTRACTED_DIR OUT_DIR      (needs renishawWiRE)"""
 import json, pathlib, pickle, re, sys
 import numpy as np, pandas as pd
@@ -79,4 +80,32 @@ def tissue(root, out):
     np.savez(pathlib.Path(out) / "tissue.npz", X=X[i], axis=ax, group=g, hospital=d.Cohort.to_numpy(str), y_cancer=y); n = np.unique(g, return_counts=True)[1]
     note(out, "tissue", spectra=len(i), exact_duplicates_removed=int(len(X) - len(i)), groups=len(n), group_sizes={int(k): int((n == k).sum()) for k in np.unique(n)}, cancer=int(y.sum()), hospitals={str(k): int((d.Cohort == k).sum()) for k in d.Cohort.unique()})
 
-if __name__ == "__main__": dict(tissue=tissue, soil=soil, urine=urine, stroke=stroke)[sys.argv[1]](*sys.argv[2:])
+def flat_rows(h, keep, width, chunk=1 << 25):
+    """Selected rows of a very large file that holds all spectra as one comma-separated line."""
+    X = np.empty((len(keep), width), "float32"); j = row = 0; rest = b""
+    while j < len(keep):
+        b = h.read(chunk)
+        if not b: b, last = rest + b",", True
+        else: b, last = rest + b, False
+        ends = np.flatnonzero(np.frombuffer(b, np.uint8) == 44)[width - 1::width]; st = np.r_[0, ends[:-1] + 1] if len(ends) else []
+        while j < len(keep) and keep[j] < row + len(ends): k = keep[j] - row; X[j] = np.array(b[st[k]:ends[k]].split(b","), "float32"); j += 1
+        row += len(ends); rest = b[ends[-1] + 1:] if len(ends) else b
+        if last: break
+    if j < len(keep): raise ValueError(f"file ended after {row} spectra")
+    return X
+
+def oes(root, out, per=200):
+    """Maps of oesophageal tissue: up to `per` random spectra per patient, spread evenly over the maps of the patient."""
+    P = "Uncorrected_MedianFiltered_SizeMatched_SMART_"; root = pathlib.Path(root); r = lambda k: np.array((root / f"{P}{k}.csv").read_text().strip().strip(",").split(","), float); m = pd.DataFrame({k: r(k).astype(int) for k in ("y", "centre", "patientID", "mapID")}); g = np.random.default_rng(20261223); keep = []; wn = r("wn")
+    for _, x in m.groupby("patientID"):
+        q = [g.permutation(y.index.to_numpy()) for _, y in x.groupby("mapID")]; o = [y[k] for k in range(max(map(len, q))) for y in q if k < len(y)]; keep += o[:per]
+    keep = np.sort(keep)
+    with open(root / f"{P}x.csv", "rb") as h: X = flat_rows(h, keep, len(wn))
+    maps(X, wn, m.iloc[keep], len(m), out)
+
+def maps(X, wn, m, total, out):
+    ax = np.arange(500., 1801., 2.); o = np.argsort(wn); X = debaseline(np.array([np.interp(ax, wn[o], x[o]) for x in X])).astype("float32"); i = dedupe(X); m = m.iloc[i]
+    np.savez(pathlib.Path(out) / "oes.npz", X=X[i], axis=ax, group=np.array([f"p{k}" for k in m.patientID]), centre=m.centre.to_numpy(), y_neoplasia=(m.y >= 2).to_numpy(float)); n = m.groupby("patientID").size()
+    note(out, "oes", spectra_in_collection=int(total), spectra_used=len(i), exact_duplicates_removed=int(len(X) - len(i)), groups=len(n), group_size_range=[int(n.min()), int(n.max())], patients_with_neoplasia=int(m[m.y >= 2].patientID.nunique()), neoplasia=int((m.y >= 2).sum()))
+
+if __name__ == "__main__": dict(oes=oes, tissue=tissue, soil=soil, urine=urine, stroke=stroke)[sys.argv[1]](*sys.argv[2:])
