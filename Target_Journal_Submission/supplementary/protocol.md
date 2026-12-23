@@ -207,3 +207,9 @@ difference in error between two models. No criterion.
 Notes on the data, written before any result was available: the file holds one line per wavenumber and one column per spectrum; 37 exact
 duplicates and one blank spectrum were removed, which leaves 9962 spectra (191 to 200 per patient). The data description names 51 patients;
 the identifiers give 50.
+
+Outcome (added after the analysis): all five criteria were met. G1: mean absolute deviation 1.1 points. G2: 24.1%. G3: 5.1%. G4: 11.8%.
+G5: 84.1%. An independent program gave 23.9% for G2 and 5.1% for G3. The range of G5 (75 to 90%) was set wider than that of F4 (75 to 85%),
+because F4 had been exceeded slightly. The formula in G1 used the correlation from all data, not an estimate from each small study.
+Exploratory question on soil groups: concentration and spectral distance explained almost none of the difference between two models
+(median cross-validated explained variance 3% for KSSL, 0% for ICRAF-ISRIC, negative for AfSIS).

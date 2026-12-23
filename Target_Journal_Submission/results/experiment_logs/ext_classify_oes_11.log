@@ -1,0 +1,8 @@
+oes 11 PLSDA-snv {'accuracy': 0.709, 'balanced_accuracy': 0.691, 'total_s': 48.32}
+oes 11 PLSDA-d1 {'accuracy': 0.702, 'balanced_accuracy': 0.681, 'total_s': 66.168}
+oes 11 Logistic {'accuracy': 0.679, 'balanced_accuracy': 0.64, 'total_s': 3.999}
+oes 11 SVM {'accuracy': 0.666, 'balanced_accuracy': 0.605, 'total_s': 42.72}
+oes 11 RF {'accuracy': 0.673, 'balanced_accuracy': 0.628, 'total_s': 103.579}
+oes 11 LightGBM {'accuracy': 0.677, 'balanced_accuracy': 0.644, 'total_s': 26.778}
+oes 11 MLP {'accuracy': 0.688, 'balanced_accuracy': 0.661, 'total_s': 19.173}
+oes 11 CNN {'accuracy': 0.697, 'balanced_accuracy': 0.666, 'total_s': 463.225}

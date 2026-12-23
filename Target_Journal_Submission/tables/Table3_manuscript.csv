@@ -9,3 +9,8 @@ E6. Same data: t-test on error rates per patient makes at most 7.5%,4.7 (4.4-4.9
 F2. Same data: t-test on error rates per core makes at most 7.5%,2.3 (2.1-2.6),Met
 F3. Replication study: usual test makes more contradicted claims than the t-test over groups in each of six collections,In 5 of 6; not in tissue,Not met
 F4. Tissue: planned number of cores detects a ten-point gain in 75 to 85% of studies,86.0%,Not met
+"G1. Tissue maps, 20 × 10, 50 and 100: Eq. (4) deviates from the observed false claims (paired t-test, centred) by at most 5 points on average",1.1 points,Met
+"G2. Maps, 20 × 50: McNemar test over spectra makes more than 15% false claims (balanced population)",24.1 (22.2-25.9),Met
+G3. Same data: t-test on error rates per patient makes at most 7.5%,5.1 (4.9-5.2),Met
+"G4. Same data: t-test on error rates per centre, three per patient counted as independent, makes more than 7.5%",11.8 (11.1-12.6),Met
+G5. Maps: planned number of patients detects a ten-point gain in 75 to 90% of studies,84.1%,Met

@@ -20,6 +20,7 @@ On Linux, `pip install torch --index-url https://download.pytorch.org/whl/cpu` f
 | `data_urine_raw_n1979.tsv` (as `raw.tsv`) and its metadata table (as `meta.tsv`) | https://doi.org/10.5281/zenodo.7343559 | CC-BY |
 | SERS archive, unpacked | https://doi.org/10.5281/zenodo.19369604 | CC-BY 4.0 |
 | Prostate tissue archive, unpacked | https://doi.org/10.5061/dryad.cjsxksn3p (also Zenodo 3962649) | CC0 |
+| Oesophageal tissue maps, all CSV files of the record (8.4 GB) | https://doi.org/10.5281/zenodo.10405264 | CC-BY 4.0 |
 
 Convert the first file to Parquet, then build the modelling tables:
 
@@ -27,7 +28,8 @@ Convert the first file to Parquet, then build the modelling tables:
     python -m src.data ossl.parquet data_table.csv data/processed
 
 The first study uses the KSSL records of the OSSL file, the extension its AfSIS and ICRAF-ISRIC records. `run_all.py` builds the
-extension data when `--raw-ossl`, `--raw-urine`, `--raw-sers` and `--raw-tissue` are given; `--first-study-only` leaves the extension out.
+extension data when `--raw-ossl`, `--raw-urine`, `--raw-sers`, `--raw-tissue` and `--raw-oes` are given; `--first-study-only` leaves the
+extensions out. Building the oesophageal data reads the 8.4 GB file line by line (about two minutes, little memory).
 
 ## Run
     python run_all.py --mode quick     # checks the pipeline; its numbers are not results
@@ -41,6 +43,8 @@ Stages are `data`, `train`, `simulate`, `analyse`; `--from simulate` starts part
 - `src/models.py` the eight calibration models and grouped tuning
 - `src/extra_data.py`, `experiments/classify.py`, `experiments/extension*.py` the extension: data, classifiers, virtual studies, criteria
 - `experiments/replication.py`, `whole_data.py`, `design_effect.py`, `planning_corrected.py` the second extension
+- `experiments/dense_maps.py` the third extension; `dense_maps_check.py` recomputes it without the project code
+- `experiments/matrix_effects.py` which soil groups favour which model (needs the processed spectra, not only the predictions)
 - `experiments/make_workbook.py` writes the spreadsheet tool in `../supplementary/` (recalculate it once in a spreadsheet program)
 - `experiments/practice_audit.py` search and sampling rules of the audit of published papers
 - `experiments/` training, simulation, controls, sensitivity and review checks, analysis, figures, leakage audit

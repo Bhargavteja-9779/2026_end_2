@@ -1,0 +1,7 @@
+{
+ "mcnemar_real": 0.23949404761904766,
+ "patient_real": 0.05086309523809523,
+ "mcnemar_scrambled": 0.03997023809523809,
+ "patient_scrambled": 0.049970238095238095,
+ "centres_as_patients_shifted": 0.15955357142857143
+}
