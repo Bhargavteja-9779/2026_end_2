@@ -6,7 +6,7 @@ import numpy as np, pandas as pd
 from src import comparison as c
 from simulate import load, rng_for
 p = argparse.ArgumentParser(); p.add_argument("--pred", default=str(ROOT / "data/predictions")); p.add_argument("--results", default=str(ROOT.parent / "results")); p.add_argument("--B", type=int, default=1000); a = p.parse_args(); rows, eff = [], []
-for f in sorted(pathlib.Path(a.pred).glob("*.npz")):
+for f in sorted(f for f in pathlib.Path(a.pred).glob("*.npz") if f.name.startswith(("mir_", "vis_", "milk_"))):      # first study only
     E, gi, size, start, names = load(a.pred, f.stem, None); L = E ** 2; d, t, s = f.stem.split("_"); r = rng_for(f.stem, None, 5, 20, "verdicts"); gm = np.array([np.bincount(gi, e) / size for e in L]); X5 = L[:, c.draw(start, size, a.B, 5, 20, r)]; XM = {K: np.log(L[:, c.draw(start, size, a.B, K, 20, r)].mean(3) + 1e-12) for K in (3, 5, 10, 20)}
     for i, j in itertools.combinations(range(len(names)), 2):
         D = X5[i] - X5[j]; ps = c.sample_t(D) < .05; pl = c.group_t(np.log(X5[i].mean(2) / X5[j].mean(2))[:, :, None]) < .05; pg = c.group_t(D) < .05; b = np.sign(D.mean((1, 2))) != np.sign((gm[i] - gm[j]).mean())

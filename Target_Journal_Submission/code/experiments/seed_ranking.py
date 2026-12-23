@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT), s
 import numpy as np, pandas as pd
 from simulate import load
 p = argparse.ArgumentParser(); p.add_argument("--pred", default=str(ROOT / "data/predictions")); p.add_argument("--results", default=str(ROOT.parent / "results")); a = p.parse_args(); M, G = collections.defaultdict(list), collections.defaultdict(list); KU = []; W = []
-for f in sorted(pathlib.Path(a.pred).glob("*.npz")):
+for f in sorted(f for f in pathlib.Path(a.pred).glob("*.npz") if f.name.startswith(("mir_", "vis_", "milk_"))):      # first study only
     E, gi, size, start, names = load(a.pred, f.stem, None); gm = np.array([np.bincount(gi, e ** 2) / size for e in E]); d, t, s = f.stem.split("_"); KU += [dict(data=d, target=t, model=n, excess_kurtosis=float(((e - e.mean()) ** 4).mean() / e.var() ** 2 - 3)) for n, e in zip(names, E)]
     sw = np.array([(e ** 2).mean() for e in E])
     for i, j in itertools.combinations(range(len(names)), 2): W.append(np.sign(sw[i] - sw[j]) != np.sign(gm[i].mean() - gm[j].mean())); M[d, t, f"{names[i]}|{names[j]}"].append(np.log(gm[i].mean() / gm[j].mean()) / 2); G[d, t, f"{names[i]}|{names[j]}"].append(np.log(gm[i] / gm[j]).mean() / 2)

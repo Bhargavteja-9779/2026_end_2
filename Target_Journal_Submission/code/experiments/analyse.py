@@ -17,7 +17,7 @@ def boot(v, rng, R=2000):
 
 def main():
     p = argparse.ArgumentParser(); [p.add_argument(x, type=pathlib.Path) for x in ("--pred", "--sim", "--results")]; a = p.parse_args(); a.results.mkdir(parents=True, exist_ok=True); tab = a.results / "tables"; tab.mkdir(exist_ok=True); rng = np.random.default_rng(0); st = {}
-    perf = pd.DataFrame([dict(data=i["data"], target=i["target"], seed=i["seed"], model=k, n_train=i["n_train"], n_test=i["n_test"], test_groups=i["test_groups"], **{x: v[x] for x in ("rmsep", "bias", "r2", "fit_s", "predict_us_per_sample", "total_s")}) for f in sorted(a.pred.glob("*.json")) for i in [json.loads(f.read_text())] for k, v in i["models"].items()])
+    perf = pd.DataFrame([dict(data=i["data"], target=i["target"], seed=i["seed"], model=k, n_train=i["n_train"], n_test=i["n_test"], test_groups=i["test_groups"], **{x: v[x] for x in ("rmsep", "bias", "r2", "fit_s", "predict_us_per_sample", "total_s")}) for f in sorted(a.pred.glob("*.json")) if f.name.startswith(("mir_", "vis_", "milk_")) for i in [json.loads(f.read_text())] for k, v in i["models"].items()])
     perf.to_csv(a.results / "raw_results.csv", index=False); perf.groupby(["data", "target", "model"])[["rmsep", "r2", "bias", "fit_s", "predict_us_per_sample"]].agg(["mean", "std"]).round(5).to_csv(tab / "model_performance.csv")
     (a.results / "metrics.json").write_text(json.dumps(perf.groupby(["data", "target", "model"])[["rmsep", "r2"]].mean().round(5).reset_index().to_dict("records"), indent=1))
     S = read(a.sim, "studies", ".csv.gz"); C = read(a.sim, "components", ".csv"); S["pair"] = S.A + "|" + S.B; C["pair"] = C.A + "|" + C.B; C.to_csv(a.results / "comparison_components.csv", index=False)
