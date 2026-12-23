@@ -7,3 +7,4 @@ Milk,Near-infrared,"Fat, protein, lactose, urea",1224,23 dates (or 41 cows),0.01
 Urine a,Raman,Diabetic or not,1979,200 urine samples,0.64-0.73
 Urine a,"SERS, 532 nm",Stroke or control,4003,101 participants,0.71-0.74
 Urine a,"SERS, 633 nm",Stroke or control,4014,101 participants,0.68-0.72
+Prostate tissue b,Raman,Cancer or benign,4220,1012 tissue cores,0.81-0.83

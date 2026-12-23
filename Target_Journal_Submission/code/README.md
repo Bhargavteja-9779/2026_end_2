@@ -19,6 +19,7 @@ On Linux, `pip install torch --index-url https://download.pytorch.org/whl/cpu` f
 | `data_table.csv` (11 MB) | https://doi.org/10.5281/zenodo.8263430 | CC-BY 4.0 |
 | `data_urine_raw_n1979.tsv` (as `raw.tsv`) and its metadata table (as `meta.tsv`) | https://doi.org/10.5281/zenodo.7343559 | CC-BY |
 | SERS archive, unpacked | https://doi.org/10.5281/zenodo.19369604 | CC-BY 4.0 |
+| Prostate tissue archive, unpacked | https://doi.org/10.5061/dryad.cjsxksn3p (also Zenodo 3962649) | CC0 |
 
 Convert the first file to Parquet, then build the modelling tables:
 
@@ -26,7 +27,7 @@ Convert the first file to Parquet, then build the modelling tables:
     python -m src.data ossl.parquet data_table.csv data/processed
 
 The first study uses the KSSL records of the OSSL file, the extension its AfSIS and ICRAF-ISRIC records. `run_all.py` builds the
-extension data when `--raw-ossl`, `--raw-urine` and `--raw-sers` are given; `--first-study-only` leaves the extension out.
+extension data when `--raw-ossl`, `--raw-urine`, `--raw-sers` and `--raw-tissue` are given; `--first-study-only` leaves the extension out.
 
 ## Run
     python run_all.py --mode quick     # checks the pipeline; its numbers are not results
@@ -39,6 +40,8 @@ Stages are `data`, `train`, `simulate`, `analyse`; `--from simulate` starts part
 - `src/comparison.py` the significance tests, including the moderated group t-test
 - `src/models.py` the eight calibration models and grouped tuning
 - `src/extra_data.py`, `experiments/classify.py`, `experiments/extension*.py` the extension: data, classifiers, virtual studies, criteria
+- `experiments/replication.py`, `whole_data.py`, `design_effect.py`, `planning_corrected.py` the second extension
+- `experiments/make_workbook.py` writes the spreadsheet tool in `../supplementary/` (recalculate it once in a spreadsheet program)
 - `experiments/practice_audit.py` search and sampling rules of the audit of published papers
 - `experiments/` training, simulation, controls, sensitivity and review checks, analysis, figures, leakage audit
 - `compare_models.py` the comparison tool for other data
@@ -51,7 +54,8 @@ One row per test spectrum or sample, with the reference value or class, both pre
     python compare_models.py example/example.csv --y reference --a pls --b cnn --group project
     python compare_models.py example/example_classes.csv --y label --a plsda --b svm --group patient --classes
 
-For concentrations the tool applies the two-scale rule: a lower error is claimed only if the t-test on group means and the
+The same tests are in `../supplementary/Model_comparison_tool.xlsx`. For concentrations the script shows the t-test on group means and
+the stricter two-scale rule: a lower error is claimed only if the t-test on group means and the
 t-test on group error ratios are both significant in the same direction. For classes it compares the error rates of the two
 models patient by patient. The moderated test in `src/comparison.py` made too many false claims in this study and is kept only
 to reproduce that result.

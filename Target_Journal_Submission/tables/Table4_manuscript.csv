@@ -5,5 +5,6 @@ Calibration: RMSEP lower by,5%,10%,20%,30%
 "KSSL soil, vis-NIR, projects",197 (155-222),49 (39-54),13 (11-14),7 (6-7)
 "Milk, near-infrared, dates",162 (90-245),40 (23-60),11 (7-15),6 (5-8)
 Classification: accuracy higher by,5 points,10 points,15 points,20 points
-"Urine Raman, patients",341 (229-579),87 (59-147),40 (28-67),24 (17-39)
-"Urine SERS, participants",132 (94-168),35 (25-44),17 (13-21),11 (8-13)
+"Urine Raman, patients",338 (249-588),94 (72-151),48 (38-70),30 (26-41)
+"Urine SERS, participants",146 (112-181),46 (37-56),25 (20-31),17 (13-21)
+"Prostate tissue Raman, cores b",147 (138-172),52 (48-55),30 (28-32),21 (19-22)

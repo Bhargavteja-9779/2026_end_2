@@ -23,7 +23,7 @@ def extension(a, run, seeds, pred, sim, res, logs, q, B, first):
     if "analyse" in run:
         pool([("extension_analysis", ["experiments/extension_analysis.py", "--sim", sim, "--pred", pred, "--results", res])], 1, logs)
         if not q:                                                        # these read the full predictions
-            pool([(x, [f"experiments/{x}.py"]) for x in ("mse_candidates", "planning_check", "planning_classes", "leakage_audit_extension", "extension_checks", "distinct_soil", "replication", "planning_corrected", "design_effect", "make_workbook")], 1, logs); pool([("figures_extension", ["experiments/figures_extension.py", "--results", res])], 1, logs)
+            pool([(x, [f"experiments/{x}.py"]) for x in ("mse_candidates", "planning_check", "planning_classes", "leakage_audit_extension", "extension_checks", "distinct_soil", "replication", "planning_corrected", "design_effect", "whole_data", "make_workbook")], 1, logs); pool([("figures_extension", ["experiments/figures_extension.py", "--results", res])], 1, logs)
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("--mode", choices=["quick", "full"], default="quick"); p.add_argument("--raw-ossl"); p.add_argument("--raw-milk"); p.add_argument("--raw-urine", help="folder with raw.tsv and meta.tsv"); p.add_argument("--raw-sers", help="folder with the unpacked archive"); p.add_argument("--raw-tissue", help="folder with the unpacked archive"); p.add_argument("--first-study-only", action="store_true"); p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1)); p.add_argument("--from", dest="first", choices=STAGES, default="data"); a = p.parse_args()

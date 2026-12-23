@@ -169,3 +169,11 @@ Criteria, averaged over pairs and seeds:
   the other groups contradict more often (per 100 studies) than the t-test on one value per group does.
 - F4 Tissue: with the corrected planning, a gain of ten points in accuracy is detected in 75 to 85% of studies.
 All results are reported whether or not a criterion is met.
+
+### Outcome of the second extension
+F2 was met (2.3%). F1 (7.1%, not above 7.5%), F3 (true in five of six collections, not in tissue) and F4 (86%, not 75 to 85%) were not.
+Nothing was changed or retrained after the results had been seen. Added afterwards and exploratory:
+- The design effect as a predictor of false claims (`design_effect.py`), prompted by the weak effect in tissue.
+- Tests on the complete data without virtual studies (`whole_data.py`).
+- In studies with distinct spectra, the McNemar test made 2.4% false claims for tissue (`extension_checks.py`).
+- The planning numbers for classes in the main text now come from the corrected calculation (`planning_corrected.py`).

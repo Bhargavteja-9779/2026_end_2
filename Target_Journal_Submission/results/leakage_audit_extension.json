@@ -38,5 +38,13 @@
   "share_with_neighbour_above_0_9999_in_other_group": 0.0,
   "median_correlation_within_group": 0.7857445478439331,
   "median_best_correlation_with_other_group": 0.9676592946052551
+ },
+ "tissue": {
+  "spectra": 4220,
+  "groups": 1012,
+  "identical_spectra_in_two_groups": 0,
+  "share_with_neighbour_above_0_9999_in_other_group": 0.0,
+  "median_correlation_within_group": 0.9650835990905762,
+  "median_best_correlation_with_other_group": 0.9839464426040649
  }
 }

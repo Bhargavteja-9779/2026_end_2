@@ -121,5 +121,21 @@
    "p10": 0.3624,
    "p90": 0.6698000000000001
   }
+ },
+ "estimated_in_study": {
+  "classes": {
+   "low_share": 0.319512987012987,
+   "false_given_low": 0.07386783185990584,
+   "false_after_check": 0.042854978354978354,
+   "false_group": 0.042216450216450215,
+   "high_true_called_low": 0.05186167146974064
+  },
+  "concentrations": {
+   "low_share": 0.4621973544973545,
+   "false_given_low": 0.13352939088984872,
+   "false_after_check": 0.07878624338624339,
+   "false_group": 0.0737142857142857,
+   "high_true_called_low": 0.2846990931574609
+  }
  }
 }
