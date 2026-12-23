@@ -12,5 +12,5 @@ def one(d):
     if "y" in z.files: y = z["y"]; o["groups_with_two_labels"] = int(sum(len(np.unique(y[g == k])) > 1 for k in range(g.max() + 1)))
     return d, o
 if __name__ == "__main__":
-    with ProcessPoolExecutor(3) as e: r = dict(e.map(one, ("afsis", "icraf", "urine", "sers532", "sers633", "tissue")))
+    with ProcessPoolExecutor(3) as e: r = dict(e.map(one, ("afsis", "icraf", "urine", "sers532", "sers633", "tissue", "oes")))
     (ROOT.parent / "results/leakage_audit_extension.json").write_text(json.dumps(r, indent=1)); print(json.dumps(r, indent=1))

@@ -46,5 +46,13 @@
   "share_with_neighbour_above_0_9999_in_other_group": 0.0,
   "median_correlation_within_group": 0.9650835990905762,
   "median_best_correlation_with_other_group": 0.9839464426040649
+ },
+ "oes": {
+  "spectra": 9962,
+  "groups": 50,
+  "identical_spectra_in_two_groups": 0,
+  "share_with_neighbour_above_0_9999_in_other_group": 0.0,
+  "median_correlation_within_group": 0.9628252983093262,
+  "median_best_correlation_with_other_group": 0.9832583665847778
  }
 }

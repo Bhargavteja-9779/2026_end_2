@@ -203,3 +203,7 @@ All results are reported whether or not a criterion is met.
 
 Exploratory, for the soil collections: which properties of a group (concentration, spectral distance from the training data) go along with the
 difference in error between two models. No criterion.
+
+Notes on the data, written before any result was available: the file holds one line per wavenumber and one column per spectrum; 37 exact
+duplicates and one blank spectrum were removed, which leaves 9962 spectra (191 to 200 per patient). The data description names 51 patients;
+the identifiers give 50.
