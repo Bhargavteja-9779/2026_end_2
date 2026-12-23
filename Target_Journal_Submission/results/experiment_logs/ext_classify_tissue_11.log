@@ -1,0 +1,8 @@
+tissue 11 PLSDA-snv {'accuracy': 0.83, 'balanced_accuracy': 0.678, 'total_s': 5.971}
+tissue 11 PLSDA-d1 {'accuracy': 0.829, 'balanced_accuracy': 0.693, 'total_s': 6.767}
+tissue 11 Logistic {'accuracy': 0.814, 'balanced_accuracy': 0.712, 'total_s': 1.412}
+tissue 11 SVM {'accuracy': 0.823, 'balanced_accuracy': 0.66, 'total_s': 10.201}
+tissue 11 RF {'accuracy': 0.817, 'balanced_accuracy': 0.649, 'total_s': 35.164}
+tissue 11 LightGBM {'accuracy': 0.821, 'balanced_accuracy': 0.678, 'total_s': 9.359}
+tissue 11 MLP {'accuracy': 0.813, 'balanced_accuracy': 0.664, 'total_s': 5.143}
+tissue 11 CNN {'accuracy': 0.825, 'balanced_accuracy': 0.68, 'total_s': 100.383}

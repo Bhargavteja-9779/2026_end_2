@@ -1,12 +1,12 @@
 """Reproduce the study.
-python run_all.py --mode quick|full [--raw-ossl ossl.parquet --raw-milk data_table.csv --raw-urine DIR --raw-sers DIR] [--workers N] [--from data|train|simulate|analyse]
+python run_all.py --mode quick|full [--raw-ossl ossl.parquet --raw-milk data_table.csv --raw-urine DIR --raw-sers DIR --raw-tissue DIR] [--workers N] [--from data|train|simulate|analyse]
 quick: small training sets and few virtual studies, written to data/quick and ../results/quick; checks the pipeline only.
 full : the complete experiment. Existing outputs of a finished stage are reused; delete them to recompute."""
 import argparse, os, pathlib, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parent
 TASKS = [("mir", "oc"), ("mir", "clay"), ("mir", "ph"), ("vis", "tc"), ("milk", "fat"), ("milk", "protein"), ("milk", "lactose")]; CONFIRM = [("mir", "cec"), ("mir", "nitrogen"), ("milk", "urea")]; SEEDS = (11, 22, 33); STAGES = ["data", "train", "simulate", "analyse"]
-REG = [("afsis", "tc"), ("afsis", "clay"), ("afsis", "ph"), ("icraf", "clay"), ("icraf", "ph"), ("icraf", "cec")]; CLS = [("urine", "diabetes"), ("sers532", "stroke"), ("sers633", "stroke")]
+REG = [("afsis", "tc"), ("afsis", "clay"), ("afsis", "ph"), ("icraf", "clay"), ("icraf", "ph"), ("icraf", "cec")]; CLS = [("urine", "diabetes"), ("sers532", "stroke"), ("sers633", "stroke"), ("tissue", "cancer")]
 ENV = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", PYTHONWARNINGS="ignore")
 
 def pool(cmds, workers, logs):
@@ -23,10 +23,10 @@ def extension(a, run, seeds, pred, sim, res, logs, q, B, first):
     if "analyse" in run:
         pool([("extension_analysis", ["experiments/extension_analysis.py", "--sim", sim, "--pred", pred, "--results", res])], 1, logs)
         if not q:                                                        # these read the full predictions
-            pool([(x, [f"experiments/{x}.py"]) for x in ("mse_candidates", "planning_check", "planning_classes", "leakage_audit_extension", "extension_checks", "distinct_soil")], 1, logs); pool([("figures_extension", ["experiments/figures_extension.py", "--results", res])], 1, logs)
+            pool([(x, [f"experiments/{x}.py"]) for x in ("mse_candidates", "planning_check", "planning_classes", "leakage_audit_extension", "extension_checks", "distinct_soil", "replication", "planning_corrected", "design_effect", "make_workbook")], 1, logs); pool([("figures_extension", ["experiments/figures_extension.py", "--results", res])], 1, logs)
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("--mode", choices=["quick", "full"], default="quick"); p.add_argument("--raw-ossl"); p.add_argument("--raw-milk"); p.add_argument("--raw-urine", help="folder with raw.tsv and meta.tsv"); p.add_argument("--raw-sers", help="folder with the unpacked archive"); p.add_argument("--first-study-only", action="store_true"); p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1)); p.add_argument("--from", dest="first", choices=STAGES, default="data"); a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument("--mode", choices=["quick", "full"], default="quick"); p.add_argument("--raw-ossl"); p.add_argument("--raw-milk"); p.add_argument("--raw-urine", help="folder with raw.tsv and meta.tsv"); p.add_argument("--raw-sers", help="folder with the unpacked archive"); p.add_argument("--raw-tissue", help="folder with the unpacked archive"); p.add_argument("--first-study-only", action="store_true"); p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1)); p.add_argument("--from", dest="first", choices=STAGES, default="data"); a = p.parse_args()
     q = a.mode == "quick"; base = ROOT / ("data/quick" if q else "data"); pred, sim = base / "predictions", base / "sim"; res = ROOT.parent / "results" / ("quick" if q else ""); logs = res / "experiment_logs"; run = STAGES[STAGES.index(a.first):]; seeds = SEEDS[:1] if q else SEEDS; B = 200 if q else 2000
     if "data" in run and not (ROOT / "data/processed/milk.npz").exists():
         if not (a.raw_ossl and a.raw_milk): sys.exit("processed data missing: give --raw-ossl and --raw-milk (see README)")
@@ -34,6 +34,9 @@ def main():
     if "data" in run and not a.first_study_only and not (ROOT / "data/processed/sers633.npz").exists():
         if not (a.raw_ossl and a.raw_urine and a.raw_sers): sys.exit("extension data missing: give --raw-ossl, --raw-urine and --raw-sers, or --first-study-only (see README)")
         o = ROOT / "data/processed"; u = pathlib.Path(a.raw_urine).resolve(); pool([("data_soil", ["-m", "src.extra_data", "soil", pathlib.Path(a.raw_ossl).resolve(), o]), ("data_urine", ["-m", "src.extra_data", "urine", u / "raw.tsv", u / "meta.tsv", o]), ("data_sers", ["-m", "src.extra_data", "stroke", pathlib.Path(a.raw_sers).resolve(), o])], a.workers, logs)
+    if "data" in run and not a.first_study_only and not (ROOT / "data/processed/tissue.npz").exists():
+        if not a.raw_tissue: sys.exit("tissue data missing: give --raw-tissue, or --first-study-only (see README)")
+        pool([("data_tissue", ["-m", "src.extra_data", "tissue", pathlib.Path(a.raw_tissue).resolve(), ROOT / "data/processed"])], 1, logs)
     names = [f"{d}_{t}_{s}" for d, t in TASKS for s in seeds]; extra = [f"{d}_{t}_{s}" for d, t in CONFIRM for s in seeds]; alln = names + extra
     if "train" in run: pool([(f"train_{n}", ["experiments/train.py", "--data", n.split("_")[0], "--target", n.split("_")[1], "--seed", n.split("_")[2], "--out", pred] + (["--quick"] if q else [])) for n in alln if not (pred / f"{n}.npz").exists()], a.workers, logs)
     if "train" in run:

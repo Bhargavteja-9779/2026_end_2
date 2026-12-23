@@ -1,8 +1,9 @@
 """Data for the extension study. Usage:
 python -m src.extra_data soil  OSSL_PARQUET OUT_DIR
 python -m src.extra_data urine RAW_TSV META_TSV OUT_DIR
+python -m src.extra_data tissue EXTRACTED_DIR OUT_DIR
 python -m src.extra_data stroke EXTRACTED_DIR OUT_DIR      (needs renishawWiRE)"""
-import json, pathlib, re, sys
+import json, pathlib, pickle, re, sys
 import numpy as np, pandas as pd
 from src.data import G, dedupe
 LON, LAT, SITE = "longitude.point_wgs84_dd", "latitude.point_wgs84_dd", "id.dataset.site_ascii_txt"
@@ -58,4 +59,24 @@ def stroke(root, out, per=40):
             S = np.array(S); S = S[np.sort(r.permutation(len(S))[:per])]; X.append(S); g += [f"p{k}"] * len(S); y += [int(lab[k])] * len(S)
         X = np.concatenate(X).astype("float32"); g, y = np.array(g), np.array(y); j = dedupe(X); np.savez(pathlib.Path(out) / f"{name}.npz", X=X[j], axis=ax, group=g[j], y_stroke=y[j].astype(float))
         note(out, name, spectra=len(j), unusable=bad, exact_duplicates_removed=int(len(X) - len(j)), groups=len(set(g)), positive_groups=len(set(g[y == 1])), spectra_per_group=np.percentile(np.unique(g[j], return_counts=True)[1], [0, 50, 100]).tolist())
-if __name__ == "__main__": dict(soil=soil, urine=urine, stroke=stroke)[sys.argv[1]](*sys.argv[2:])
+class SafePickle(pickle.Unpickler):
+    """The tissue data are pickled tables. Only pandas and numpy containers may be created; anything else is refused."""
+    OK = {("pandas.core.frame", "DataFrame"), ("pandas.core.internals.managers", "BlockManager"), ("numpy", "dtype"), ("numpy", "ndarray"), ("numpy.core.multiarray", "_reconstruct"), ("pandas.core.indexes.range", "RangeIndex"), ("pandas.core.indexes.base", "Index"), ("pandas.core.indexes.base", "_new_Index"), ("builtins", "slice")}
+    def find_class(s, m, n):
+        if (m, n) not in s.OK: raise pickle.UnpicklingError(f"refused {m}.{n}")
+        return super().find_class(m.replace("numpy.core", "numpy._core"), n)
+
+def debaseline(X, order=6, it=100):
+    """Iterative polynomial background: fit, keep the lower of spectrum and fit, repeat."""
+    Q = np.linalg.qr(np.vander(np.linspace(-1, 1, X.shape[1]), order + 1))[0]; Y = X.copy()
+    for _ in range(it): F = (Y @ Q) @ Q.T; Y = np.minimum(Y, F)
+    return X - F
+
+def tissue(root, out):
+    f = next(pathlib.Path(root).rglob("Benign_vs_Cancer.pkl"))
+    with open(f, "rb") as h: d = SafePickle(h).load()
+    ax = np.arange(610., 1721., 2.); X = np.array([np.interp(ax, x, y) for x, y in zip(d.xAxis, d.RawSpectra)]); X = debaseline(X).astype("float32"); i = dedupe(X); d = d.iloc[i]; g = (d.Cohort + ":" + d.CoreID).to_numpy(str); y = (d.Label == "Cancer").to_numpy(float)
+    np.savez(pathlib.Path(out) / "tissue.npz", X=X[i], axis=ax, group=g, hospital=d.Cohort.to_numpy(str), y_cancer=y); n = np.unique(g, return_counts=True)[1]
+    note(out, "tissue", spectra=len(i), exact_duplicates_removed=int(len(X) - len(i)), groups=len(n), group_sizes={int(k): int((n == k).sum()) for k in np.unique(n)}, cancer=int(y.sum()), hospitals={str(k): int((d.Cohort == k).sum()) for k in d.Cohort.unique()})
+
+if __name__ == "__main__": dict(tissue=tissue, soil=soil, urine=urine, stroke=stroke)[sys.argv[1]](*sys.argv[2:])

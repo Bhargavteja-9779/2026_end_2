@@ -1,18 +1,24 @@
 {
  "urine": {
-  "mcnemar_distinct": 0.315297619047619,
-  "patient_t_distinct": 0.03577380952380953,
-  "mcnemar_recomputed": 0.367202380952381,
-  "patient_t_recomputed": 0.044821428571428575
+  "mcnemar_distinct": 0.3192261904761905,
+  "patient_t_distinct": 0.03803571428571429,
+  "mcnemar_recomputed": 0.3710714285714286,
+  "patient_t_recomputed": 0.04476190476190476
  },
  "sers": {
-  "mcnemar_distinct": 0.08642857142857142,
-  "patient_t_distinct": 0.03845238095238095,
-  "mcnemar_recomputed": 0.1288690476190476,
-  "patient_t_recomputed": 0.046785714285714285
+  "mcnemar_distinct": 0.08732142857142858,
+  "patient_t_distinct": 0.03613095238095238,
+  "mcnemar_recomputed": 0.1306547619047619,
+  "patient_t_recomputed": 0.04755952380952381
+ },
+ "tissue": {
+  "mcnemar_distinct": 0.02375,
+  "patient_t_distinct": 0.0394047619047619,
+  "mcnemar_recomputed": 0.07333333333333335,
+  "patient_t_recomputed": 0.02285714285714286
  },
  "afsis": {
-  "paired_t_recomputed": 0.4418253968253969,
-  "two_scale_recomputed": 0.031190476190476112
+  "paired_t_recomputed": 0.44579365079365096,
+  "two_scale_recomputed": 0.030714285714285663
  }
 }

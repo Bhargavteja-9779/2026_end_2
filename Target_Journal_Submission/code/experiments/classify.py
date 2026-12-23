@@ -1,5 +1,6 @@
 """Train eight classifiers with five-fold cross-validation by patient; tuning uses the training patients only.
-python experiments/classify.py --data urine|sers532|sers633 --seed 11 [--quick]"""
+Tissue: trained on two hospitals and tested on the third, because the data do not say which cores share a patient.
+python experiments/classify.py --data urine|sers532|sers633|tissue --seed 11 [--quick]"""
 import argparse, json, pathlib, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT), str(ROOT / "experiments")]
 import numpy as np
@@ -10,7 +11,7 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.svm import SVC
 from src import models as M
 from train import claim
-LABEL = dict(urine="diabetes", sers532="stroke", sers633="stroke")
+LABEL = dict(urine="diabetes", sers532="stroke", sers633="stroke", tissue="cancer")
 
 class Clf(M.Skl):
     """Same preprocessing as the regression models: first derivative, SNV, standardisation, optional 40 principal components."""
@@ -50,13 +51,14 @@ def run(data, seed, quick, out):
     if M.torch: M.torch.set_num_threads(1)
     z = np.load(ROOT / f"data/processed/{data}.npz"); X, y, g = z["X"], z[f"y_{LABEL[data]}"], z["group"]; sp = specs(seed, quick); P = np.zeros((len(y), len(sp)), "float32"); info = dict(data=data, target=LABEL[data], seed=seed, quick=quick, models={})
     folds = list(StratifiedGroupKFold(5, shuffle=True, random_state=seed).split(X, y, g))
+    if "hospital" in z: h = z["hospital"]; folds = [(np.flatnonzero(h != k), np.flatnonzero(h == k)) for k in np.unique(h)]
     for j, (name, (fac, grid)) in enumerate(sp.items()):
         t0 = time.time(); best = []
         for a, b in folds:
             assert not set(g[a]) & set(g[b]), "patient leakage"
             k, cv = tune(fac, grid[:2] if quick else grid, X[a], y[a], g[a], seed); P[b, j] = fac(**k).fit(X[a], y[a]).predict(X[b]); best.append(dict(k, cv_error=cv))
         p = P[:, j]; info["models"][name] = dict(accuracy=float((p == y).mean()), balanced_accuracy=float(np.mean([(p[y == c] == c).mean() for c in (0, 1)])), chosen=best, total_s=time.time() - t0); print(data, seed, name, {k: round(v, 3) for k, v in info["models"][name].items() if k != "chosen"}, flush=True)
-    info.update(n=len(y), groups=len(set(g)), majority_class=float(max(y.mean(), 1 - y.mean()))); out = pathlib.Path(out); np.savez_compressed(out / f"{data}_{LABEL[data]}_{seed}.npz", y=y, group=g, pred=P, models=np.array(list(sp))); (out / f"{data}_{LABEL[data]}_{seed}.json").write_text(json.dumps(info, indent=1))
+    info.update(n=len(y), groups=len(set(g)), majority_class=float(max(y.mean(), 1 - y.mean()))); out = pathlib.Path(out); np.savez_compressed(out / f"{data}_{LABEL[data]}_{seed}.npz", y=y, group=g, **({"hospital": z["hospital"]} if "hospital" in z else {}), pred=P, models=np.array(list(sp))); (out / f"{data}_{LABEL[data]}_{seed}.json").write_text(json.dumps(info, indent=1))
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("--data"); p.add_argument("--seed", type=int); p.add_argument("--quick", action="store_true"); p.add_argument("--out", default=str(ROOT / "data/predictions")); a = p.parse_args(); c = claim(a.out, f"{a.data}_{LABEL[a.data]}_{a.seed}")
     if c is None: sys.exit(0)

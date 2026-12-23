@@ -39,11 +39,11 @@ def reg(a):
     return pd.DataFrame(rows), pd.DataFrame(comp)
 
 def cls(a):
-    E, gi, size, start, names = load(a.pred, a.task, 8, a.group); W_ = (np.abs(E) > .5).astype(float); gm = np.array([np.bincount(gi, e) / size for e in W_]); mu = gm.mean(1); rows, comp = [], []; pairs = list(itertools.combinations(range(len(names)), 2))
+    MS, need = ((4,), 4) if a.task.startswith("tissue") else ((5, 10, 20), 8); E, gi, size, start, names = load(a.pred, a.task, need, a.group); W_ = (np.abs(E) > .5).astype(float); gm = np.array([np.bincount(gi, e) / size for e in W_]); mu = gm.mean(1); rows, comp = [], []; pairs = list(itertools.combinations(range(len(names)), 2))
     for i, j in pairs: w = c.tilt(gm[i] - gm[j]); comp.append(dict(A=names[i], B=names[j], err_A=mu[i], err_B=mu[j], icc=c.icc(W_[i] - W_[j], gi)[0], groups=len(size), n=len(gi), effective_groups=np.nan if w is None else 1 / (w ** 2).sum()))
     def allt(A, B): d = (A - B).mean(2); return dict(mcnemar=c.mcnemar(A, B), sample_t=c.sample_t(A - B), mcnemar_clustered=c.mcnemar_clustered(A, B), group_t=c.mean_t(d), mcnemar_vote=c.mcnemar_vote(A, B))
     for K in (5, 10, 20, 30, 50):
-        for m in (5, 10, 20):
+        for m in MS:
             r = rng_for(a.task, a.group, K, m, "extension"); W = W_[:, pick(start, size, a.B, K, m, r)]
             for i, j in pairs:
                 t = mu[i] - mu[j]; w = c.tilt(gm[i] - gm[j]); res = {("shift", "sample_t"): c.sample_t(W[i] - W[j] - t), ("shift", "group_t"): c.mean_t((W[i] - W[j]).mean(2) - t)}
