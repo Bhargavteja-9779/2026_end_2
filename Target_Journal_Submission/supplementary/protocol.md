@@ -177,3 +177,29 @@ Nothing was changed or retrained after the results had been seen. Added afterwar
 - Tests on the complete data without virtual studies (`whole_data.py`).
 - In studies with distinct spectra, the McNemar test made 2.4% false claims for tissue (`extension_checks.py`).
 - The planning numbers for classes in the main text now come from the corrected calculation (`planning_corrected.py`).
+
+## Third extension (written and committed before any model of it was trained and before the spectra had been read)
+Why: the design effect as a predictor of false claims was found after the data had been seen, dense maps were missing, and no data showed what
+repeated measurement of one patient in several laboratories is worth.
+
+Data: Raman maps of oesophageal tissue, 560,819 spectra of 50 patients, each patient measured in three centres on adjacent slices (Zenodo
+10405264, CC-BY). Known when this was written: patients, maps, centres, labels and spectra per map. Up to 200 spectra per patient are drawn at
+random, evenly over its maps (seed 20261223). Classes: neoplasia (low-grade and high-grade dysplasia, adenocarcinoma) against none (normal
+squamous, intestinal metaplasia). Range 500 to 1800 cm^-1, polynomial background of order 6 as for prostate tissue. The eight classifiers with
+unchanged settings, five folds by patient, seeds 11, 22, 33.
+
+Virtual studies: 20 patients drawn with replacement (balanced population: with unequal probability); within a patient, all spectra of a study
+are distinct. m = 10, 50 and 100. 1000 studies per pair.
+
+Criteria, averaged over pairs and seeds:
+- G1 Prediction: for the paired t-test over spectra (centred), the rate expected from Eq. (4), with the intraclass correlation from all data, differs from
+  the observed rate by at most 5 percentage points on average (mean absolute deviation over pairs, seeds and the three values of m).
+- G2 McNemar test over spectra, m = 50, balanced population: more than 15% false claims.
+- G3 t-test on error rates per patient, m = 50, balanced population: at most 7.5%.
+- G4 Wrong level: a t-test on error rates per map (three centres per patient counted as independent, 16 to 17 spectra per map), balanced population:
+  more than 7.5% false claims.
+- G5 Corrected planning: a gain of ten points is detected in 75 to 90% of planned studies (m = 50).
+All results are reported whether or not a criterion is met.
+
+Exploratory, for the soil collections: which properties of a group (concentration, spectral distance from the training data) go along with the
+difference in error between two models. No criterion.
