@@ -7,12 +7,13 @@ only; the shares are approximate.
 |---|---|---|
 | Classification | 75% | Yes (Raman, SERS) |
 | Regression | 46% | Yes (infrared) |
-| Clinical samples | 32% | Yes (urine, public data) |
+| Clinical samples | 32% | Yes (urine and prostate tissue, public data) |
 | Two or more algorithms named | 22% | 16 (eight for each type of task) |
 | Deep learning | 35% | Yes, as compared models |
-| External or independent validation | 10% | Yes: four collections with criteria fixed beforehand |
+| External or independent validation | 10% | Yes: five collections with criteria fixed beforehand; tissue tested on a hospital not used for training |
 | Significance test mentioned | 1 paper of 200 | Main topic |
 | New named method or stated novelty | 46% | Two-scale rule; its principle is not new |
+| Ready-to-use tool for the reader | not counted | Spreadsheet and script |
 | New laboratory measurements | not counted | **None. This is the main weakness against typical papers in the journal.** |
 
 By these counts the manuscript is ahead in validation on independent data and in statistical testing. It is behind in chemistry:
