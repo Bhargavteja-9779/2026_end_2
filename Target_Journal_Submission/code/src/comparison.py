@@ -87,3 +87,35 @@ def icc(d, group):
     msb = (n * (mu - d.mean()) ** 2).sum() / (G - 1); msw = ((d - mu[gi]) ** 2).sum() / (N - G)
     n0 = (N - (n ** 2).sum() / N) / (G - 1); sb = max(0.0, (msb - msw) / n0)
     return sb / (sb + msw), sb, msw
+
+# --- extension study -------------------------------------------------------------------------------------------------
+def mean_t(G):
+    """One-sample t-test on per-group values, G of shape (B, K)."""
+    K = G.shape[1]; return _t_p(G.mean(1), G.var(1, ddof=1) / K, K - 1)
+
+def two_scale(MA, MB, tiny=1e-12):
+    """Two-scale rule on per-group mean errors (B, K): the larger of the p-values of the t-test on group differences and the
+    t-test on log ratios, and 1 if the two estimates point in opposite directions (an intersection-union test)."""
+    d, q = MA - MB, np.log((MA + tiny) / (MB + tiny)); return np.where(np.sign(d.mean(1)) == np.sign(q.mean(1)), np.maximum(mean_t(d), mean_t(q)), 1.)
+
+def mcnemar(WA, WB):
+    """Exact McNemar test on 0/1 errors, all spectra treated as independent. Shapes (B, K, m)."""
+    b, c = ((WA > WB).sum((1, 2)), (WB > WA).sum((1, 2))); n = b + c; return np.where(n == 0, 1., np.minimum(1, 2 * stats.binom.cdf(np.minimum(b, c), np.maximum(n, 1), .5)))
+
+def mcnemar_clustered(WA, WB):
+    """Durkalski et al. (2003) for clustered pairs, equal cluster sizes: chi-square with 1 df."""
+    s = (WA - WB).mean(2); return stats.chi2.sf(s.sum(1) ** 2 / np.maximum((s ** 2).sum(1), 1e-300), 1)
+
+def mcnemar_vote(WA, WB):
+    """Exact McNemar test on one majority-vote decision per group (ties count as errors)."""
+    return mcnemar((WA.mean(2) >= .5)[:, :, None].astype(float), (WB.mean(2) >= .5)[:, :, None].astype(float))
+
+def tilt(d):
+    """Selection probabilities for groups, as close as possible to equal, that make the population mean of d exactly zero."""
+    from scipy.optimize import brentq
+    if d.min() >= 0 or d.max() <= 0: return None
+    s = np.abs(d).max(); f = lambda l: (np.exp(l * d / s - np.max(l * d / s)) * d).sum()
+    lo, hi = -1., 1.
+    while f(lo) > 0: lo *= 2
+    while f(hi) < 0: hi *= 2
+    l = brentq(f, lo, hi, xtol=1e-12); w = np.exp(l * d / s - np.max(l * d / s)); return w / w.sum()

@@ -20,6 +20,8 @@ def run(data, target, seed, quick, out, ntrain=6000, mingroup=20, keep=()):
     z = np.load(ROOT / f"data/processed/{data}.npz"); y = z[f"y_{target}"]; ok = np.isfinite(y); X, y, g = z["X"][ok], y[ok], z["group"][ok]
     extra = {"cow": z["cow"][ok]} if "cow" in z else {}; rng = np.random.default_rng(seed); info = dict(data=data, target=target, seed=seed, quick=quick, torch=bool(M.torch), models={})
     if data == "milk": folds = [(np.where(g != d)[0], np.where(g == d)[0]) for d in np.unique(g)][: 3 if quick else None]   # leave one date out
+    elif data in ("afsis", "icraf"):   # small collections: five-fold cross-validation by group, so that every group is predicted while unseen
+        fo = rng.permutation(np.arange(len(np.unique(g))) % 5)[np.unique(g, return_inverse=True)[1]]; folds = [(np.where(fo != k)[0], np.where(fo == k)[0]) for k in range(5)][: 2 if quick else None]
     else:
         u, n = np.unique(g, return_counts=True); u = rng.permutation(u); tr = np.isin(g, u[: len(u) // 2])
         te = np.where(~tr & np.isin(g, np.unique(g)[n >= mingroup]))[0]; tr = np.where(tr)[0]; tr = rng.choice(tr, min(600 if quick else ntrain, len(tr)), replace=False)

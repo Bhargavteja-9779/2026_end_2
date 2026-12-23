@@ -92,3 +92,44 @@ How often the two targets disagree in sign is reported.
     component limit. The equal-error check showed that the log-ratio test can report a difference when mean squared errors are
     equal. The recommendation was changed because of this result.
 13. The sample-weighted true difference named under "Estimand" was computed late, during the review rounds.
+
+## Extension study (written and committed before any extension model was trained at full size)
+Why: the first study used one soil laboratory, one milk instrument and regression only. Most recent papers that compare models
+in analytical journals classify Raman or SERS spectra of patients. The extension asks whether the findings carry over.
+
+New data, none of it used before:
+- AfSIS-I (Africa, mid-infrared, another laboratory and instrument than KSSL): total carbon, clay, pH. Groups: 58 sampling sites,
+  formed by linking points at most 5 km apart (chosen from the coordinates only; 5, 10, 20 and 50 km give the same sites).
+- ICRAF-ISRIC (world soil profiles, mid-infrared): clay, pH, cation exchange capacity. Groups: soil profiles with at least 5 samples.
+- Urine Raman spectra (Zenodo 7343559): diabetic against non-diabetic kidney patients. Groups: urine samples, about 10 scans each.
+- Urine SERS spectra (Zenodo 19369604) at 532 nm and 633 nm: ischaemic stroke against controls. Groups: 101 participants, 40 random
+  spectra each. The two wavelengths come from the same participants and are not independent evidence.
+Five-fold cross-validation by group, tuning inside the training groups, eight models, seeds 11, 22, 33. A full-size training run is
+used whatever its accuracy; near-chance models stay in.
+
+New tests:
+- Two-scale rule: report a lower error only if the t-test on group differences AND the t-test on log error ratios are both
+  significant in the same direction. This is an intersection-union test (Berger, 1982), not a new principle. It was chosen on the
+  tasks of the first study, seeds 11 and 22, out of seven candidates. The others (jackknife and delta-method tests of the log ratio
+  of mean errors, Johnson's skewness-corrected t-test, a jackknife version of the rule) gave more false claims at equal MSE or no
+  gain; all are reported in the supplement.
+- Classification: exact McNemar test over all spectra (usual practice), paired t-test over spectra, clustered McNemar test
+  (Durkalski et al., 2003), t-test on per-patient error rates, McNemar test on one majority vote per patient.
+New null for classification: "balanced". Patients are drawn with unequal probabilities, as close to equal as possible, so that both
+models have exactly the same mean error rate in the population. No prediction is changed. Pairs in which one model is at least as
+good for every patient have no such population and are left out; their number is reported.
+
+Criteria, averaged over model pairs, targets and seeds; alpha = 0.05:
+- E1 AfSIS, K = 5, m = 20: paired t-test over samples, centred on the truth, gives more than 15% false claims.
+- E2 AfSIS and ICRAF-ISRIC, K = 5 (m = 20 and m = 5): error-ratio t-test, centred on its own truth, gives at most 7.5%.
+- E3 Same settings: two-scale rule gives at most 7.5% false claims both at equal MSE and at equal typical ratio.
+- E4 Same settings: two-scale rule detects at least 80% as many real differences as the t-test on group differences.
+- E5 Raman and SERS, K = 20, m = 10: McNemar test over spectra gives more than 15% false claims in the balanced population, in
+  each of the two data sources.
+- E6 Same setting: t-test on per-patient error rates gives at most 7.5%.
+All results are reported whether or not a criterion is met.
+
+Practice audit: open-access full texts (Europe PMC) from analytical journals, 2024-2026, that combine Raman, SERS or infrared
+spectra with machine learning or chemometrics. Papers are drawn at random with a fixed seed. Recorded per paper: are predictive
+models compared; is a test or interval used for that comparison; are there several spectra per specimen; is the data split by
+specimen stated. The rules are fixed in `experiments/practice_audit.py` before reading; no paper is named as faulty.
