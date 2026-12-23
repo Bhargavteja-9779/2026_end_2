@@ -142,3 +142,30 @@ was retrained after the results had been seen. Added afterwards and exploratory:
 - Comparison of the planning formula with virtual studies (`planning_check.py`), and in populations with a known gain in accuracy
   (`planning_classes.py`). The planned numbers of patients gave 70 to 76% instead of 80% detection for a gain of ten points.
 - Leakage audit of the new collections (`leakage_audit_extension.py`).
+
+## Second extension (written and committed before any model of it was trained)
+Why: internal review named three weaknesses: patients represented by urine only and by classifiers of modest accuracy; all evidence
+from virtual studies in which the null was constructed; planned patient numbers that reached 70 to 76% instead of 80%.
+
+Data: Raman spectra of prostate tissue, benign against cancer (Zenodo 3962649, public domain), 4220 raw spectra, about four per tissue
+core, three hospitals. Known when this was written: number of spectra, cores, labels and hospitals. The data do not say which cores come
+from the same patient. The eight classifiers are therefore always trained on two hospitals and tested on the third, so that no
+patient can be on both sides. Tuning by core inside the training hospitals. Groups are cores. Two cores of one patient count as two groups,
+so the effect of patients may be underestimated. Fluorescence and substrate background are removed with an iterative polynomial fit
+of order 6 to each spectrum, fixed here. Seeds 11, 22, 33.
+
+Replication study, without any constructed null: a small study of K whole groups is drawn without replacement, each with up to m distinct
+spectra. The winner it claims (p < 0.05) is compared with the better model in all groups that were not drawn. Settings: classes K = 20, m = 10
+(tissue: m = 4); concentrations K = 5, m = 20 (ICRAF-ISRIC m = 5). 500 studies per pair of models. For tissue the remaining groups are
+taken from the other two hospitals only.
+
+Planning, corrected: the spread between patients is measured in a population in which the gain exists (patients re-weighted), not in
+the original one. This was derived from the urine data; tissue is the test.
+
+Criteria, averaged over pairs and seeds:
+- F1 Tissue, K = 20, m = 4, balanced population: McNemar test over spectra gives more than 7.5% false claims.
+- F2 Same setting: t-test on error rates per core gives at most 7.5%.
+- F3 Replication study: in each of urine Raman, SERS, tissue, AfSIS, ICRAF-ISRIC and KSSL mid-infrared, the usual test claims a winner that
+  the other groups contradict more often (per 100 studies) than the t-test on one value per group does.
+- F4 Tissue: with the corrected planning, a gain of ten points in accuracy is detected in 75 to 85% of studies.
+All results are reported whether or not a criterion is met.
