@@ -1,0 +1,11 @@
+Calibration: RMSEP lower by,5%,10%,20%,30%
+"KSSL soil, mid-infrared, projects",410 (315-502),99 (76-121),24 (19-29),11 (9-13)
+"AfSIS soil, mid-infrared, sites",321 (245-428),78 (60-103),19 (15-25),9 (8-11)
+"ICRAF-ISRIC soil, profiles a",1153 (968-1295),275 (231-309),63 (53-71),26 (22-29)
+"KSSL soil, vis-NIR, projects",197 (155-222),49 (39-54),13 (11-14),7 (6-7)
+"Milk, near-infrared, dates",162 (90-245),40 (23-60),11 (7-15),6 (5-8)
+Classification: accuracy higher by,5 points,10 points,15 points,20 points
+"Urine Raman, patients",338 (249-588),94 (72-151),48 (38-70),30 (26-41)
+"Urine SERS, participants",146 (112-181),46 (37-56),25 (20-31),17 (13-21)
+"Prostate tissue Raman, cores b",147 (138-172),52 (48-55),30 (28-32),21 (19-22)
+"Oesophageal tissue maps, patients c",40 (28-50),12 (9-17),7 (6-12),5 (4-9)

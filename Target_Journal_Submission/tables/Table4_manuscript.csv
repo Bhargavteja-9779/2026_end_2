@@ -1,11 +1,20 @@
-Calibration: RMSEP lower by,5%,10%,20%,30%
-"KSSL soil, mid-infrared, projects",410 (315-502),99 (76-121),24 (19-29),11 (9-13)
-"AfSIS soil, mid-infrared, sites",321 (245-428),78 (60-103),19 (15-25),9 (8-11)
-"ICRAF-ISRIC soil, profiles a",1153 (968-1295),275 (231-309),63 (53-71),26 (22-29)
-"KSSL soil, vis-NIR, projects",197 (155-222),49 (39-54),13 (11-14),7 (6-7)
-"Milk, near-infrared, dates",162 (90-245),40 (23-60),11 (7-15),6 (5-8)
-Classification: accuracy higher by,5 points,10 points,15 points,20 points
-"Urine Raman, patients",338 (249-588),94 (72-151),48 (38-70),30 (26-41)
-"Urine SERS, participants",146 (112-181),46 (37-56),25 (20-31),17 (13-21)
-"Prostate tissue Raman, cores b",147 (138-172),52 (48-55),30 (28-32),21 (19-22)
-"Oesophageal tissue maps, patients c",40 (28-50),12 (9-17),7 (6-12),5 (4-9)
+Criterion,Result,Outcome
+"E1. AfSIS, 5 × 20: paired t-test makes more than 15% false claims (centred)",44.2 (41.2-48.4),Met
+"E2. AfSIS and ICRAF-ISRIC, 5 groups: error-ratio t-test makes at most 7.5% (centred)",4.3 (4.0-4.7),Met
+E3. Same data: two-scale rule makes at most 7.5% at equal mean squared error and at equal typical ratio,2.1 (1.2-3.3); 1.5 (1.0-1.9),Met
+E4. Same data: two-scale rule detects at least 80% as many differences as the t-test on group means,72% (3.3% against 4.6%),Not met
+"E5. Raman and SERS, 20 × 10: McNemar test over spectra makes more than 15% false claims in each (balanced population)",Raman 36.8 (34.3-39.3); SERS 12.9 (11.7-14.0),Not met
+E6. Same data: t-test on error rates per patient makes at most 7.5%,4.7 (4.4-4.9),Met
+"F1. Tissue, 20 × 4: McNemar test over spectra makes more than 7.5% false claims (balanced population)",7.1 (6.5-7.9),Not met
+F2. Same data: t-test on error rates per core makes at most 7.5%,2.3 (2.1-2.6),Met
+F3. Replication study: usual test makes more contradicted claims than the t-test over groups in each of six collections,In 5 of 6; not in tissue,Not met
+F4. Tissue: planned number of cores detects a ten-point gain in 75 to 85% of studies,86.0%,Not met
+"G1. Tissue maps, 20 × 10, 50 and 100: Eq. (4) deviates from the observed false claims (paired t-test, centred) by at most 5 points on average",1.1 points,Met
+"G2. Maps, 20 × 50: McNemar test over spectra makes more than 15% false claims (balanced population)",24.1 (22.2-25.9),Met
+G3. Same data: t-test on error rates per patient makes at most 7.5%,5.1 (4.9-5.2),Met
+"G4. Same data: t-test on error rates per centre, three per patient counted as independent, makes more than 7.5%",11.8 (11.1-12.6),Met
+G5. Maps: planned number of patients detects a ten-point gain in 75 to 90% of studies,84.1%,Met
+A1. AUC: DeLong's test over spectra makes more than 15% false claims in urine Raman and in oesophageal maps,41.5 (39.6-43.2); 32.6 (30.7-34.5),Met
+A2. AUC: Eq. (4) deviates from the observed false claims by at most 5 points on average over four sources,1.2 points,Met
+A3. AUC: clustered test makes at most 7.5% in each of four sources,highest: 4.2 (3.9-4.5),Met
+"A4. AUC, complete data: more than half of the differences significant over spectra are lost when groups are counted, in urine Raman and in oesophageal maps",37%; 76%,Not met

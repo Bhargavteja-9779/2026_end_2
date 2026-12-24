@@ -65,3 +65,15 @@ def test_mcnemar_matches_scipy():
 def test_tilt_makes_mean_zero_and_keeps_equal_weights_when_nothing_to_do():
     r = np.random.default_rng(3); d = r.normal(.4, 1, 60); w = c.tilt(d); assert abs((w * d).sum()) < 1e-9 and abs(w.sum() - 1) < 1e-12 and (w > 0).all()
     e = np.r_[d - d.mean()]; assert np.allclose(c.tilt(e), 1 / 60, atol=1e-6); assert c.tilt(np.abs(d)) is None
+def test_auc_tool_matches_analysis_code_and_sklearn():
+    from sklearn.metrics import roc_auc_score
+    from compare_models import compare_auc
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "experiments")); import auc
+    r = np.random.default_rng(3); g = np.repeat(np.arange(24), 6); y = (g % 2).astype(bool); y[:3] = True; a, b = (y + r.normal(size=len(y)) + r.normal(size=24)[g] for _ in range(2)); a, b = a.round(1), b.round(1); t = compare_auc(y, a, b, g)
+    (v, u), (w, x) = auc.components(a[y], a[~y]), auc.components(b[y], b[~y]); d, p = auc.obuchowski(v - w, u - x, g[y], g[~y], 24)
+    assert t["auc_a"] == pytest.approx(roc_auc_score(y, a)) and t["difference"] == pytest.approx(d) and t["p_groups"] == pytest.approx(p) and t["p_delong"] == pytest.approx(float(auc.delong(v - w, u - x)))
+def test_clustered_auc_keeps_the_level_and_delong_does_not():
+    from compare_models import compare_auc
+    r = np.random.default_rng(5); g = np.repeat(np.arange(20), 10); y = g < 10; P = []
+    for _ in range(600): a, b = (y + r.normal(size=200) + r.normal(size=20)[g] for _ in range(2)); t = compare_auc(y, a, b, g); P.append((t["p_groups"], t["p_delong"]))
+    q = (np.array(P) < .05).mean(0); assert q[0] < .075 and q[1] > .2

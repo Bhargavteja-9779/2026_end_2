@@ -1,16 +1,5 @@
-Criterion,Result,Outcome
-"E1. AfSIS, 5 × 20: paired t-test makes more than 15% false claims (centred)",44.2 (41.2-48.4),Met
-"E2. AfSIS and ICRAF-ISRIC, 5 groups: error-ratio t-test makes at most 7.5% (centred)",4.3 (4.0-4.7),Met
-E3. Same data: two-scale rule makes at most 7.5% at equal mean squared error and at equal typical ratio,2.1 (1.2-3.3); 1.5 (1.0-1.9),Met
-E4. Same data: two-scale rule detects at least 80% as many differences as the t-test on group means,72% (3.3% against 4.6%),Not met
-"E5. Raman and SERS, 20 × 10: McNemar test over spectra makes more than 15% false claims in each (balanced population)",Raman 36.8 (34.3-39.3); SERS 12.9 (11.7-14.0),Not met
-E6. Same data: t-test on error rates per patient makes at most 7.5%,4.7 (4.4-4.9),Met
-"F1. Tissue, 20 × 4: McNemar test over spectra makes more than 7.5% false claims (balanced population)",7.1 (6.5-7.9),Not met
-F2. Same data: t-test on error rates per core makes at most 7.5%,2.3 (2.1-2.6),Met
-F3. Replication study: usual test makes more contradicted claims than the t-test over groups in each of six collections,In 5 of 6; not in tissue,Not met
-F4. Tissue: planned number of cores detects a ten-point gain in 75 to 85% of studies,86.0%,Not met
-"G1. Tissue maps, 20 × 10, 50 and 100: Eq. (4) deviates from the observed false claims (paired t-test, centred) by at most 5 points on average",1.1 points,Met
-"G2. Maps, 20 × 50: McNemar test over spectra makes more than 15% false claims (balanced population)",24.1 (22.2-25.9),Met
-G3. Same data: t-test on error rates per patient makes at most 7.5%,5.1 (4.9-5.2),Met
-"G4. Same data: t-test on error rates per centre, three per patient counted as independent, makes more than 7.5%",11.8 (11.1-12.6),Met
-G5. Maps: planned number of patients detects a ten-point gain in 75 to 90% of studies,84.1%,Met
+Collection,Spectra per group,"DeLong, spectra","Expected, Eq. (4)",Clustered test,"Complete data, DeLong",Clustered
+"Urine, Raman",8,41.5 (39.6-43.2),40.7,4.2 (3.9-4.5),70,44
+"Urine, SERS",10,21.8 (20.9-22.7),22.6,3.8 (3.6-4.1),64,20
+Prostate tissue,4,8.3 (7.8-8.7),9.1,3.6 (3.4-3.7),74,70
+Oesophageal maps,50,32.6 (30.7-34.5),33.6,4.0 (3.9-4.2),80,19

@@ -1,8 +1,10 @@
 """Compare two models on a test set whose samples or spectra come in groups (batch, patient, specimen, day, site).
 Concentrations:  python compare_models.py mydata.csv --y reference --a model_A --b model_B --group batch
 Classes:         python compare_models.py mydata.csv --y label --a model_A --b model_B --group patient --classes
+Class scores:    python compare_models.py mydata.csv --y label --a score_A --b score_B --group patient --auc diseased
 Concentrations: the two-scale rule claims a lower error only if the t-test on group differences and the t-test on group error ratios
-agree. Classes: t-test on the difference in error rate per group. The usual test that ignores groups is shown for contrast."""
+agree. Classes: t-test on the difference in error rate per group.
+Class scores: difference in the area under the ROC curve, with the clustered test of Obuchowski (1997) and a t reference. The usual test that ignores groups is shown for contrast."""
 import argparse
 import numpy as np, pandas as pd
 from scipy import stats
@@ -21,9 +23,21 @@ def compare_classes(y, a, b, group, level=.95):
     if K < 2: raise ValueError("At least two groups are needed.")
     d = np.bincount(g, wa - wb) / n; se = d.std(ddof=1) / np.sqrt(K); h = stats.t.ppf(.5 + level / 2, K - 1) * se; u, v = int((wa > wb).sum()), int((wb > wa).sum())
     return dict(groups=int(K), spectra=len(y), error_a=float((np.bincount(g, wa) / n).mean()), error_b=float((np.bincount(g, wb) / n).mean()), difference=float(d.mean()), low=float(d.mean() - h), high=float(d.mean() + h), p_groups=float(2 * stats.t.sf(abs(d.mean()) / se, K - 1)) if se > 0 else float(d.mean() == 0), p_mcnemar=float(stats.binomtest(u, u + v).pvalue) if u + v else 1.)
+def compare_auc(y, a, b, group, level=.95):
+    """y: True or 1 for the positive class; a, b: scores, higher values meaning positive; group: patient or specimen."""
+    y, a, b = np.asarray(y).astype(bool), np.asarray(a, float), np.asarray(b, float); _, g = np.unique(np.asarray(group), return_inverse=True); L = g.max() + 1; gp, gn = g[y], g[~y]; M, N = len(gp), len(gn); mp, mn = np.bincount(gp, minlength=L), np.bincount(gn, minlength=L); I, J = (mp > 0).sum(), (mn > 0).sum()
+    if I < 2 or J < 2: raise ValueError("At least two groups of each class are needed.")
+    def part(s): below = lambda x, r: (np.searchsorted(r, x, "left") + np.searchsorted(r, x, "right")) / (2 * len(r)); return below(s[y], np.sort(s[~y])), 1 - below(s[~y], np.sort(s[y]))
+    (va, ua), (vb, ub) = part(a), part(b); v, u = va - vb, ua - ub; d = v.mean(); p, q = np.bincount(gp, v, L) - mp * d, np.bincount(gn, u, L) - mn * d; s1, s0, s2 = I / (I - 1) * (p ** 2).sum() / M ** 2, J / (J - 1) * (q ** 2).sum() / N ** 2, 2 * L / (L - 1) * (p * q).sum() / (M * N)
+    se = np.sqrt(max(s1 + s0 + s2, 0)); df = (s1 + s0) ** 2 / max(s1 ** 2 / (I - 1) + s0 ** 2 / (J - 1), 1e-300); h = stats.t.ppf(.5 + level / 2, df) * se if se > 0 else 0.; w = np.sqrt(v.var(ddof=1) / M + u.var(ddof=1) / N)
+    return dict(groups=int(L), groups_positive=int(I), groups_negative=int(J), spectra=len(y), auc_a=float(va.mean()), auc_b=float(vb.mean()), difference=float(d), low=float(d - h), high=float(d + h), p_groups=float(2 * stats.t.sf(abs(d) / se, df)) if se > 0 else float(d == 0), p_delong=float(2 * stats.norm.sf(abs(d) / w)) if w > 0 else 1.)
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("csv"); [p.add_argument(f"--{k}", required=True) for k in ("y", "a", "b", "group")]; p.add_argument("--classes", action="store_true"); k = p.parse_args(); t = pd.read_csv(k.csv)
-    if k.classes:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("csv"); [p.add_argument(f"--{k}", required=True) for k in ("y", "a", "b", "group")]; p.add_argument("--classes", action="store_true"); p.add_argument("--auc", metavar="POSITIVE", help="a and b are scores; name of the positive class"); k = p.parse_args(); t = pd.read_csv(k.csv)
+    if k.auc:
+        t = t.dropna(subset=[k.y, k.a, k.b, k.group]); y = t[k.y].astype(str) == k.auc
+        if y.all() or not y.any(): raise SystemExit(f"The positive class {k.auc!r} must occur next to another class in column {k.y!r}.")
+        r = compare_auc(y, t[k.a], t[k.b], t[k.group]); print(f"{r['spectra']} spectra in {r['groups']} groups ({r['groups_positive']} positive, {r['groups_negative']} negative)\nArea under the ROC curve: A {r['auc_a']:.3f}, B {r['auc_b']:.3f}\nDifference A-B: {r['difference']:+.3f} (95% CI {r['low']:+.3f} to {r['high']:+.3f})\np, clustered test (recommended):            {r['p_groups']:.4f}\np, DeLong on all spectra (ignores groups):  {r['p_delong']:.4f}"); r["groups"] = min(r["groups_positive"], r["groups_negative"])
+    elif k.classes:
         r = compare_classes(t[k.y], t[k.a], t[k.b], t[k.group]); print(f"{r['spectra']} spectra in {r['groups']} groups\nMean error rate per group: A {r['error_a']:.3f}, B {r['error_b']:.3f}\nDifference A-B: {r['difference']:+.3f} (95% CI {r['low']:+.3f} to {r['high']:+.3f})\np, t-test on groups (recommended):         {r['p_groups']:.4f}\np, McNemar on all spectra (ignores groups): {r['p_mcnemar']:.4f}")
     else:
         r = compare(t[k.y], t[k.a], t[k.b], t[k.group]); print(f"{r['samples']} samples in {r['groups']} groups\nRMSEP: A {r['rmsep_a']:.4g}, B {r['rmsep_b']:.4g}\nTypical RMSE ratio A/B per group: {r['rmse_ratio']:.3f} (95% CI {r['ratio_low']:.3f} to {r['ratio_high']:.3f}); A better in {r['groups_favouring_a']} of {r['groups']} groups\nCorrelation of loss differences within groups: {r['icc']:.3f}\np, two-scale rule (recommended):              {r['p_two_scale']:.4f}\n   t-test on error ratios:                    {r['p_log_ratio']:.4f}\n   t-test on group mean differences:          {r['p_group_means']:.4f}\np, paired t-test on samples (ignores groups): {r['p_samples']:.4f}")

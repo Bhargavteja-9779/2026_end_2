@@ -41,7 +41,7 @@ def main():
             if v is None: continue
             if v[1] is not None: a.plot([100 * v[1], 100 * v[2]], [i + dy] * 2, color=col, lw=1.4)
             a.plot(100 * v[0], i + dy, mk, ms=5.2, mfc=fc, mec=col, mew=1.2, label=None if sc in seen else L[sc], clip_on=False, ls="none"); seen.add(sc)
-    a.axvline(5, color=INK, lw=.9, ls=(0, (4, 3))); a.axhline(5.5, color=GRID, lw=1); a.set_yticks(range(len(ts)), [NAME[t] for t in ts]); a.invert_yaxis(); a.set_xlim(0); a.set_xlabel("False claims at nominal 5% (%)"); a.grid(axis="y", visible=False); a.legend(loc="upper center", bbox_to_anchor=(.3, 1.24), ncol=1, fontsize=7.2); save(f, out, "Fig4_all_tests")
+    a.axvline(5, color=INK, lw=.9, ls=(0, (4, 3))); a.axhline(5.5, color=GRID, lw=1); a.set_yticks(range(len(ts)), [NAME[t] for t in ts]); a.invert_yaxis(); a.set_xlim(0); a.set_xlabel("False claims at nominal 5% (%)"); a.grid(axis="y", visible=False); a.legend(loc="upper center", bbox_to_anchor=(.3, 1.24), ncol=1, fontsize=7.2); save(f, out, "FigS5_all_tests")
     # 5 few groups: error and power
     f, ax = plt.subplots(1, 2, figsize=(7.1, 2.6)); w = R[(R.m == 10) & (R.K <= 10)]; u = Q[(Q.m == 10) & (Q.K <= 10) & (Q.set != "milk (cows)")]
     for a, sc, t, yl in ((ax[0], "shift", "a", "False claims (%)"), (ax[1], "actual", "b", "Differences detected (%)")): lines(a, w, ["group_t", "moderated_same"], sc); cl(a, u, "group_logratio", "logratio_" + sc); a.set_title(t); a.set_ylabel(yl); a.set_xlabel("Groups in the test set, K"); a.set_ylim(0); a.set_xticks([2, 3, 4, 5, 8, 10])

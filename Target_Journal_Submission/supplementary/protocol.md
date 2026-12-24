@@ -243,3 +243,9 @@ preprocessed spectra that lies between groups (within classes) is computed at ea
 Addition, made while the classifiers were being trained and before any score had been read: 42 of the 1012 prostate cores hold spectra of both classes. They
 cannot be drawn as a group of one class and are left out of the virtual studies. They stay in the complete-data test, for which
 Obuchowski's general formula with its covariance term is used.
+
+### Outcome of the fourth extension
+A1 was met (urine Raman 41.5%, oesophageal maps 32.6%), A2 (mean deviation 1.2 points) and A3 (3.6 to 4.2%) as well. A4 was **not** met: in the
+complete urine data 37% of the significant differences in AUC were lost, not more than half (oesophageal maps 76%). SERS (21.8%) was intermediate and
+prostate tissue (8.3%) low, as expected. All class decisions of the 15 repeated trainings were identical to the first ones. A separate program gave
+40.9, 21.7, 7.3 and 32.8%. The correlation of the spectra was examined after the other results were known.
