@@ -213,3 +213,29 @@ G5: 84.1%. An independent program gave 23.9% for G2 and 5.1% for G3. The range o
 because F4 had been exceeded slightly. The formula in G1 used the correlation from all data, not an estimate from each small study.
 Exploratory question on soil groups: concentration and spectral distance explained almost none of the difference between two models
 (median cross-validated explained variance 3% for KSSL, 0% for ICRAF-ISRIC, negative for AfSIS).
+
+## Fourth extension (written and committed before any class score had been stored and any area under the curve computed)
+Why: classes had been compared by accuracy only, whereas many clinical papers report the area under the ROC curve (AUC). One paper in the audit
+used the DeLong test. So far only the class decisions (0 or 1) of the classifiers have been stored, so nothing is known about their AUC.
+
+The eight classifiers are trained again with unchanged data, folds, settings and seeds, now also storing a continuous score. The class
+decisions must agree with the stored ones; any difference is reported. The AUC is computed over all pairs of spectra from different classes, each
+group having equal weight. Its true difference between two models is the value for the whole collection.
+
+Virtual studies: ten groups of each class, drawn with replacement; within a group all spectra are distinct. m = 8 for urine Raman, 10 for SERS, 4 for
+prostate tissue, 50 for oesophageal maps. Groups with fewer than m spectra are left out. 1000 studies per pair of models. The true difference is subtracted
+(centred), so that every significant result is a false claim.
+Tests: DeLong's test over spectra (normal reference), and the clustered version of Obuchowski (1997) with the t distribution and Welch's degrees of
+freedom instead of the normal distribution, because groups are few. The use of the t distribution is decided here, before any result.
+
+Criteria, averaged over pairs and seeds:
+- A1 DeLong's test over spectra gives more than 15% false claims in urine Raman and in oesophageal maps (each).
+- A2 Eq. (4) carries over: with the intraclass correlation of the structural components (all data), the expected rate differs from the observed one by at
+  most 5 percentage points on average over all pairs, seeds and the four collections (each collection with equal weight).
+- A3 The clustered test gives at most 7.5% false claims in each of the four collections.
+- A4 Complete data, no virtual studies: of the differences in AUC that are significant with DeLong's test over spectra, more than half are no longer
+  significant with the clustered test, in urine Raman and in oesophageal maps (each).
+Expected but not made a criterion: little excess for prostate tissue, an intermediate one for SERS.
+
+Exploratory, no criterion: is the correlation within groups visible in the spectra themselves? For every collection, the share of the variance of the
+preprocessed spectra that lies between groups (within classes) is computed at each wavenumber and compared with the correlation of the loss differences.
