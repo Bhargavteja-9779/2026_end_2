@@ -1,6 +1,6 @@
 """Train eight classifiers with five-fold cross-validation by patient; tuning uses the training patients only.
 Tissue: trained on two hospitals and tested on the third, because the data do not say which cores share a patient.
-python experiments/classify.py --data urine|sers532|sers633|tissue|oes --seed 11 [--quick]"""
+python experiments/classify.py --data urine|sers532|sers633|tissue|oes|blood|locust --seed 11 [--quick]"""
 import argparse, json, pathlib, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT), str(ROOT / "experiments")]
 import numpy as np
@@ -11,7 +11,7 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.svm import SVC
 from src import models as M
 from train import claim
-LABEL = dict(urine="diabetes", sers532="stroke", sers633="stroke", tissue="cancer", oes="neoplasia")
+LABEL = dict(urine="diabetes", sers532="stroke", sers633="stroke", tissue="cancer", oes="neoplasia", blood="lyme", locust="isolated")
 
 class Clf(M.Skl):
     """Same preprocessing as the regression models: first derivative, SNV, standardisation, optional 40 principal components."""

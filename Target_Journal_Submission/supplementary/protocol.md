@@ -277,3 +277,53 @@ result: most cores have only four spectra, and drawing four distinct ones takes 
 formula allows for it. With spectra drawn with replacement, as in the earlier checks of the formula, detection lay between 81 and 89% for every
 collection and measure. A separate program gave 28.1 and 30.6% for urine Raman, 11.4 and 9.0% for SERS at 532 nm, 28.2 and 16.7% for oesophageal maps (first
 seed only; for the maps the main program gives 28.1 and 16.8% for that seed). With 18 patients with neoplasia, the three seeds differ widely (13 to 28%).
+
+## Changes after internal review 1 (written before any of the results below was available)
+Part A is **post hoc**: the data, the models and most earlier results were known. Part B is new data and was fixed before any model of it was trained.
+
+### Part A. Post hoc analyses of the existing predictions
+A-i. *Decision without a test.* Third rule in the replication study: the model with the better observed figure is named the winner, without any test. The studies are
+the ones already drawn. Reported: how often this winner is contradicted by the groups not drawn, next to the test over spectra and the test over groups.
+
+A-ii. *Primary drawing scheme.* From now on: groups drawn with replacement, all spectra (samples) of a group in a study distinct. This is the scheme of the third to fifth extensions.
+Every collection and setting for which the groups are large enough is computed again (`primary.py`), with the same tests, nulls and number of studies. Groups with fewer
+than m spectra are left out, except that urine samples with eight or nine scans enter with the scans they have when m = 10. The results with repeated spectra move
+to the supplement. The criteria E1 to E6, F1 and F2 stay as they were judged; their values under the primary scheme are reported next to them, whatever they are.
+For concentrations all tests are compared under the same null (equal mean squared error), and the centred rate is reported in addition, for 5, 10, 20 and 30 groups.
+The recommended test is one: the t-test on one value per group. The two-scale rule moves to the supplement.
+
+A-iii. *Stability of the winner.* For every collection, property and pair of models: is the same model better (mean over groups of the complete test data) for all three training seeds? And
+of the differences that are significant over groups in the complete data for one seed, how many are not significant, or reversed, for another seed?
+
+A-iv. *Design effect estimated inside a study.* Expected rate from Eq. (4) with the design effect estimated in each virtual study, against the observed rate of the pair.
+Reported: mean absolute deviation, and how often a design effect above 2 is estimated below 1.25.
+
+A-v. *Planning.* Effective share of groups and range over the three seeds are added for every entry; entries with a median effective share below 50% are marked as extrapolation.
+
+A-vi. *Worked case for the main text.* Rule, fixed before the pair was looked at: oesophageal maps (most spectra per patient), first seed (11); the model with the highest accuracy over
+spectra among the six that are not PLS-DA, against PLS-DA on SNV-corrected spectra (the usual chemometric reference, first in the list). Reported: both accuracies, exact McNemar test over all spectra,
+t-test and 95% interval over patients, design effect. The same rule is applied to all other classification collections and reported in the supplement, whatever comes out.
+
+### Part B. Sixth extension: classifiers with high published accuracy
+Why: all classifiers so far are weak or moderate. With few errors the correlation and spread of the loss differences could be different.
+
+Search: Zenodo was searched on 24 December 2026 with 18 queries on Raman, SERS, infrared and near-infrared classification data. Rule for choosing: two classes; one identified group (patient, animal,
+sample) for each spectrum; at least 20 groups per class; at least 20 spectra per group; a licence that permits reuse; published performance of about 0.9 or higher for single spectra. Two collections met the rule, and both
+are used. Only identifiers, labels, group sizes and wavenumber axes had been read when this was written.
+- Raman spectra of human blood samples, Lyme disease positive or negative by serology (Zenodo 18987524, CC-BY 4.0). The file joins two campaigns. In the older one some spectra are listed under two sample names, and the
+  share of positive samples differs between campaigns. Only the newer campaign is therefore used (codes LD104347 to LD104453): 104 samples in the file, 40 and 64 per class, 24 to 60 spectra each. The type codes C and SN
+  are read as positive and seronegative because their numbers match the published 42 and 65.
+- Raman spectra (488 nm) of the haemolymph of desert locusts kept isolated or crowded (Zenodo 19653302, CC-BY 4.0), file `CvI_Raw.csv`: 200 insects, 100 per class, 25 spectra each. The group is the insect. Insects come from
+  several rearing months; both classes occur in most of them. Effects of rearing batches, if any, are not covered by this grouping.
+Preparation as for the tissue data (exact duplicates removed, polynomial background of order 6), range 500 to 1800 cm^-1 (locusts: 930 to 1800, where their file starts), step 2. The eight classifiers with unchanged settings,
+five folds by group, seeds 11, 22, 33.
+
+Virtual studies: primary scheme, 20 groups, m = 10 and 20, 2000 studies per pair (`primary.py`); AUC, complete data, replication and planning as for the other collections.
+
+Condition (not a criterion): the collections serve their purpose if the best model reaches a balanced accuracy above 0.9. If they do not, this is reported and the statement on accurate classifiers is not made for them.
+
+Criteria, averaged over pairs and seeds:
+- C1 Eq. (4), with the intraclass correlation from all data, differs from the observed rate of the paired t-test over spectra (centred, m = 10 and 20) by at most 5 percentage points on average, in each of the two collections.
+- C2 McNemar test over spectra, m = 20, balanced population: more than 7.5% false claims in each of the two collections.
+- C3 t-test on error rates per group, same setting: at most 7.5% in each.
+All results are reported whether or not a criterion is met.

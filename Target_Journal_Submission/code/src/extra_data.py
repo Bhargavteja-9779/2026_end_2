@@ -3,7 +3,9 @@ python -m src.extra_data soil  OSSL_PARQUET OUT_DIR
 python -m src.extra_data urine RAW_TSV META_TSV OUT_DIR
 python -m src.extra_data tissue EXTRACTED_DIR OUT_DIR
 python -m src.extra_data oes    DOWNLOAD_DIR OUT_DIR       (reads an 8.4 GB file)
-python -m src.extra_data stroke EXTRACTED_DIR OUT_DIR      (needs renishawWiRE)"""
+python -m src.extra_data stroke EXTRACTED_DIR OUT_DIR      (needs renishawWiRE)
+python -m src.extra_data blood  AllSpectraRaw_LD.csv OUT_DIR
+python -m src.extra_data locust CvI_Raw.csv OUT_DIR"""
 import json, pathlib, pickle, re, sys
 import numpy as np, pandas as pd
 from src.data import G, dedupe
@@ -101,4 +103,19 @@ def maps(X, wn, m, total, out):
     np.savez(pathlib.Path(out) / "oes.npz", X=X[i], axis=ax, group=np.array([f"p{k}" for k in m.patientID]), centre=m.centre.to_numpy(), y_neoplasia=(m.y >= 2).to_numpy(float)); n = m.groupby("patientID").size()
     note(out, "oes", blank_spectra_removed=int(blank), spectra_in_collection=int(total), spectra_used=len(i), exact_duplicates_removed=int(len(X) - len(i)), groups=len(n), group_size_range=[int(n.min()), int(n.max())], patients_with_neoplasia=int(m[m.y >= 2].patientID.nunique()), neoplasia=int((m.y >= 2).sum()))
 
-if __name__ == "__main__": dict(oes=oes, tissue=tissue, soil=soil, urine=urine, stroke=stroke)[sys.argv[1]](*sys.argv[2:])
+def table(name, X, wn, g, y, target, lo, out):
+    """Spectra with an identified group from a plain table: same treatment as the tissue data."""
+    ax = np.arange(lo, 1801., 2.); X = debaseline(np.array([np.interp(ax, wn, x) for x in X])).astype("float32"); i = dedupe(X); g, y = g[i], y[i]; u, n = np.unique(g, return_counts=True)
+    assert all(len(set(y[g == k])) == 1 for k in u); np.savez(pathlib.Path(out) / f"{name}.npz", X=X[i], axis=ax, group=g, **{f"y_{target}": y.astype(float)})
+    note(out, name, spectra=len(i), exact_duplicates_removed=int(len(X) - len(i)), groups=len(u), positive_groups=len(set(g[y == 1])), group_size_range=[int(n.min()), int(n.max())])
+
+def blood(f, out):
+    """Lyme disease: newer campaign only (codes LD...); the running number of the scan is stripped from the label."""
+    d = pd.read_csv(f); g = d.Label.str.replace(r"\s+\d+$", "", regex=True).str.strip(); k = (g.str.startswith("LD") & (d.Include == 1)).to_numpy(); c = d.columns[4:]
+    table("blood", d.loc[k, c].to_numpy(float), c.to_numpy(float), g[k].to_numpy(str), (d.Type[k] == "C").to_numpy(int), "lyme", 500., out)
+
+def locust(f, out):
+    """Haemolymph of locusts: isolated (1) or crowded (0); one group = one insect."""
+    d = pd.read_csv(f); c = d.columns[5:]; table("locust", d[c].to_numpy(float), c.to_numpy(float), d.Sample.str.strip().to_numpy(str), (d.Env == "I").to_numpy(int), "isolated", 930., out)
+
+if __name__ == "__main__": dict(blood=blood, locust=locust, oes=oes, tissue=tissue, soil=soil, urine=urine, stroke=stroke)[sys.argv[1]](*sys.argv[2:])
