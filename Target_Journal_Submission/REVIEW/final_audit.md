@@ -7,7 +7,7 @@ The experiments support the claims as written. This is not a prediction of accep
 ## Only the authors can do these
 1. Read and check the manuscript, and confirm the responsibility statement in the AI declaration.
 2. Confirm the names, affiliation and corresponding author, which were copied from the public record of the authors' earlier
-   Talanta paper. Check the CRediT roles: at the user's request both authors have equal roles; the AI system chose the ten roles, and both authors must confirm that each is true. (No funding and no competing
+   Talanta paper. Check the CRediT roles: at the user's request both authors have equal roles; the list was shortened to four roles (conceptualization, methodology, validation, review and editing). The AI system chose them, and both authors must confirm that each is true. (No funding and no competing
    interests: stated by the user; both authors should confirm.)
 3. Compare the manuscript with Talanta's current Guide for Authors, which could not be read automatically.
 4. Confirm the quartile in JCR and the publication charge.
