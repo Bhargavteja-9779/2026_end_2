@@ -77,3 +77,8 @@ def test_clustered_auc_keeps_the_level_and_delong_does_not():
     r = np.random.default_rng(5); g = np.repeat(np.arange(20), 10); y = g < 10; P = []
     for _ in range(600): a, b = (y + r.normal(size=200) + r.normal(size=20)[g] for _ in range(2)); t = compare_auc(y, a, b, g); P.append((t["p_groups"], t["p_delong"]))
     q = (np.array(P) < .05).mean(0); assert q[0] < .075 and q[1] > .2
+def test_only_restricts_the_class_comparison(tmp_path):
+    import subprocess, pandas as pd; r = np.random.default_rng(5); g = np.repeat(np.arange(20), 5); y = np.where(g % 2, "ill", "well"); f = lambda q: np.where(r.random(100) < q, y, np.where(y == "ill", "well", "ill")); t = pd.DataFrame(dict(y=y, a=f(.9), b=f(.6), g=g)); t.to_csv(tmp_path / "x.csv", index=False)
+    from compare_models import compare_classes
+    k = t[t.y == "ill"]; w = compare_classes(k.y, k.a, k.b, k.g); q = lambda *x: subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parents[1] / "compare_models.py"), str(tmp_path / "x.csv"), "--y", "y", "--a", "a", "--b", "b", "--group", "g", *x], capture_output=True, text=True)
+    out = q("--classes", "--only", "ill"); assert "50 spectra in 10 groups" in out.stdout and f"{w['p_groups']:.4f}" in out.stdout; assert q("--only", "ill").returncode and q("--classes", "--only", "none").returncode

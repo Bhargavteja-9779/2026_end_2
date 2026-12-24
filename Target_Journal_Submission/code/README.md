@@ -45,6 +45,7 @@ Stages are `data`, `train`, `simulate`, `analyse`; `--from simulate` starts part
 - `experiments/replication.py`, `whole_data.py`, `design_effect.py`, `planning_corrected.py` the second extension
 - `experiments/dense_maps.py` the third extension; `dense_maps_check.py` recomputes it without the project code
 - `experiments/auc.py`, `auc_check.py` area under the ROC curve, and its recomputation without the project code
+- `experiments/class_rates.py`, `class_rates_check.py` sensitivity and specificity, and their recomputation without the project code
 - `experiments/spectral_correlation.py` correlation within groups in the spectra themselves (needs the processed spectra)
 - `experiments/matrix_effects.py` which soil groups favour which model (needs the processed spectra, not only the predictions)
 - `experiments/make_workbook.py` writes the spreadsheet tool in `../supplementary/` (recalculate it once in a spreadsheet program)
@@ -64,7 +65,7 @@ One row per test spectrum or sample, with the reference value or class, both pre
 The same tests, except the one for the area under the ROC curve, are in `../supplementary/Model_comparison_tool.xlsx`. For concentrations the script shows the t-test on group means and
 the stricter two-scale rule: a lower error is claimed only if the t-test on group means and the
 t-test on group error ratios are both significant in the same direction. For classes it compares the error rates of the two
-models patient by patient, and with `--auc` the areas under the ROC curve by the clustered test of Obuchowski (1997). The moderated test in `src/comparison.py` made too many false claims in this study and is kept only
+models patient by patient (add `--only CLASS` for the sensitivity or specificity alone), and with `--auc` the areas under the ROC curve by the clustered test of Obuchowski (1997). The moderated test in `src/comparison.py` made too many false claims in this study and is kept only
 to reproduce that result.
 
 ## Checks

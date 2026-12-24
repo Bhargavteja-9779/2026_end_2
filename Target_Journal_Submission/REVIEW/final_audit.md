@@ -18,15 +18,15 @@ The experiments support the claims as written. This is not a prediction of accep
 ## Checks made on this version
 | Check | Result |
 |---|---|
-| Unit tests | 22 passed, including the spreadsheet against the script |
+| Unit tests | 23 passed, including the spreadsheet against the script |
 | Pipeline from a fresh copy, quick mode | Completed without errors, extension included, starting from the processed data |
 | Headline numbers of the first study recomputed with separate code | Largest difference 0.24 percentage points over ten numbers |
-| Headline numbers of the extension recomputed with separate code | Raman 36.7 (paper 36.8), SERS 12.9 (12.9), AfSIS 44.2 (44.2), per-patient test 4.5 and 4.7 (4.4 and 4.8), two-scale rule 3.1 (3.2), prostate tissue 7.3 (7.1), tissue maps 23.9 (24.1) and 5.1 (5.1); AUC with DeLong's test: urine Raman 40.9 (41.5), SERS 21.7 (21.8, both lasers), prostate 7.3 (8.3), maps 32.8 (32.6) |
+| Headline numbers of the extension recomputed with separate code | Raman 36.7 (paper 36.8), SERS 12.9 (12.9), AfSIS 44.2 (44.2), per-patient test 4.5 and 4.7 (4.4 and 4.8), two-scale rule 3.1 (3.2), prostate tissue 7.3 (7.1), tissue maps 23.9 (24.1) and 5.1 (5.1); AUC with DeLong's test: urine Raman 40.9 (41.5), SERS 21.7 (21.8, both lasers), prostate 7.3 (8.3), maps 32.8 (32.6); sensitivity and specificity, first seed: urine Raman 28.1 and 30.6 (27.6 and 30.5), maps 28.2 and 16.7 (28.1 and 16.8) |
 | Classifiers trained again | All 15 sets (five data sets, three seeds): identical class decisions |
 | References | 33 journal DOIs match Crossref, 4 data DOIs match DataCite, 4 arXiv entries |
 | Numbers in the text | Read from result files; the few design constants are typed |
 | Data leakage | No shared groups between training and test; no spectrum in two groups of the extension data |
-| Criteria fixed before training the extension models | First extension 4 of 6 met, second 1 of 4, third 5 of 5, AUC 3 of 4; all failures reported |
+| Criteria fixed before training the extension models | First extension 4 of 6 met, second 1 of 4, third 5 of 5, AUC 3 of 4, sensitivity and specificity 3 of 4; all failures reported |
 | Hypotheses of the first study | 2 of 5 supported; all reported |
 | Fresh copy in **full** mode | Completed from the processed data. All simulations and analyses were repeated and all 45 regenerated result files are identical to the stored ones (the literature audit and the raw-data leakage audit of the first study were not repeated). Four of 60 model sets were deleted and retrained (tissue, SERS, soil, milk); their predictions are identical on this processor. The other sets were not retrained. A first attempt failed: three first-study scripts read extension files as well. This was corrected before the run reported here |
 | Third extension from a fresh copy | Quick mode of the whole pipeline completed. One of the three new model sets was deleted and retrained: identical predictions. The seven new result files were deleted and computed again: all identical. The full mode was not repeated for the older parts, which did not change |
@@ -46,9 +46,10 @@ The experiments support the claims as written. This is not a prediction of accep
 | Patient numbers for planning | Table 4, `planning_corrected.json` | Good: 82 to 86% detection for four collections where 80% was planned |
 | Measuring a patient at several centres does not replace further patients | Criterion G4, Fig. 6b | Strong for this data set |
 | DeLong's test over spectra gives 8 to 42% false claims; the clustered test about 4% | Table 3, criteria A1 to A3 | Strong for these data |
+| The McNemar test over spectra gives false claims for sensitivity and specificity (16 to 30% in urine Raman and tissue maps) | Table S39, criteria B1 to B3 | Good; only 18 patients with neoplasia, three seeds differ (13 to 28%) |
 | The correlation of the spectra is usually an upper limit | Fig. 7 | Moderate: exploratory, ten partly related data sets |
 | Few recent papers test differences between algorithms | Section 3.12 | Moderate; one reader, open-access papers only |
 
 ## Known limits of this review process
-All 24 reviews were written by the same AI system that did the work. They found real faults and changed several headline numbers,
+All 25 reviews were written by the same AI system that did the work. They found real faults and changed several headline numbers,
 but they do not replace a reading by a statistician and an analytical chemist.

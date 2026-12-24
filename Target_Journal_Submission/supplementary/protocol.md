@@ -269,3 +269,11 @@ Criteria, averaged over pairs and seeds, separately for sensitivity and specific
 - B4 Planning as in the corrected form (spread measured in a population that has the gain): the planned number of patients of the class detects a
   ten-point gain in 75 to 90% of studies in each of the four collections (mean of both measures).
 Exploratory: share of significant differences lost in the complete data; number of patients needed. All results are reported whether or not a criterion is met.
+
+### Outcome of the fifth extension
+B1, B2 and B3 were met, B4 was **not** met. B1: urine Raman 27.1% (sensitivity) and 29.5% (specificity), oesophageal maps 20.1 and 15.9%. B2: mean deviation
+1.2 points. B3: 3.0 to 5.4%. B4: detection was 86 to 88% in urine and oesophageal data but 97% in prostate tissue, above the range. Reason, examined after the
+result: most cores have only four spectra, and drawing four distinct ones takes all of them, so that no sampling error within the core remains, whereas the
+formula allows for it. With spectra drawn with replacement, as in the earlier checks of the formula, detection lay between 81 and 89% for every
+collection and measure. A separate program gave 28.1 and 30.6% for urine Raman, 11.4 and 9.0% for SERS at 532 nm, 28.2 and 16.7% for oesophageal maps (first
+seed only; for the maps the main program gives 28.1 and 16.8% for that seed). With 18 patients with neoplasia, the three seeds differ widely (13 to 28%).

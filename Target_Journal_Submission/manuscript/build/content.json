@@ -28,7 +28,7 @@
   },
   {
    "t": "p",
-   "x": "Papers on Raman, surface-enhanced Raman (SERS) and infrared analysis often conclude that one algorithm outperforms another. The usual tests treat every spectrum as independent, although many come from the same patient, batch or site. We measured how often this produces false winners. Eight models per task were applied to eight public collections of soil, milk, urine and tissue spectra. Their average difference over all unseen groups served as the truth, and thousands of small studies were drawn. With 20 patients, the McNemar test over spectra declared a winner between equally accurate classifiers in 32% of studies for urine Raman, 24% for tissue maps and 9% for SERS, instead of 5%. For areas under the ROC curve, DeLong's test reached 41%, 33% and 22%. The design effect, computed from the correlation within groups, predicted such rates in two tests fixed in advance. An upper limit of this correlation could usually be read from the spectra themselves, before any model was trained. On the complete real data, 57% to 75% of the significant differences in accuracy for urine and tissue maps disappeared when patients were counted. One error rate per patient, or a clustered test for the area under the curve, kept false claims near 5%. For concentrations, one mean squared error per batch removed most of them. Thirteen of 19 criteria fixed in advance were met. Establishing a ten-point gain in accuracy took about 12 to 94 patients. A spreadsheet and a script apply the tests."
+   "x": "Papers on Raman, surface-enhanced Raman (SERS) and infrared analysis often conclude that one algorithm outperforms another. The usual tests treat every spectrum as independent, although many come from the same patient, batch or site. We measured how often this produces false winners. Eight models per task were applied to eight public collections of soil, milk, urine and tissue spectra. Their average difference over all unseen groups served as the truth, and thousands of small studies were drawn. With 20 patients, the McNemar test over spectra declared a winner between equally accurate classifiers in 32% of studies for urine Raman, 24% for tissue maps and 9% for SERS, instead of 5%. For areas under the ROC curve, DeLong's test reached 41%, 33% and 22%. The design effect, computed from the correlation within groups, predicted such rates in two tests fixed in advance. An upper limit of this correlation could usually be read from the spectra themselves, before any model was trained. On the complete real data, 57% to 75% of the significant differences in accuracy for urine and tissue maps disappeared when patients were counted. One error rate per patient, or a clustered test for the area under the curve, kept false claims near 5%. For concentrations, one mean squared error per batch removed most of them. Sixteen of 23 criteria fixed in advance were met. Establishing a ten-point gain in accuracy took about 12 to 94 patients. A spreadsheet and a script apply the tests."
   },
   {
    "t": "p",
@@ -281,7 +281,7 @@
   },
   {
    "t": "p",
-   "x": "A protocol was committed to version control before the first models were trained. The test on error ratios and the two-scale rule were added after first results had been seen. The later steps were judged by 19 criteria committed beforehand: six (E1 to E6) before the first extension was modelled; four (F1 to F4) before the prostate models were trained and the replication study and the corrected planning were run; five (G1 to G5) before the third extension was modelled, to test Eq. (4), which had been found in an exploratory analysis, on new patients; and four (A1 to A4) before AUC values were computed. For AUC the classifiers were trained again to store continuous scores; all class decisions were identical to the first ones. The criteria with their outcomes are in Table S41."
+   "x": "A protocol was committed to version control before the first models were trained. The test on error ratios and the two-scale rule were added after first results had been seen. The later steps were judged by 23 criteria committed beforehand: six (E1 to E6) before the first extension was modelled; four (F1 to F4) before the prostate models were trained and the replication study and the corrected planning were run; five (G1 to G5) before the third extension was modelled, to test Eq. (4), which had been found in an exploratory analysis, on new patients; four (A1 to A4) before AUC values were computed; and four (B1 to B4) before sensitivity and specificity were compared. For AUC the classifiers were trained again to store continuous scores; all class decisions were identical to the first ones. The criteria with their outcomes are in Table S42."
   },
   {
    "t": "h2",
@@ -323,7 +323,7 @@
   },
   {
    "t": "p",
-   "x": "**AUC.** Ten patients or cores of each class were drawn, with 4 to 50 distinct spectra each, and the true difference in AUC was subtracted. For Eq. (4), ρ was computed from DeLong's components, which give for each spectrum the share of spectra of the other class that it is ranked against correctly."
+   "x": "**AUC.** Ten patients or cores of each class were drawn, with 4 to 50 distinct spectra each, and the true difference in AUC was subtracted. For Eq. (4), ρ was computed from DeLong's components, which give for each spectrum the share of spectra of the other class that it is ranked against correctly. Sensitivity and specificity were compared like accuracy, with 20 groups drawn from one class only and distinct spectra."
   },
   {
    "t": "p",
@@ -629,7 +629,7 @@
   },
   {
    "t": "h2",
-   "x": "3.5. Tests of the area under the ROC curve"
+   "x": "3.5. AUC, sensitivity and specificity"
   },
   {
    "t": "p",
@@ -697,12 +697,16 @@
    "note": null
   },
   {
+   "t": "p",
+   "x": "Sensitivity and specificity, the usual figures for a diagnosis, depend on the patients of one class only. With 20 patients of that class, the McNemar test over spectra made 27.1% (sensitivity) and 29.5% (specificity) false claims for urine Raman, 20.1% and 15.9% for oesophageal maps, and 12.2% and 8.6% for SERS. With one rate per patient, no figure exceeded 5.4% (Table S39). To establish a gain of ten points in urine Raman, about 79 diabetic patients are needed for sensitivity and 120 non-diabetic patients for specificity."
+  },
+  {
    "t": "h2",
    "x": "3.6. Criteria fixed in advance"
   },
   {
    "t": "p",
-   "x": "Thirteen of the 19 criteria were met (Table S41): four of six in the first extension, one of four in the second, all five in the third and three of the four on AUC. Six were missed. The two-scale rule detected 72% as many differences as the *t*-test on group means, not the 80% required (E4). The McNemar test made fewer false claims than expected for SERS (12.9%, not above 15%; E5) and for prostate tissue (7.1%, not above 7.5%; F1), and the replication study agreed with our expectation in five collections but not in prostate tissue (F3). All three reflect the low design effect of these data. The corrected planning reached 86% detection instead of at most 85% (F4), so it asks for slightly more groups than necessary; the range preset for the third extension was therefore wider (up to 90%). In the complete urine data 37% of the significant differences in AUC were lost, not more than half (A4)."
+   "x": "Sixteen of the 23 criteria were met (Table S42): four of six in the first extension, one of four in the second, all five in the third, and three of four each on AUC and on sensitivity and specificity. Seven were missed. The two-scale rule detected 72% as many differences as the *t*-test on group means, not the 80% required (E4). The McNemar test made fewer false claims than expected for SERS (12.9%, not above 15%; E5) and for prostate tissue (7.1%, not above 7.5%; F1), and the replication study agreed with our expectation in five collections but not in prostate tissue (F3). All three reflect the low design effect of these data. The corrected planning reached 86% detection instead of at most 85% (F4), so it asks for slightly more groups than necessary; the range preset for the third extension was therefore wider (up to 90%). In the complete urine data 37% of the significant differences in AUC were lost, not more than half (A4). Planned studies of sensitivity and specificity detected 97% of ten-point gains in prostate tissue, not at most 90% (B4), because drawing all four spectra of a core leaves no sampling error within it."
   },
   {
    "t": "p",
@@ -917,7 +921,7 @@
   },
   {
    "t": "li",
-   "x": "**Classes.** Apply a paired *t*-test to the error rates of both models per patient, or use the clustered McNemar test. For AUC, use the clustered version of DeLong's test."
+   "x": "**Classes.** Apply a paired *t*-test to the error rates of both models per patient, or use the clustered McNemar test; for sensitivity or specificity, use the patients of that class only. For AUC, use the clustered version of DeLong's test."
   },
   {
    "t": "li",
@@ -953,7 +957,7 @@
   },
   {
    "t": "p",
-   "x": "First, all data are public; no new spectra were measured. Clinical data were limited to urine and two tissues, with modest accuracy for urine and oesophagus, and the two SERS wavelengths come from the same participants. Second, the group is the sample for urine Raman and the core for prostate tissue, because the data do not link those of one patient. If patients have an effect of their own, the numbers for prostate tissue understate the problem. Third, virtual studies draw groups at random from a finite reference population (23 dates for milk, 58 sites for AfSIS), whereas real test sets are often chosen for convenience, which no test can correct. Fourth, Eq. (4) was tested with correlations computed from all data and is less exact with values estimated from a small study. Fifth, the tests compare two trained models, not two ways of building models [41]: when models were trained on three different halves of the KSSL projects, the same model had the lower mean squared error in all three cases for only 80% of pairs. Sixth, the two-scale rule was chosen after the first study had been analysed, and one of the two criteria it had to meet on new data was missed. Seventh, sensitivity and specificity at a fixed threshold were not studied separately. Finally, the audit covers open-access papers only, and its coding was not repeated by a second reader."
+   "x": "First, all data are public; no new spectra were measured. Clinical data were limited to urine and two tissues, with modest accuracy for urine and oesophagus, and the two SERS wavelengths come from the same participants. Second, the group is the sample for urine Raman and the core for prostate tissue, because the data do not link those of one patient. If patients have an effect of their own, the numbers for prostate tissue understate the problem. Third, virtual studies draw groups at random from a finite reference population (23 dates for milk, 58 sites for AfSIS), whereas real test sets are often chosen for convenience, which no test can correct. Fourth, Eq. (4) was tested with correlations computed from all data and is less exact with values estimated from a small study. Fifth, the tests compare two trained models, not two ways of building models [41]: when models were trained on three different halves of the KSSL projects, the same model had the lower mean squared error in all three cases for only 80% of pairs. Sixth, AUC, sensitivity and specificity were studied on the same predictions as accuracy, and only 18 patients had neoplasia. Seventh, the two-scale rule was chosen after the first study had been analysed, and one of the two criteria it had to meet on new data was missed. Finally, the audit covers open-access papers only, and its coding was not repeated by a second reader."
   },
   {
    "t": "h1",

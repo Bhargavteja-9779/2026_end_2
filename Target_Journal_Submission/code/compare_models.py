@@ -1,6 +1,7 @@
 """Compare two models on a test set whose samples or spectra come in groups (batch, patient, specimen, day, site).
 Concentrations:  python compare_models.py mydata.csv --y reference --a model_A --b model_B --group batch
 Classes:         python compare_models.py mydata.csv --y label --a model_A --b model_B --group patient --classes
+                 add --only diseased to compare sensitivity (spectra of that class only); with the name of the other class, specificity
 Class scores:    python compare_models.py mydata.csv --y label --a score_A --b score_B --group patient --auc diseased
 Concentrations: the two-scale rule claims a lower error only if the t-test on group differences and the t-test on group error ratios
 agree. Classes: t-test on the difference in error rate per group.
@@ -32,7 +33,11 @@ def compare_auc(y, a, b, group, level=.95):
     se = np.sqrt(max(s1 + s0 + s2, 0)); df = (s1 + s0) ** 2 / max(s1 ** 2 / (I - 1) + s0 ** 2 / (J - 1), 1e-300); h = stats.t.ppf(.5 + level / 2, df) * se if se > 0 else 0.; w = np.sqrt(v.var(ddof=1) / M + u.var(ddof=1) / N)
     return dict(groups=int(L), groups_positive=int(I), groups_negative=int(J), spectra=len(y), auc_a=float(va.mean()), auc_b=float(vb.mean()), difference=float(d), low=float(d - h), high=float(d + h), p_groups=float(2 * stats.t.sf(abs(d) / se, df)) if se > 0 else float(d == 0), p_delong=float(2 * stats.norm.sf(abs(d) / w)) if w > 0 else 1.)
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("csv"); [p.add_argument(f"--{k}", required=True) for k in ("y", "a", "b", "group")]; p.add_argument("--classes", action="store_true"); p.add_argument("--auc", metavar="POSITIVE", help="a and b are scores; name of the positive class"); k = p.parse_args(); t = pd.read_csv(k.csv)
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("csv"); [p.add_argument(f"--{k}", required=True) for k in ("y", "a", "b", "group")]; p.add_argument("--classes", action="store_true"); p.add_argument("--auc", metavar="POSITIVE", help="a and b are scores; name of the positive class"); p.add_argument("--only", metavar="CLASS", help="with --classes: use the spectra of this true class only"); k = p.parse_args(); t = pd.read_csv(k.csv)
+    if k.only:
+        if not k.classes: raise SystemExit("--only needs --classes.")
+        t = t[t[k.y].astype(str) == k.only]
+        if t.empty: raise SystemExit(f"No row has the class {k.only!r} in column {k.y!r}.")
     if k.auc:
         t = t.dropna(subset=[k.y, k.a, k.b, k.group]); y = t[k.y].astype(str) == k.auc
         if y.all() or not y.any(): raise SystemExit(f"The positive class {k.auc!r} must occur next to another class in column {k.y!r}.")
