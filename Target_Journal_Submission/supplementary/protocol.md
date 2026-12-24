@@ -239,3 +239,7 @@ Expected but not made a criterion: little excess for prostate tissue, an interme
 
 Exploratory, no criterion: is the correlation within groups visible in the spectra themselves? For every collection, the share of the variance of the
 preprocessed spectra that lies between groups (within classes) is computed at each wavenumber and compared with the correlation of the loss differences.
+
+Addition, made while the classifiers were being trained and before any score had been read: 42 of the 1012 prostate cores hold spectra of both classes. They
+cannot be drawn as a group of one class and are left out of the virtual studies. They stay in the complete-data test, for which
+Obuchowski's general formula with its covariance term is used.
