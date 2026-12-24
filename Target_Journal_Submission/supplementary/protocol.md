@@ -249,3 +249,23 @@ A1 was met (urine Raman 41.5%, oesophageal maps 32.6%), A2 (mean deviation 1.2 p
 complete urine data 37% of the significant differences in AUC were lost, not more than half (oesophageal maps 76%). SERS (21.8%) was intermediate and
 prostate tissue (8.3%) low, as expected. All class decisions of the 15 repeated trainings were identical to the first ones. A separate program gave
 40.9, 21.7, 7.3 and 32.8%. The correlation of the spectra was examined after the other results were known.
+
+## Fifth extension (written and committed before any sensitivity or specificity had been compared)
+Why: diagnostic papers report sensitivity (spectra of diseased patients classified correctly) and specificity (the same for the other class) at the
+fixed threshold of the classifier. So far this was named as a limitation. The independent units are the patients of one class only.
+
+What is already known: the stored class decisions are used again, and false claims about accuracy and AUC on the same data have been seen. The models
+and data are therefore not new; only the split by class is. No model is trained.
+
+Virtual studies: 20 groups of one class, drawn with replacement; within a group all spectra are distinct. m = 8 for urine Raman, 10 for SERS, 4 for
+prostate tissue, 50 for oesophageal maps, as for AUC. Groups with fewer spectra and the 42 mixed prostate cores are left out. 1000 studies per pair, class and seed.
+Positive classes: diabetes, stroke, cancer, neoplasia.
+
+Criteria, averaged over pairs and seeds, separately for sensitivity and specificity:
+- B1 The exact McNemar test over spectra gives more than 15% false claims (balanced population) in urine Raman and in oesophageal maps, for both measures.
+- B2 Eq. (4), with the intraclass correlation within the class, differs from the observed rate of the paired t-test over spectra (centred) by at most 5
+  percentage points on average over pairs, seeds, both measures and the four collections (equal weight).
+- B3 The t-test on one rate per patient gives at most 7.5% false claims (balanced population) in each of the four collections for both measures.
+- B4 Planning as in the corrected form (spread measured in a population that has the gain): the planned number of patients of the class detects a
+  ten-point gain in 75 to 90% of studies in each of the four collections (mean of both measures).
+Exploratory: share of significant differences lost in the complete data; number of patients needed. All results are reported whether or not a criterion is met.
