@@ -31,6 +31,7 @@ The experiments support the claims as written. This is not a prediction of accep
 | Fresh copy in **full** mode | Completed from the processed data. All simulations and analyses were repeated and all 45 regenerated result files are identical to the stored ones (the literature audit and the raw-data leakage audit of the first study were not repeated). Four of 60 model sets were deleted and retrained (tissue, SERS, soil, milk); their predictions are identical on this processor. The other sets were not retrained. A first attempt failed: three first-study scripts read extension files as well. This was corrected before the run reported here |
 | Third extension from a fresh copy | Quick mode of the whole pipeline completed. One of the three new model sets was deleted and retrained: identical predictions. The seven new result files were deleted and computed again: all identical. The full mode was not repeated for the older parts, which did not change |
 | AUC and spectral analyses from a fresh copy | The six result files were deleted and computed again: all identical. Quick mode of the pipeline also completed without errors, but it does not include these two analyses; they were run as separate commands. The full mode, which does include them, was not run again |
+| Sensitivity and specificity from a fresh copy | The three result files were deleted and computed again: all identical |
 
 ## Claims and evidence
 | Claim | Evidence | Strength |
