@@ -43,7 +43,7 @@ The experiments support the claims as written. This is not a prediction of accep
 | One error rate per patient keeps false claims near 5% | Figs. 4 and 6, criteria E6, F2 and G3 | Strong for four data sources |
 | The two-scale rule controls false claims about the mean squared error and the typical ratio | Table 2, criterion E3 | Strong |
 | The two-scale rule loses little sensitivity | Criterion E4 | **Not supported on the new soil data** (72% of the simpler test) |
-| Patient numbers for planning | Table 5, `planning_corrected.json` | Good: 82 to 86% detection for four collections where 80% was planned |
+| Patient numbers for planning | Table 4, `planning_corrected.json` | Good: 82 to 86% detection for four collections where 80% was planned |
 | Measuring a patient at several centres does not replace further patients | Criterion G4, Fig. 6b | Strong for this data set |
 | DeLong's test over spectra gives 8 to 42% false claims; the clustered test about 4% | Table 3, criteria A1 to A3 | Strong for these data |
 | The correlation of the spectra is usually an upper limit | Fig. 7 | Moderate: exploratory, ten partly related data sets |

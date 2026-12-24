@@ -40,19 +40,19 @@
   },
   {
    "t": "p",
-   "x": "Many papers in analytical chemistry end with a comparison. Raman, surface-enhanced Raman (SERS) or infrared spectra are given to several algorithms, and one of them classifies more spectra correctly or has the lower root mean square error of prediction (RMSEP). The better figure is then taken as evidence. Whether the same algorithm would win on the next batch, patient or sampling site is a different question, and the test set can answer it only if it holds enough of them."
+   "x": "Many papers in analytical chemistry end with a comparison. Raman, surface-enhanced Raman (SERS) or infrared spectra are given to several algorithms, and one of them classifies more spectra correctly or has the lower root mean square error of prediction (RMSEP). Whether it would also win on the next batch, patient or sampling site is a different question, and a test set can answer it only if it holds enough of them."
   },
   {
    "t": "p",
-   "x": "Test sets rarely consist of unrelated spectra. A droplet is mapped at 50 points, a serum sample is scanned ten times, and soil or food samples come from a few sites or batches. Spectra from one source share its matrix, its preparation and its measurement session. If one model copes better than another with a particular source, it does so for most spectra from that source. It is well known in the field that all spectra of a patient must stay on the same side of a training and test split [1,2,3], and that the number of independent cases, not of spectra, limits what can be concluded [4]. The comparison of models on a correctly separated test set has had less attention. The tests in use, such as the McNemar test for classifiers [5], DeLong's test for the area under the receiver operating characteristic curve (AUC) [6] and the paired tests for calibration models [7,8,9], treat every spectrum as independent."
+   "x": "Test sets rarely consist of unrelated spectra. A droplet is mapped at 50 points, a serum sample is scanned ten times, and soil or food samples come from a few sites or batches. Spectra from one source share its matrix, preparation and measurement session, so a model that copes well with a source does so for most of its spectra. It is well known that all spectra of a patient must stay on the same side of a training and test split [1,2,3], and that the number of independent cases limits what can be concluded [4]. Yet the tests used to compare models, such as the McNemar test for classifiers [5], DeLong's test for the area under the receiver operating characteristic curve (AUC) [6] and the paired tests for calibration models [7,8,9], treat every spectrum as independent."
   },
   {
    "t": "p",
-   "x": "The statistical principle is old. It is called pseudoreplication in ecology [10] and the design effect in cluster-randomised trials [11]. Clustered versions of the McNemar test [12] and of the AUC comparison [13] exist, clustered standard errors are standard in econometrics [14] and have been recommended for comparing language models [15], and clustered data have been considered for performance metrics in general [16]. What is missing is a measurement for spectroscopic analysis. We found no study that shows how often the usual tests declare a winner that does not exist, whether this depends on the technique, or which simple test an analyst with five batches or 20 patients can rely on. The obstacle is that the true difference between two models is normally unknown."
+   "x": "The statistical principle is old: it is called pseudoreplication in ecology [10] and the design effect in cluster-randomised trials [11]. Clustered versions of the McNemar test [12] and of the AUC comparison [13] exist, and clustered errors are standard in econometrics [14] and have been proposed for language models [15] and for performance metrics in general [16]. What is missing is a measurement for spectroscopic analysis. We found no study that shows how often the usual tests declare a winner that does not exist, whether this depends on the technique, or which simple test an analyst with five batches or 20 patients can rely on."
   },
   {
    "t": "p",
-   "x": "Large public collections remove this obstacle. When models are applied to hundreds of unseen groups, their average difference over all of them can serve as the truth, and small studies can be drawn from it again and again. We did this for eight kinds of model on eight public collections: mid-infrared and visible-near-infrared spectra of soil from three collections, near-infrared spectra of milk, Raman and SERS spectra of urine from patients, and Raman spectra of prostate and oesophageal tissue. We asked four questions. (1) How often do tests that count spectra or samples claim a false winner, and can an analyst tell when this will happen? (2) Which test over groups can be trusted for concentrations and for classes? (3) How many batches or patients are needed to establish an improvement of a given size? (4) How do recent papers handle these points? The first part of the work led to a two-scale rule for calibration models. The rule and the main findings were then tested on new collections, against criteria written down before any of the new models had been trained. Because virtual studies can be criticised as artificial, we also applied the tests to the complete real data and checked claimed winners on patients and sites that had not been used."
+   "x": "The obstacle is that the true difference between two models is normally unknown. Large public collections remove it: the average difference over many unseen groups can serve as the truth, and small studies can be drawn from these groups again and again. We did this with eight models on eight public collections of soil, milk, urine and tissue spectra, and asked four questions. (1) How often do tests that count spectra or samples claim a false winner, and can an analyst tell when this will happen? (2) Which test over groups can be trusted? (3) How many batches or patients are needed to establish an improvement of a given size? (4) How do recent papers handle these points? The main findings were then tested on new collections against criteria written down beforehand, and all tests were also applied to the complete real data."
   },
   {
    "t": "h1",
@@ -64,19 +64,19 @@
   },
   {
    "t": "p",
-   "x": "Public data were used throughout (Table 1). In the first study, soil spectra came from the Kellogg Soil Survey Laboratory (KSSL) records of the Open Soil Spectral Library, version 1.2 [17]: mid-infrared spectra (600-4000 cm^-1^) with organic carbon, clay, pH, cation exchange capacity and total nitrogen, and visible-near-infrared spectra (400-2490 nm) with total carbon. The group is the survey project. The third set contains 1224 near-infrared transmittance spectra of raw milk from 41 cows on 23 dates, with fat, protein, lactose and urea [18]. Its groups are dates, and cows in a second analysis."
+   "x": "All data are public (Table 1). In the first study, soil spectra came from the Kellogg Soil Survey Laboratory (KSSL) records of the Open Soil Spectral Library, version 1.2 [17], in the mid-infrared (600-4000 cm^-1^) and the visible and near-infrared range (vis-NIR, 400-2490 nm). The group is the survey project. Near-infrared transmittance spectra of raw milk from 41 cows on 23 dates [18] were grouped by date and, in a second analysis, by cow."
   },
   {
    "t": "p",
-   "x": "The first extension used four collections that had played no part before. Two are mid-infrared soil collections of the same library, measured in other laboratories: the first phase of the Africa Soil Information Service (AfSIS), with 58 sampling sites, and the ICRAF-ISRIC collection of world soils, with soil profiles of at least five samples as groups. The other two hold spectra of patients. Raman spectra of urine, about ten scans per sample, were used to separate diabetic from non-diabetic patients with chronic kidney disease; each of the 200 urine samples is a group [19,20]. SERS spectra of urine from 101 participants, recorded with 532 nm and 633 nm lasers, were used to separate patients with ischaemic stroke from controls [21,22]; up to 40 valid spectra per participant were drawn at random. Spectra with zero intensities were removed, as in the original study."
+   "x": "The first extension added four collections. Two are mid-infrared soil collections of the same library from other laboratories: the first phase of the Africa Soil Information Service (AfSIS), grouped by sampling site, and the ICRAF-ISRIC collection of world soils, grouped by soil profile. Raman spectra of urine, about ten scans per sample, were used to separate diabetic from non-diabetic patients with chronic kidney disease; each of the 200 urine samples is a group [19,20]. SERS spectra of urine from 101 participants, recorded at 532 nm and 633 nm, were used to separate patients with ischaemic stroke from controls [21,22]; up to 40 valid spectra per participant were drawn at random."
   },
   {
    "t": "p",
-   "x": "The second extension used 4220 Raman spectra of prostate tissue, about four per tissue core, labelled benign or cancer and collected in three hospitals [23,24]. The background was removed with an iterative polynomial fit of order six [25]. The group is the core. The data do not say which cores come from the same patient, so models were always trained on two hospitals and tested on the third. Patient data were public and coded; nothing was done that could identify a person."
+   "x": "The second extension used Raman spectra of prostate tissue, about four per tissue core, labelled benign or cancer and collected in three hospitals [23,24]. The background was removed with an iterative polynomial fit of order six [25]. The group is the core. The data do not say which cores come from the same patient, so models were always trained on two hospitals and tested on the third."
   },
   {
    "t": "p",
-   "x": "The third extension used Raman maps of oesophageal tissue from 50 patients [26,27]. Three adjacent slices of each sample had been measured at three centres with the same type of spectrometer. Of 560,819 spectra, up to 200 per patient were drawn at random, spread evenly over the maps, and treated like those of the prostate. The classes were neoplasia (dysplasia or adenocarcinoma, 18 patients) and no neoplasia. The group is the patient. Contents of carbon, nitrogen and cation exchange capacity were transformed as ln(1 + *x*)."
+   "x": "The third extension used Raman maps of oesophageal tissue from 50 patients [26,27], 18 of them with neoplasia (dysplasia or adenocarcinoma). Three adjacent slices of each sample had been measured at three centres with the same type of spectrometer. Of 560,819 spectra, up to 200 per patient were drawn at random, spread evenly over the maps. The group is the patient. Patient data were public and coded; nothing was done that could identify a person."
   },
   {
    "t": "h2",
@@ -84,11 +84,11 @@
   },
   {
    "t": "p",
-   "x": "Eight models were trained for each task. For concentrations they were partial least squares (PLS) regression [28] on raw and on first-derivative spectra [29] with standard normal variate correction [30], ridge regression, support vector regression, random forest [31], gradient boosting [32], a multilayer perceptron and a one-dimensional convolutional network. For classes they were the corresponding classifiers, with PLS discriminant analysis and logistic regression. The aim was not to find the best model but to obtain realistic pairs, from near-identical to clearly different. Eight models give 28 pairs per task."
+   "x": "Eight models were trained for each task: partial least squares (PLS) regression [28] on raw and on first-derivative spectra [29] with standard normal variate correction [30], ridge regression, support vector regression, random forest [31], gradient boosting [32], a multilayer perceptron and a one-dimensional convolutional network, or the corresponding classifiers. The aim was not to find the best model but to obtain realistic pairs, from near-identical to clearly different. Eight models give 28 pairs per task."
   },
   {
    "t": "p",
-   "x": "KSSL projects were divided at random into two halves, one for training (up to 6000 samples) and one as the reference population. Milk was predicted date by date from the other dates. In the first and third extensions, five-fold cross-validation by group gave a prediction for every site, profile, urine sample, participant or patient while it was unseen. Settings were chosen by grouped cross-validation inside the training data. Everything was repeated with three seeds fixed in advance. No group ever contributed to training and testing of the same model. Ranges and chosen values are in the Supplementary Material."
+   "x": "Every prediction was made for a group that the model had not seen, by dividing the KSSL projects into two halves, by leaving out one milk date or one hospital, or by five-fold cross-validation over groups. Settings were chosen by grouped cross-validation inside the training data. Everything was repeated with three seeds fixed in advance. Details are in the Supplementary Material (Sections S1 and S10)."
   },
   {
    "t": "h2",
@@ -161,7 +161,7 @@
   },
   {
    "t": "p",
-   "x": "A virtual study draws *K* groups at random and then *m* spectra from each, both with replacement (Fig. 1). Each setting was repeated 2000 times. Three rates were recorded: **false claims**, the share of studies with *p* < 0.05 although there is no true difference; **differences detected**, the share with *p* < 0.05 in the original data; and **wrong-sign claims**, significant results in favour of the model that is truly worse."
+   "x": "A virtual study draws *K* groups at random and then *m* spectra from each, both with replacement (Fig. 1). Each setting was repeated 2000 times. Two rates were recorded: **false claims**, the share of studies with *p* < 0.05 although there is no true difference, and **differences detected**, the share with *p* < 0.05 in the original data."
   },
   {
    "t": "fig",
@@ -175,11 +175,11 @@
   },
   {
    "t": "p",
-   "x": "A false claim can be counted only where the true difference is known to be zero. Because each way of arranging this has weaknesses, several were used."
+   "x": "A false claim can be counted only where the true difference is known to be zero. Several ways of arranging this were used, because each has weaknesses."
   },
   {
    "t": "li",
-   "x": "**Centred.** The true value is subtracted from the differences. The rate of false claims then equals one minus the coverage of the 95% confidence interval. This applies to tests on means."
+   "x": "**Centred.** The true value is subtracted from the differences. The rate of false claims then equals one minus the coverage of the 95% confidence interval."
   },
   {
    "t": "li",
@@ -187,15 +187,11 @@
   },
   {
    "t": "li",
-   "x": "**Balanced population.** For classes, patients are drawn with slightly unequal probabilities, as close to equal as possible, such that both models have exactly the same mean error rate. No prediction is altered. Pairs in which one model is at least as good for every patient have no such population and are left out."
+   "x": "**Balanced population.** For classes, patients are drawn with unequal probabilities, as close to equal as possible, such that both models have exactly the same mean error rate. No prediction is altered."
   },
   {
    "t": "li",
-   "x": "**No grouping.** As a control, the same number of spectra is drawn, each from its own randomly chosen group. Any remaining excess of false claims is due to the distribution of the errors, not to grouping."
-  },
-  {
-   "t": "p",
-   "x": "In the first study, labels were also swapped at random for whole groups (Supplementary Material)."
+   "x": "**No grouping.** As a control, the same number of spectra is drawn, each from its own randomly chosen group. Any remaining excess is due to the distribution of the errors."
   },
   {
    "t": "h2",
@@ -203,15 +199,15 @@
   },
   {
    "t": "p",
-   "x": "**Tests that count spectra or samples.** For concentrations: the paired *t*-test on squared errors, the randomisation test of van der Voet [7], a bootstrap, the Wilcoxon test, the *F*-test on mean squared errors, and the Pitman-Morgan test recommended by Fearn [9]. For classes: the exact McNemar test [5] and the paired *t*-test; for AUC, DeLong's test [6]."
+   "x": "**Tests that count spectra or samples.** For concentrations: the paired *t*-test on squared errors, the randomisation test of van der Voet [7], a bootstrap, the Wilcoxon test, the *F*-test, and the Pitman-Morgan test recommended by Fearn [9]. For classes: the exact McNemar test [5] and the paired *t*-test; for AUC, DeLong's test [6]."
   },
   {
    "t": "p",
-   "x": "**Tests that count groups.** The *t*-test on group means uses the *K* mean loss differences and *K* − 1 degrees of freedom. For classes it compares the error rates of the two models patient by patient. The clustered McNemar test [12] and a McNemar test on one majority vote per patient were included for classes. AUC values were compared with Obuchowski's clustered version of DeLong's test [13], referred to a *t* distribution with Welch's degrees of freedom because patients are few. A moderated *t*-test, which borrows information on variances from other properties as is done for gene expression [33], was planned as the main proposal of this work. It is described with its results in the Supplementary Material."
+   "x": "**Tests that count groups.** The *t*-test on group means uses the *K* mean loss differences; for classes these are the differences in error rate, patient by patient. For classes we added the clustered McNemar test [12] and a McNemar test on one majority vote per patient, and for AUC Obuchowski's clustered version of DeLong's test [13] with a *t* distribution and Welch's degrees of freedom. A moderated *t*-test, which borrows information on variances from other properties [33], was planned as the main proposal of this work."
   },
   {
    "t": "p",
-   "x": "**Error ratios.** Squared errors are strongly skewed, and a few groups with very large errors can dominate a mean. For group *i* we therefore also used"
+   "x": "**Error ratios.** Squared errors are strongly skewed, and a few groups can dominate a mean. For group *i* we therefore also used"
   },
   {
    "t": "eq",
@@ -242,11 +238,11 @@
   },
   {
    "t": "p",
-   "x": "and compared the *K* values with zero by a one-sample *t*-test. The logarithm brings variances closer to normal [34]. The value exp(*q̄*) is the typical ratio of the two RMSEP values in a group. RMSEP ratios are already used to summarise results over data sets [35]; here they are applied to the groups of one test set. This test asks which model is better in a typical group. It does not ask which has the lower mean squared error, and the two can differ."
+   "x": "and compared the *K* values with zero by a one-sample *t*-test. The logarithm brings variances closer to normal [34], and exp(*q̄*) is the typical ratio of the two RMSEP values, a quantity already used to summarise results over data sets [35]. This test asks which model is better in a typical group, not which has the lower mean squared error; the two can differ."
   },
   {
    "t": "p",
-   "x": "**Two-scale rule.** A model is declared better only if the *t*-test on group means and the *t*-test on error ratios are both significant at 5% and point in the same direction. The larger of the two *p*-values is reported,"
+   "x": "**Two-scale rule.** A model is declared better only if the *t*-tests on group means and on error ratios are both significant at 5% and point in the same direction. The larger *p*-value is reported,"
   },
   {
    "t": "eq",
@@ -277,7 +273,7 @@
   },
   {
    "t": "p",
-   "x": "and *p*~2~ = 1 if the directions differ. The claim then covers both the mean squared error and the typical group. If either statement is untrue, the chance of a false claim is no larger than that of the corresponding test alone. This is an intersection-union test [36]; the principle is not new. The rule was chosen among seven candidates on data of the first study (Supplementary Material)."
+   "x": "and *p*~2~ = 1 if the directions differ. If either statement is untrue, the chance of a false claim is no larger than that of the corresponding test alone (intersection-union test [36]). The rule was chosen among seven candidates on data of the first study."
   },
   {
    "t": "h2",
@@ -285,7 +281,7 @@
   },
   {
    "t": "p",
-   "x": "A protocol with hypotheses was committed to version control before the first models were trained. The test on error ratios was added after the first results had been seen, and was then checked on three properties not modelled until then (cation exchange capacity, nitrogen, urea) against recorded criteria. The two-scale rule came later still. Before the extension models were trained, six criteria (E1 to E6) were committed together with the settings at which they would be judged. Four further criteria (F1 to F4) were committed in the same way before the tissue models were trained and before the replication study and the corrected planning were run. The relation between design effect and false claims (Eq. 4) was found in an exploratory analysis of these data. Five criteria (G1 to G5) were therefore committed before the third extension was modelled, to test this relation and the advice on dense maps on new patients. Four more criteria (A1 to A4) were committed before AUC values were computed. For these the classifiers were trained again to store continuous scores, and all class decisions were identical to the first ones. All 19 criteria and their outcomes are listed in Section 3.6."
+   "x": "A protocol was committed to version control before the first models were trained. The test on error ratios and the two-scale rule were added after first results had been seen. The later steps were judged by 19 criteria committed beforehand: six (E1 to E6) before the first extension was modelled; four (F1 to F4) before the prostate models were trained and the replication study and the corrected planning were run; five (G1 to G5) before the third extension was modelled, to test Eq. (4), which had been found in an exploratory analysis, on new patients; and four (A1 to A4) before AUC values were computed. For AUC the classifiers were trained again to store continuous scores; all class decisions were identical to the first ones. The criteria with their outcomes are in Table S41."
   },
   {
    "t": "h2",
@@ -293,19 +289,15 @@
   },
   {
    "t": "p",
-   "x": "Open-access papers from analytical journals (2024 to 2026) that combine Raman, SERS or infrared spectra with machine learning or chemometrics were searched in Europe PMC. Sixty were drawn at random with a fixed seed. For each we recorded whether at least two algorithms were compared, whether a test or interval was applied to their difference, whether several spectra per specimen entered the models, and whether it was stated that these stayed together in the split. The rules were fixed before reading. The full texts of several large journals, including *Talanta*, are not open in this database and could not be included. Coding was done once, by an AI system, and is given paper by paper with the code."
+   "x": "Open-access papers from analytical journals (2024 to 2026) that combine Raman, SERS or infrared spectra with machine learning or chemometrics were searched in Europe PMC, and 60 were drawn at random. By rules fixed before reading, we recorded whether algorithms were compared, whether their difference was tested, and whether repeated spectra of a specimen were kept together in the split. Several large journals, including *Talanta*, are not open in this database. Coding was done once, by an AI system, and is given paper by paper with the code."
   },
   {
    "t": "h2",
-   "x": "2.8. Planning, prediction of the problem and further checks"
+   "x": "2.8. Prediction of the problem, planning and further checks"
   },
   {
    "t": "p",
-   "x": "The tests were repeated with one to three samples per group, unequal group sizes, distinct samples or groups, absolute errors, a wrongly chosen grouping variable, narrower tuning ranges, and one model compared with seven others. For planning, the spread of *q*~i~, or of the difference in error rate, between groups was measured for every pair. The number of groups needed to detect a given improvement with 80% probability was calculated from its median and quartiles with the noncentral *t* distribution and compared with virtual studies. For classes, the spread was measured in a population in which the better model has exactly the desired gain, formed by drawing patients with unequal probabilities."
-  },
-  {
-   "t": "p",
-   "x": "**Can the problem be predicted?** For a test that ignores groups and otherwise holds, the design effect *D* implies an expected rate of false claims of"
+   "x": "**Prediction.** For a test that ignores groups and otherwise holds, the design effect *D* implies an expected rate of false claims of"
   },
   {
    "t": "eq",
@@ -327,27 +319,27 @@
   },
   {
    "t": "p",
-   "x": "where Φ is the normal distribution function. This was compared with the rates of the paired *t*-test in virtual studies with distinct groups and spectra, for all pairs, tasks and several values of *m*. *D* was first computed from all data and then estimated inside each virtual study by one-way analysis of variance. This analysis was exploratory and was repeated as a preset test in the third extension: 20 patients were drawn with replacement, each with 10, 50 or 100 distinct spectra, 1000 times per pair. There we also tested the error rates per centre, as if the three centres of a patient were independent."
+   "x": "where Φ is the normal distribution function. This was compared with the rates of the paired *t*-test in virtual studies with distinct groups and spectra. *D* was computed from all data and also estimated inside each virtual study. The analysis was exploratory and was repeated as a preset test in the third extension, with 20 patients drawn with replacement and 10, 50 or 100 distinct spectra each. There we also tested the error rates per centre, as if the three centres of a patient were independent."
   },
   {
    "t": "p",
-   "x": "**AUC.** Ten patients (or tissue cores) of each class were drawn, with 4 to 50 distinct spectra each, and the true difference in AUC was subtracted. For Eq. (4), ρ was computed from DeLong's components, which give for each spectrum the share of spectra of the other class that it is ranked against correctly."
+   "x": "**AUC.** Ten patients or cores of each class were drawn, with 4 to 50 distinct spectra each, and the true difference in AUC was subtracted. For Eq. (4), ρ was computed from DeLong's components, which give for each spectrum the share of spectra of the other class that it is ranked against correctly."
   },
   {
    "t": "p",
-   "x": "**Is the correlation visible in the spectra?** For each collection we computed the share of the variance of the spectra (after standard normal variate correction and, for classes, removal of the class means) that lies between groups, at each wavenumber and summed over the range. This quantity needs repeated spectra but no model. It was compared with the correlation of the loss differences. This analysis was exploratory."
+   "x": "**Correlation of the spectra.** For each collection we computed the share of the variance of the spectra (after standard normal variate correction and, for classes, removal of the class means) that lies between groups, at each wavenumber and summed over the range. This needs repeated spectra but no model. The analysis was exploratory."
   },
   {
    "t": "p",
-   "x": "**Can the winner be foreseen?** For the mid-infrared soil collections we asked whether the mean concentration of a group, its distance from the training mean, and two usual outlier measures (score distance and residual from a principal component model) explain which model does better on it, by linear regression of *q*~i~ with ten-fold cross-validation over groups (exploratory)."
+   "x": "**Planning.** The spread of *q*~i~, or of the difference in error rate, between groups was measured for every pair of models. The number of groups needed to detect a given improvement with 80% probability was calculated from it with the noncentral *t* distribution and checked in virtual studies. For classes, the spread was measured in a population in which the better model has exactly the desired gain, formed by drawing patients with unequal probabilities."
   },
   {
    "t": "p",
-   "x": "**Checks without a constructed null.** First, all tests were applied to the complete test data of each collection, without any drawing. Second, in a replication study, 20 patients (five sites or batches for concentrations) were drawn without replacement, each with distinct spectra. The winner claimed by a test was compared with the model that was better in all groups not drawn; for tissue, in the other two hospitals. A claim was called contradicted if the other model was better there. Each pair was drawn 500 times."
+   "x": "**Checks without a constructed null.** First, all tests were applied to the complete test data of each collection. Second, in a replication study, 20 patients (five sites or batches for concentrations) were drawn without replacement, and the winner claimed by a test was compared with the model that was better in all groups not drawn (for prostate tissue, in the other two hospitals). A claim was called contradicted if the other model was better there."
   },
   {
    "t": "p",
-   "x": "Rates were averaged over seeds, then over pairs and tasks; 95% intervals come from a bootstrap over tasks and pairs. The intervals are approximate, because tasks measured on the same samples are not independent. Computations used Python with scikit-learn, LightGBM and PyTorch on a four-core processor. Every number in the Results is read from result files written by the code. A spreadsheet and a script that apply the recommended tests and the planning rule are provided as Supplementary Material."
+   "x": "Rates were averaged over seeds, then over pairs and tasks; 95% intervals come from a bootstrap over tasks and pairs. They are approximate, because tasks measured on the same samples are not independent. Every number in the Results is read from result files written by the code. A spreadsheet and a script that apply the recommended tests are provided as Supplementary Material."
   },
   {
    "t": "h1",
@@ -359,7 +351,7 @@
   },
   {
    "t": "p",
-   "x": "The models covered a wide range of quality (Table 1), from *R*^2^ above 0.9 for carbon and milk fat to weak models for milk urea. The classification of urine was hard. Accuracy for diabetes was close to the 66% obtained by always choosing the larger class. For tissue it was 0.81-0.83, with balanced accuracies of 0.65-0.71; four in five spectra are from cancer. For the oesophageal maps the balanced accuracies were 0.64-0.69 and the accuracies only slightly above the 64% obtained by always choosing the larger class. We kept these models, because the behaviour of the tests, not the diagnosis, is studied here."
+   "x": "The models covered a wide range of quality (Table 1), from *R*^2^ above 0.9 for carbon and milk fat to weak models for milk urea. Classification was hard: accuracy for diabetes in urine was close to the 66% obtained by always choosing the larger class, and in oesophageal maps only slightly above it (64%). We kept these models, because the behaviour of the tests, not the diagnosis, is studied here."
   },
   {
    "t": "table",
@@ -462,11 +454,11 @@
     18,
     13
    ],
-   "note": "^a^ First, ^b^ second and ^c^ third extension: modelled only after the respective criteria (Section 3.6) had been fixed. The virtual studies used profiles with at least five samples (474 to 496)."
+   "note": "^a^ First, ^b^ second and ^c^ third extension: modelled only after the respective criteria (Section 2.6) had been fixed. The virtual studies used profiles with at least five samples (474 to 496)."
   },
   {
    "t": "p",
-   "x": "Loss differences were correlated within groups in every collection, but to very different degrees (Fig. 2). The median intraclass correlation was 0.45 for repeated Raman scans of a urine sample, 0.36 for soil layers of one profile, 0.15 for African sampling sites, 0.09 for KSSL projects, 0.09 for SERS, 0.06 for prostate tissue, 0.03 for oesophageal tissue and below 0.01 for milk dates. At 0.45, ten scans of a patient are worth about 2 independent spectra."
+   "x": "Loss differences were correlated within groups to very different degrees (Fig. 2). The median intraclass correlation was 0.45 for repeated Raman scans of a urine sample, 0.36 for soil layers of one profile, 0.15 for AfSIS sites, 0.09 for KSSL projects, 0.09 for SERS, 0.06 for prostate tissue, 0.03 for oesophageal tissue and below 0.01 for milk dates. At 0.45, ten scans of a patient are worth about 2 independent spectra."
   },
   {
    "t": "fig",
@@ -480,7 +472,7 @@
   },
   {
    "t": "p",
-   "x": "The usual tests claimed too many winners in every collection, and far too many in most (Fig. 3). The main rates below allow the same spectrum to be drawn twice; stricter figures follow. With five sites of 20 samples from AfSIS, the paired *t*-test made 44.2% (95% interval 41.2 to 48.4) false claims. The rate was 35.2% for KSSL mid-infrared spectra, 27.3% for ICRAF-ISRIC with only five samples per profile, 19.6% for vis-NIR spectra, and 15.1% and 29.2% for milk grouped by date and by cow. For classes, with 20 patients and ten spectra each, the exact McNemar test made 36.8% (95% interval 34.3 to 39.3) false claims for urine Raman and 12.9% (95% interval 11.7 to 14.0) for SERS. For tissue, with only four spectra per core, it made 7.1% (95% interval 6.5 to 7.9). (Unless stated otherwise, 'tissue' below means the prostate data; the oesophageal maps follow in Section 3.8.)"
+   "x": "The usual tests claimed too many winners in every collection, and far too many in most (Fig. 3). The first figures allow the same spectrum to be drawn twice. With five sites of 20 samples from AfSIS, the paired *t*-test made 44.2% (95% interval 41.2 to 48.4) false claims; in the other soil and milk data the rate was 15.1% to 35.2%. For classes, with 20 patients and ten spectra each, the exact McNemar test made 36.8% (95% interval 34.3 to 39.3) false claims for urine Raman and 12.9% (95% interval 11.7 to 14.0) for SERS. For prostate tissue, with only four spectra per core, it made 7.1% (95% interval 6.5 to 7.9)."
   },
   {
    "t": "fig",
@@ -490,15 +482,15 @@
   },
   {
    "t": "p",
-   "x": "**Grouping is the main cause.** With the same number of spectra, each from its own group, the McNemar test made 3.4% false claims for Raman and 3.4% for SERS. The paired *t*-test made 4.3% to 9.9%, the small excess being due to skewed squared errors. More spectra per patient made matters worse: for SERS, the McNemar rate rose from 6.6% with five spectra to 23.3% with 20 (Fig. 4d). More patients did not help: with 50 the rate was 37.5% for Raman."
+   "x": "**Grouping is the main cause.** With the same number of spectra, each from its own group, the McNemar test made 3.4% false claims for Raman and 3.4% for SERS. The paired *t*-test made 4.3% to 9.9%; the small excess is due to skewed squared errors. More spectra per patient made matters worse: for SERS, the McNemar rate rose from 6.6% with five spectra to 23.3% with 20 (Fig. 4d). More patients did not help: with 50 the rate was 37.5% for Raman."
   },
   {
    "t": "p",
-   "x": "**Repeated drawing** adds to the correlation, because the same spectrum can enter a virtual study twice. When all groups and spectra in a study were distinct, the rates were lower but still high: 39.8% for AfSIS, 20.8% for ICRAF-ISRIC and 31.9% for Raman. For SERS the rate was only 8.7%, so the effect there is moderate. For tissue it fell to 2.4%, below the nominal level: here the McNemar test over spectra did no harm."
+   "x": "**Repeated drawing** adds to the correlation, because the same spectrum can enter a virtual study twice. When all groups and spectra in a study were distinct, the rates were still 39.8% for AfSIS, 20.8% for ICRAF-ISRIC and 31.9% for urine Raman. For SERS the rate was only 8.7%, a moderate effect, and for prostate tissue 2.4%: there the McNemar test over spectra did no harm."
   },
   {
    "t": "p",
-   "x": "**Other tests** that count samples were no better (Fig. S5). In the first study their rates lay between 24% and 42%. The Pitman-Morgan test, recommended for comparing calibration models [9], made 18.0% false claims even without grouping, and the *F*-test 9.4%. Both assume normal errors, whereas the errors here had a median excess kurtosis of 6.2."
+   "x": "**Other tests** that count samples were no better (Fig. S5). In the first study their rates lay between 24% and 42%. The Pitman-Morgan test made 18.0% false claims even without grouping, and the *F*-test 9.4%. Both assume normal errors, whereas the errors here had a median excess kurtosis of 6.2."
   },
   {
    "t": "h2",
@@ -506,15 +498,15 @@
   },
   {
    "t": "p",
-   "x": "Table 2 compares the tests over groups. The *t*-test on group means removed most false claims. When both models had the same mean squared error, it made 4.0% false claims in the first collections and 3.1% in the new ones. Its confidence interval was less reliable when the true difference was not zero: the centred rate was 7.7% and 7.5%, and 11.4% for AfSIS alone, because a few sites with very large errors distort the mean."
+   "x": "The *t*-test on group means removed most false claims (Table 2). When both models had the same mean squared error, it made 4.0% false claims in the first collections and 3.1% in the new ones. When the true difference was not zero its confidence interval was less reliable (centred rate 7.7% and 7.5%, and 11.4% for AfSIS alone), because a few sites with very large errors distort the mean."
   },
   {
    "t": "p",
-   "x": "The *t*-test on error ratios stayed close to 5% for its own question (4.6% and 4.3%) and detected more differences. But it answers a different question. When mean squared errors were equal, it still named a winner in 5.9% of studies with five groups and 11.6% with 20. In such cases one model is better in most groups while the other avoids a few large errors."
+   "x": "The *t*-test on error ratios stayed close to 5% for its own question and detected more differences. But when mean squared errors were equal, it still named a winner in 5.9% of studies with five groups and 11.6% with 20: one model is then better in most groups, while the other avoids a few large errors."
   },
   {
    "t": "p",
-   "x": "The two-scale rule covers both statements. It made 3.0% false claims with five groups and 4.9% with 20 at equal mean squared error, and 2.3% and 2.4% at equal typical ratio. With five groups its advantage over the *t*-test on group means is small; with 20 it is clearer: for AfSIS, 6.2% against 8.5%. The price is caution. It detected 20.7% of differences in the first collections, where the *t*-test on group means detected 22.5%; in the new collections the figures were 3.3% and 4.6%."
+   "x": "The two-scale rule covers both questions, and its average false-claim rates stayed below 5% for both (Table 2). With five groups its advantage over the *t*-test on group means is small; with 20 it is clearer (for AfSIS, 6.2% against 8.5% false claims). The price is caution: it detected 20.7% of differences in the first collections against 22.5%, and 3.3% against 4.6% in the new ones."
   },
   {
    "t": "table",
@@ -615,7 +607,7 @@
   },
   {
    "t": "p",
-   "x": "**What did not work.** Of the five hypotheses in the protocol of the first study, two were supported. The moderated *t*-test, planned as the main proposal, made 8.4% to 11.4% false claims with five groups and is not recommended. The bootstrap over five groups made 21.0%. Details are in the Supplementary Material."
+   "x": "**What did not work.** Of the five hypotheses in the protocol of the first study, two were supported. The moderated *t*-test, planned as the main proposal, made 8.4% to 11.4% false claims with five groups and is not recommended. The bootstrap over five groups made 21.0%."
   },
   {
    "t": "h2",
@@ -623,11 +615,11 @@
   },
   {
    "t": "p",
-   "x": "A *t*-test on one error rate per patient controlled false claims in all three collections of the first two extensions (Fig. 4). In the balanced population it made 4.4% for Raman and 4.8% for SERS with 20 patients, 2.3% for 20 tissue cores, and at most 5.0% in any setting. With five or ten patients it was conservative. The clustered McNemar test performed almost identically (4.3% with 20 patients in the urine data). A balanced population existed for all 252 pairs of the urine data and all 84 of the tissue data, and it needed only mildly unequal probabilities."
+   "x": "A *t*-test on one error rate per patient controlled false claims (Fig. 4). In the balanced population it made 4.4% for Raman and 4.8% for SERS with 20 patients, 2.3% for 20 prostate cores, and at most 5.0% in any setting. With five or ten patients it was conservative. The clustered McNemar test performed almost identically. One majority vote per patient was also safe but almost never detected anything."
   },
   {
    "t": "p",
-   "x": "Reducing each patient to one majority vote before the McNemar test was also safe but almost never detected anything. The classifiers were truly close to one another: in the urine data even the *t*-test per patient named a winner in only 10.0% of studies with 50 patients, the McNemar test over spectra in 30.9%. An author using the usual test would thus often report a better classifier where a sound test finds no evidence."
+   "x": "The classifiers were truly close to one another: in the urine data the *t*-test per patient named a winner in only 10.0% of studies with 50 patients, the McNemar test over spectra in 30.9%. An author using the usual test would thus often report a better classifier where a sound test finds no evidence."
   },
   {
    "t": "fig",
@@ -641,7 +633,7 @@
   },
   {
    "t": "p",
-   "x": "Comparisons by AUC were affected more, not less (Table 3). With ten patients of each class, DeLong's test over spectra made 41.5% (95% interval 39.6 to 43.2) false claims for urine Raman, 32.6% for oesophageal maps and 21.8% for SERS, where the McNemar test had made 8.7% (with slightly different draws). A likely reason is that ranks depend on the general level of a patient's scores, which its spectra share even when the class decision does not change. For prostate tissue the rate was 8.3%. Eq. (4) predicted the rates with a mean deviation of 1.2 percentage points. The clustered test made 3.6% to 4.2% in all four sources. An independent program gave 40.9% and 3.5% for urine Raman; when spectra were dealt to patients at random, DeLong's test returned to 4.9%."
+   "x": "Comparisons by AUC were affected more, not less (Table 3). With ten patients of each class, DeLong's test over spectra made 41.5% (95% interval 39.6 to 43.2) false claims for urine Raman, 32.6% for oesophageal maps and 21.8% for SERS, where the McNemar test had made 8.7%. For prostate tissue the rate was 8.3%. A likely reason for the difference from accuracy is that ranks depend on the general level of a patient's scores, which its spectra share even when the class decision does not change. Eq. (4) predicted the rates with a mean deviation of 1.2 percentage points. The clustered test made 3.6% to 4.2% in all four sources. When urine spectra were dealt to patients at random, DeLong's test returned to 4.9%."
   },
   {
    "t": "table",
@@ -710,127 +702,11 @@
   },
   {
    "t": "p",
-   "x": "Four of the six criteria of the first extension were met (Table 4). E5 failed because the McNemar test made fewer false claims for SERS than expected (12.9%, not above 15%), in line with the lower correlation there. E4 failed because the two-scale rule detected 72% as many differences as the *t*-test on group means, not 80%."
+   "x": "Thirteen of the 19 criteria were met (Table S41): four of six in the first extension, one of four in the second, all five in the third and three of the four on AUC. Six were missed. The two-scale rule detected 72% as many differences as the *t*-test on group means, not the 80% required (E4). The McNemar test made fewer false claims than expected for SERS (12.9%, not above 15%; E5) and for prostate tissue (7.1%, not above 7.5%; F1), and the replication study agreed with our expectation in five collections but not in prostate tissue (F3). All three reflect the low design effect of these data. The corrected planning reached 86% detection instead of at most 85% (F4), so it asks for slightly more groups than necessary; the range preset for the third extension was therefore wider (up to 90%). In the complete urine data 37% of the significant differences in AUC were lost, not more than half (A4)."
   },
   {
    "t": "p",
-   "x": "Only one of the four criteria of the second extension was met. In tissue the McNemar test made 7.1% false claims, just short of the 7.5% we had expected (F1), and the replication study agreed with our expectation in five collections but not in tissue (F3). Both reflect the low design effect of these data. The corrected planning reached 86% instead of at most 85% (F4), so it asks for slightly more groups than necessary. All five criteria of the third extension were met (Section 3.8). The range allowed for planning was wider there (up to 90%), because F4 had already shown a slight excess. Of the four AUC criteria three were met. A4 failed because in the complete urine data 37% of the significant differences in AUC were lost, not more than half."
-  },
-  {
-   "t": "table",
-   "x": "**Table 4.** Criteria committed before the models of the first (E), second (F) and third (G) extensions were trained, and before AUC values were computed (A). Percentages with 95% intervals.",
-   "rows": [
-    [
-     "Criterion",
-     "Result",
-     "Outcome"
-    ],
-    [
-     "E1. AfSIS, 5 × 20: paired *t*-test makes more than 15% false claims (centred)",
-     "44.2 (41.2-48.4)",
-     "Met"
-    ],
-    [
-     "E2. AfSIS and ICRAF-ISRIC, 5 groups: error-ratio *t*-test makes at most 7.5% (centred)",
-     "4.3 (4.0-4.7)",
-     "Met"
-    ],
-    [
-     "E3. Same data: two-scale rule makes at most 7.5% at equal mean squared error and at equal typical ratio",
-     "2.1 (1.2-3.3); 1.5 (1.0-1.9)",
-     "Met"
-    ],
-    [
-     "E4. Same data: two-scale rule detects at least 80% as many differences as the *t*-test on group means",
-     "72% (3.3% against 4.6%)",
-     "**Not met**"
-    ],
-    [
-     "E5. Raman and SERS, 20 × 10: McNemar test over spectra makes more than 15% false claims in each (balanced population)",
-     "Raman 36.8 (34.3-39.3); SERS 12.9 (11.7-14.0)",
-     "**Not met**"
-    ],
-    [
-     "E6. Same data: *t*-test on error rates per patient makes at most 7.5%",
-     "4.7 (4.4-4.9)",
-     "Met"
-    ],
-    [
-     "F1. Tissue, 20 × 4: McNemar test over spectra makes more than 7.5% false claims (balanced population)",
-     "7.1 (6.5-7.9)",
-     "**Not met**"
-    ],
-    [
-     "F2. Same data: *t*-test on error rates per core makes at most 7.5%",
-     "2.3 (2.1-2.6)",
-     "Met"
-    ],
-    [
-     "F3. Replication study: usual test makes more contradicted claims than the *t*-test over groups in each of six collections",
-     "In 5 of 6; not in tissue",
-     "**Not met**"
-    ],
-    [
-     "F4. Tissue: planned number of cores detects a ten-point gain in 75 to 85% of studies",
-     "86.0%",
-     "**Not met**"
-    ],
-    [
-     "G1. Tissue maps, 20 × 10, 50 and 100: Eq. (4) deviates from the observed false claims (paired *t*-test, centred) by at most 5 points on average",
-     "1.1 points",
-     "Met"
-    ],
-    [
-     "G2. Maps, 20 × 50: McNemar test over spectra makes more than 15% false claims (balanced population)",
-     "24.1 (22.2-25.9)",
-     "Met"
-    ],
-    [
-     "G3. Same data: *t*-test on error rates per patient makes at most 7.5%",
-     "5.1 (4.9-5.2)",
-     "Met"
-    ],
-    [
-     "G4. Same data: *t*-test on error rates per centre, three per patient counted as independent, makes more than 7.5%",
-     "11.8 (11.1-12.6)",
-     "Met"
-    ],
-    [
-     "G5. Maps: planned number of patients detects a ten-point gain in 75 to 90% of studies",
-     "84.1%",
-     "Met"
-    ],
-    [
-     "A1. AUC: DeLong's test over spectra makes more than 15% false claims in urine Raman and in oesophageal maps",
-     "41.5 (39.6-43.2); 32.6 (30.7-34.5)",
-     "Met"
-    ],
-    [
-     "A2. AUC: Eq. (4) deviates from the observed false claims by at most 5 points on average over four sources",
-     "1.2 points",
-     "Met"
-    ],
-    [
-     "A3. AUC: clustered test makes at most 7.5% in each of four sources",
-     "highest: 4.2 (3.9-4.5)",
-     "Met"
-    ],
-    [
-     "A4. AUC, complete data: more than half of the differences significant over spectra are lost when groups are counted, in urine Raman and in oesophageal maps",
-     "37%; 76%",
-     "**Not met**"
-    ]
-   ],
-   "w": [
-    52,
-    34,
-    14
-   ],
-   "note": null
-  },
-  {
-   "t": "p",
-   "x": "All tests depend on the right definition of a group. When milk samples were drawn by cow but analysed by date, the error-ratio test made 6.8% false claims. When one model was compared with seven others, the chance of at least one false claim was 57% with the paired *t*-test, and still 29% after Holm's correction, against 4% with the test on error ratios. Further checks, including unequal group sizes, are in the Supplementary Material."
+   "x": "All tests depend on the right definition of a group. When milk samples were drawn by cow but analysed by date, the error-ratio test made 6.8% false claims. When one model was compared with seven others, the chance of at least one false claim was 29% with the paired *t*-test even after Holm's correction, against 4% with the test on error ratios."
   },
   {
    "t": "h2",
@@ -838,11 +714,11 @@
   },
   {
    "t": "p",
-   "x": "The design effect predicted the outcome well (Fig. 5b). For classes, the rate of false claims of the paired *t*-test over spectra followed Eq. (4) with a mean absolute deviation of 2.2 percentage points (Spearman correlation 0.92, 924 combinations of models, seeds and *m*). For concentrations the relation was looser (5.8 points, correlation 0.78), and most rates were above the curve, because skewed squared errors add false claims of their own. Below a design effect of 1.25 the mean rate was 8%; between 3 and 5 it was 33%. Tissue, with four spectra per core, had a median design effect of 1.17; ten scans of a urine sample had one of 5.1."
+   "x": "The design effect predicted the outcome well (Fig. 5b). For classes, the rate of false claims of the paired *t*-test over spectra followed Eq. (4) with a mean absolute deviation of 2.2 percentage points (Spearman correlation 0.92). For concentrations the relation was looser (5.8 points, correlation 0.78), because skewed squared errors add false claims of their own."
   },
   {
    "t": "p",
-   "x": "These design effects were computed from all data. An analyst has only the test set at hand, so we also estimated them inside each virtual study. With 20 patients the estimate was a fair guide: when the true design effect was above 2, it fell below 1.25 in only 5% of studies. With five batches or sites this happened in 28%, and studies with an estimate below 1.25 still had 13% false claims when samples were counted. A low estimate from a few groups therefore does not justify counting samples."
+   "x": "These design effects were computed from all data, whereas an analyst has only the test set. Estimated inside a virtual study with 20 patients, the design effect was a fair guide: when it was truly above 2, the estimate fell below 1.25 in only 5% of studies. With five batches or sites this happened in 28%. A low estimate from a few groups therefore does not justify counting samples."
   },
   {
    "t": "fig",
@@ -856,11 +732,11 @@
   },
   {
    "t": "p",
-   "x": "The relation in Section 3.7 had been found after the fact, so it was tested on new patients (Fig. 6). In the oesophageal maps the correlation within patients was weak (median 0.034), lower than in any other clinical collection. Judged by this value alone, counting spectra might seem harmless. But the design effect also grows with the number of spectra. The McNemar test over spectra made 7.6% false claims with ten spectra per patient, 24.1% (95% interval 22.2 to 25.9) with 50 and 36.0% with 100. Eq. (4) described the centred rates of the paired *t*-test with a mean absolute deviation of only 1.1 percentage points, when ρ was taken from all data. Estimated inside a study with 20 patients and 50 spectra each, the design effect fell below 1.25 in 6% of studies although it was above 2. The *t*-test on one error rate per patient made 4.8%, 5.1% and 5.3%."
+   "x": "The relation between design effect and false claims had been found after the fact, so it was tested on new patients (Fig. 6). In the oesophageal maps the correlation within patients was weak (median 0.034), but the design effect also grows with the number of spectra. The McNemar test over spectra made 7.6% false claims with ten spectra per patient, 24.1% (95% interval 22.2 to 25.9) with 50 and 36.0% with 100. Eq. (4) described the centred rates of the paired *t*-test with a mean absolute deviation of only 1.1 percentage points. The *t*-test on one error rate per patient made 4.8%, 5.1% and 5.3%. In an independent program, scrambling the patient labels lowered the McNemar rate from 23.9% to 4.0%, which shows that the grouping causes the excess."
   },
   {
    "t": "p",
-   "x": "**Repeating patients at other centres is not the same as adding patients.** Each patient had been measured at three centres on adjacent slices. When the three error rates of a patient were treated as independent, the *t*-test made 11.8% (95% interval 11.1 to 12.6) false claims; with one value per patient from the same spectra it made 4.9%. About 66% of the variance between these units belonged to the patient and 34% to the centre or slice. The planned number of patients detected a ten-point gain in 84% of studies. An independent program, written without the functions of the main analysis, gave 23.9% and 5.1% for 50 spectra; when patient labels were scrambled, the McNemar test made 4.0%, which shows that the grouping causes the excess."
+   "x": "Repeating patients at other centres is not the same as adding patients. When the error rates of a patient at the three centres were treated as independent, the *t*-test made 11.8% (95% interval 11.1 to 12.6) false claims; with one value per patient from the same spectra it made 4.9%."
   },
   {
    "t": "fig",
@@ -874,11 +750,11 @@
   },
   {
    "t": "p",
-   "x": "The collections differ in risk because their spectra differ in what is repeated (Fig. 7). In urine Raman, 99% of the variance of the spectra lay between samples: ten scans of one liquid are nearly the same spectrum. For SERS it was 43% and 38%, possibly because of the uneven enhancement by the substrate. In tissue the share was lower (36% for prostate cores, 20% for oesophageal maps) and had a chemical structure. It was high at bands of proteins and lipids, for instance near 1448 cm^-1^ (CH~2~ bending; 0.49 and 0.32), 1003 cm^-1^ (phenylalanine; 0.37 and 0.28) and 1660 cm^-1^ (amide I) [37], and lower in most regions between them. The spots of one patient thus share their overall composition, which may be why two models that weigh these bands differently also differ systematically on that patient."
+   "x": "The risk differs because the spectra differ in what is repeated (Fig. 7). In urine Raman, 99% of the variance of the spectra lay between samples: ten scans of one liquid are nearly the same spectrum. For SERS it was 43% and 38%, possibly because of the uneven enhancement by the substrate. In tissue the share was lower (36% for prostate cores, 20% for oesophageal maps) and had a chemical structure. It was high at bands of proteins and lipids, for instance near 1448 cm^-1^ (CH~2~ bending; 0.49 and 0.32), 1003 cm^-1^ (phenylalanine; 0.37 and 0.28) and 1660 cm^-1^ (amide I) [37]. The spots of one patient thus share their overall composition, and models that weigh these bands differently may therefore differ systematically on that patient."
   },
   {
    "t": "p",
-   "x": "This share ranked the ten data sets almost exactly as the correlation of the loss differences did (Spearman correlation 0.95), and it was larger in every one. In 98% of 1764 single pairs of models it was an upper limit. It can therefore serve as a cautious check before any model is trained: if (*m* − 1) times this share is well below one, counting spectra will probably do little harm. A large value is only a warning, since the correlation of the losses was 0.09 to 0.46 times as large. The comparison rests on ten data sets, some of them related, and was made after the other results were known."
+   "x": "This share ranked the ten data sets almost exactly as the correlation of the loss differences did (Spearman correlation 0.95). It was larger in every one, and in 98% of 1764 pairs of models it was an upper limit. It can therefore serve as a cautious check before any model is trained: if (*m* − 1) times this share is well below one, counting spectra will probably do little harm. A large value is only a warning, since the correlation of the losses was 0.09 to 0.46 times as large. The comparison was made after the other results were known, on ten data sets of which some are related."
   },
   {
    "t": "fig",
@@ -892,15 +768,15 @@
   },
   {
    "t": "p",
-   "x": "The same pattern appeared without any virtual study (Fig. 5a). When all 4014 SERS spectra of up to 101 participants were tested as independent, 48% of the pairs of models differed significantly; when participants were counted, 12% did. Of the differences found by the usual test, 74% were no longer significant. The corresponding losses were 57% for urine Raman, 52% for AfSIS, 31% for ICRAF-ISRIC, 21% for KSSL mid-infrared spectra and 14% for milk. For the oesophageal maps, where about 200 spectra per patient were counted, the test over spectra found a difference in 73% of the pairs and the test over the 50 patients in 18%, a loss of 75%. For prostate tissue there was no loss. A lost difference is not shown to be false, only to be unsupported by the number of patients or sites."
+   "x": "The same pattern appeared without any virtual study (Fig. 5a). Of the differences between models that were significant over spectra in the complete data, 75% were no longer significant over patients for the oesophageal maps, 74% for SERS, 57% for urine Raman, 52% for AfSIS and 14% to 31% for the other soil and milk data. For prostate tissue there was no loss. A lost difference is not shown to be false, only to be unsupported by the number of patients or sites."
   },
   {
    "t": "p",
-   "x": "In the replication study, the usual test made more claims that the remaining patients or sites contradicted: 12.0 against 1.7 per 100 studies for urine Raman, 5.2 against 2.1 for SERS, 10.2 against 0.9 for AfSIS, 6.2 against 0.6 for ICRAF-ISRIC and 4.2 against 0.4 for KSSL mid-infrared spectra. In prostate tissue the order was reversed (1.6 against 2.3). The test over groups achieved this mainly by making fewer claims. For classes a single claim was hardly more reliable: 28% were contradicted against 32% for urine Raman, and 40% against 40% for SERS. These shares are not error rates in a strict sense, because the ranking in the other groups is itself uncertain when two models are nearly equal. They show that when models are close and patients few, even a winner supported by a sound test is often not confirmed."
+   "x": "In the replication study, the usual test made more claims that the remaining patients or sites contradicted: 12.0 against 1.7 per 100 studies for urine Raman and 5.2 against 2.1 for SERS, with the same order in the three mid-infrared soil collections but the reverse in prostate tissue (1.6 against 2.3; Table S31). The test over groups achieved this mainly by making fewer claims. A single claim was hardly more reliable: for urine Raman 28% were contradicted against 32%, for SERS 40% against 40%. When models are close and patients few, even a winner supported by a sound test is often not confirmed."
   },
   {
    "t": "p",
-   "x": "Which groups favour which model could hardly be foreseen. In mid-infrared soil analysis, concentration, distance from the training mean and two spectral outlier measures together explained a median of 3% of the variation of the error ratio between KSSL projects (upper quartile over pairs 6%) and nothing in the other two collections. The effect of the matrix on a comparison cannot be corrected by such measures; it has to be averaged out over enough groups."
+   "x": "Which groups favour which model could hardly be foreseen. Concentration and spectral distance from the training data together explained a median of 3% of the variation of the error ratio between KSSL projects and nothing in the other two mid-infrared soil collections (exploratory; Table S35). The effect of the matrix has to be averaged out over enough groups."
   },
   {
    "t": "h2",
@@ -908,7 +784,7 @@
   },
   {
    "t": "p",
-   "x": "Table 5 and Fig. 8 translate the measured spread between groups into test-set sizes. To establish that a model lowers the RMSEP by 20%, about 19 to 24 soil sites or projects are needed for mid-infrared spectra, and 11 dates for milk. A reduction of 5% needs 162 to 410. A gain of ten percentage points in accuracy needs about 46 patients for SERS, 52 tissue cores and 94 patients for urine Raman, and 12 patients with 50 mapped spectra each. The formula agreed with the virtual studies: for calibration settings with a predicted detection rate of 70 to 90%, the predicted mean was 80% and the observed one 81%. For classes, no pair of models differed enough, and we therefore formed populations in which one classifier was better by exactly ten points, by drawing patients with unequal probabilities. A first version that used the spread between patients in the original population was too optimistic (detection 76% for urine Raman and 70% for SERS), because a larger gain goes along with a larger spread. With the spread taken from the population in which the gain exists, as in Table 5, detection was 82% and 83%, and 86% and 84% for the two tissues, which had not been used to find the correction."
+   "x": "Table 4 and Fig. 8 translate the measured spread between groups into test-set sizes. To establish that a model lowers the RMSEP by 20%, about 19 to 24 soil sites or projects are needed for mid-infrared spectra; a reduction of 5% needs hundreds. A gain of ten percentage points in accuracy needs about 46 patients for SERS, 52 prostate cores, 94 patients for urine Raman, and 12 patients with 50 mapped spectra each. Virtual studies confirmed the formula for concentrations. For classes, a first version was too optimistic (detection 70% to 76% instead of 80%), because a larger gain goes along with a larger spread between patients. With the spread taken from a population in which the gain exists, detection was 82% and 83% for urine, and 86% and 84% for the two tissues, which had not been used to find the correction."
   },
   {
    "t": "fig",
@@ -918,7 +794,7 @@
   },
   {
    "t": "table",
-   "x": "**Table 5.** Groups needed to detect an improvement in 80% of studies: median (quartiles) over pairs of models.",
+   "x": "**Table 4.** Groups needed to detect an improvement in 80% of studies: median (quartiles) over pairs of models.",
    "rows": [
     [
      "Calibration: RMSEP lower by",
@@ -1009,7 +885,7 @@
   },
   {
    "t": "p",
-   "x": "More groups are also a better use of the same effort. With 100 samples in all, the test on error ratios detected 36.8% of differences with five groups of 20 and 50.9% with 20 groups of five (first study)."
+   "x": "More groups are also a better use of the same effort. With 100 samples in all (first study), the test on error ratios detected 36.8% of differences with five groups of 20 and 50.9% with 20 groups of five."
   },
   {
    "t": "h2",
@@ -1017,7 +893,7 @@
   },
   {
    "t": "p",
-   "x": "Of 60 papers drawn, 53 were eligible. At least two algorithms were compared in 32, and a statistical test was applied to the difference in 6 of these. The tests were two *F*-tests, a corrected resampled *t*-test, a DeLong test, a McNemar test and a paired *t*-test over resamplings; two of the six counted repeated spectra of the same specimens. Several spectra per specimen entered the models in 26 papers, and this was unclear in 11 more. Of these 26, only 8 stated that spectra of one specimen were kept together when the data were split. Most claims of a better algorithm in this sample therefore rested on a comparison of two figures without any test, which offers no protection against a false winner either."
+   "x": "Of 60 papers drawn, 53 were eligible. At least two algorithms were compared in 32, and a statistical test was applied to the difference in 6 of these; two of the six counted repeated spectra of the same specimens. Several spectra per specimen entered the models in 26 papers, and this was unclear in 11 more. Of these 26, only 8 stated that spectra of one specimen were kept together when the data were split. Most claims of a better algorithm in this sample therefore rested on two figures without any test, which offers no protection against a false winner either."
   },
   {
    "t": "h1",
@@ -1025,11 +901,11 @@
   },
   {
    "t": "p",
-   "x": "A test over spectra answers the question of whether one model is better *for these particular patients or batches*. Readers want to know whether it will be better for the next ones. The two questions had different answers in our data often enough to matter. The extent depends on the correlation within groups, and this correlation has a plausible physical origin: scans of one liquid repeat the same composition, SERS spectra of one sample vary with the substrate, and spots on tissue vary with structure. It was weak in both tissues, yet the consequences differed: with four spectra per core counting did little harm, with 50 per patient it did. A weak correlation is no protection when each patient contributes many spectra, and mapping instruments deliver hundreds. This is why no general figure can be given, and why the design effect is worth reporting. Little is lost by the analysis by group: where grouping did not matter, in prostate tissue, it found as many differences as the test over spectra."
+   "x": "A test over spectra answers the question of whether one model is better *for these particular patients or batches*. Readers want to know whether it will be better for the next ones. How far the answers differ depends on the correlation within groups, which has a plausible physical origin: scans of one liquid repeat the same composition, SERS spectra vary with the substrate, and spots on tissue vary with structure. A weak correlation is no protection when each patient contributes many spectra: in tissue, counting did little harm with four spectra per core but clear harm with 50 per patient, and mapping instruments deliver hundreds. This is why no general figure can be given, and why the design effect is worth reporting. Where grouping did not matter, the analysis by group cost little: in prostate tissue it found as many differences as the test over spectra."
   },
   {
    "t": "p",
-   "x": "The result does not show that published comparisons are wrong. It shows that a small *p*-value over spectra, or a gain of a few points with a small number of patients, is weak evidence. Beleites and co-workers reached a related conclusion by calculation: comparing two classifiers can require hundreds of independent cases [4]. Our estimates agree for gains of five points and are lower for larger gains."
+   "x": "The result does not show that published comparisons are wrong. It shows that a small *p*-value over spectra, or a gain of a few points with a small number of patients, is weak evidence. Beleites and co-workers calculated that comparing two classifiers can require hundreds of independent cases [4]; our estimates agree for gains of five points and are lower for larger gains."
   },
   {
    "t": "h2",
@@ -1037,27 +913,27 @@
   },
   {
    "t": "li",
-   "x": "**State the number of independent groups** (patients, batches, sites, days) next to the number of spectra, for training and for testing. If groups are nested, use the highest level to which the conclusion should apply. Several maps, slices or centres of one patient count as one patient."
+   "x": "**State the number of independent groups** (patients, batches, sites, days) next to the number of spectra. If groups are nested, use the highest level to which the conclusion should apply: several maps, slices or centres of one patient count as one patient."
   },
   {
    "t": "li",
-   "x": "**Classes.** Compute the error rate of both models for each patient and apply a paired *t*-test to these values, or use the clustered McNemar test. For AUC, use the clustered version of DeLong's test. Do not apply the McNemar or DeLong test to repeated spectra as if they were independent."
+   "x": "**Classes.** Apply a paired *t*-test to the error rates of both models per patient, or use the clustered McNemar test. For AUC, use the clustered version of DeLong's test."
   },
   {
    "t": "li",
-   "x": "**Concentrations.** Compute the mean squared error of both models in each group and apply a paired *t*-test to these values. This is the simplest adequate test. Its confidence interval can be too narrow when a few groups have very large errors. The two-scale rule is a stricter option for a general claim (\"model A predicts better\"), in particular with 20 or more groups. If its two parts disagree, report this: a few groups dominate the mean."
+   "x": "**Concentrations.** Apply a paired *t*-test to the mean squared errors of both models per group. Its confidence interval can be too narrow when a few groups have very large errors. The two-scale rule is a stricter option for a general claim (\"model A predicts better\"), in particular with 20 or more groups."
   },
   {
    "t": "li",
-   "x": "**Report the size of the difference with its confidence interval over groups,** and show the values for the single groups. With fewer than ten patients or five batches, only very large differences can be established."
+   "x": "**Report the size of the difference with its confidence interval over groups.** With fewer than ten patients or five batches, only very large differences can be established."
   },
   {
    "t": "li",
-   "x": "**If spectra have been counted,** report the intraclass correlation and the design effect. If it is clearly above one, do not rely on the *p*-value. A low estimate is reassuring only if it rests on many groups; with five it is not. Before any model is trained, the correlation of repeated spectra gives a cautious first estimate."
+   "x": "**If spectra have been counted,** report the design effect, and do not rely on the *p*-value if it is clearly above one. A low estimate is reassuring only if it rests on many groups. Before any model is trained, the correlation of repeated spectra gives a cautious first estimate."
   },
   {
    "t": "li",
-   "x": "**Plan with Table 5.** Add patients or batches before adding spectra."
+   "x": "**Plan with Table 4.** Add patients or batches before adding spectra."
   },
   {
    "t": "li",
@@ -1069,7 +945,7 @@
   },
   {
    "t": "p",
-   "x": "That the independent unit should be analysed is long established [10,11,14], and clustered errors have been proposed for comparing language models [15]. The clustered McNemar test [12], the clustered AUC test [13] and the principle behind the two-scale rule [36] are not new either. The contributions are the measurement of the effect against a known truth for Raman, SERS and infrared analysis, the separation of grouping from error distribution, a simple quantity that predicts when it occurs and its link to the spectra, tests of simple remedies on data not used to choose them, and figures for planning. Benchmarks over many data sets [38] answer a further question, namely which model to expect to do well on a new problem. The attempt to borrow strength across properties, which works well for gene expression [33], failed here. The results agree with our earlier observation that most gains in prediction intervals were not significant when groups were counted [39]. For independent test samples, existing guidance on tests and test-set size remains valid [7,8,40]."
+   "x": "The analysis of independent units [10,11,14,15], the clustered tests [12,13] and the principle behind the two-scale rule [36] are not new. The contributions are the measurement of the effect against a known truth for Raman, SERS and infrared analysis, a simple quantity that predicts when it occurs and its link to the spectra, tests of simple remedies on data not used to choose them, and figures for planning. Benchmarks over many data sets [38] answer a further question, namely which model to expect to do well on a new problem. The attempt to borrow strength across properties, which works well for gene expression [33], failed here. The results agree with our earlier observation that most gains in prediction intervals were not significant when groups were counted [39]. For independent test samples, existing guidance remains valid [7,8,40]."
   },
   {
    "t": "h2",
@@ -1077,7 +953,7 @@
   },
   {
    "t": "p",
-   "x": "First, clinical data were limited to urine and two tissues, with modest accuracy for urine and oesophagus. Serum or single cells may behave differently, and the two SERS wavelengths come from the same participants. All data are public; no new spectra were measured. Second, for urine Raman the group is the sample and for tissue the core, because the data do not link samples or cores of one patient. If patients have an effect of their own, the numbers for tissue understate the problem. Third, virtual studies draw groups at random from a reference population; the replication study shares this feature. Eq. (4) was tested with correlations computed from all data; with values estimated from a small study it is less exact. Real test sets are often chosen for convenience, which no test can correct. Fourth, the reference populations are finite, with 23 dates for milk and 58 sites for AfSIS; the \"truth\" is the average over these groups. Fifth, the tests compare two trained models, not two ways of building models [41]. When models were trained on three different halves of the KSSL projects, the same model had the lower mean squared error in all three cases for only 80% of soil pairs. Sixth, the two-scale rule was chosen after the first study had been analysed. The first extension tests it on new data, but one of the two criteria it had to meet was missed. Seventh, sensitivity and specificity at a fixed threshold were not studied separately; for them the independent units are the patients of one class, which are fewer still. Finally, the audit covers open-access papers only, and its coding was not repeated by a second reader."
+   "x": "First, all data are public; no new spectra were measured. Clinical data were limited to urine and two tissues, with modest accuracy for urine and oesophagus, and the two SERS wavelengths come from the same participants. Second, the group is the sample for urine Raman and the core for prostate tissue, because the data do not link those of one patient. If patients have an effect of their own, the numbers for prostate tissue understate the problem. Third, virtual studies draw groups at random from a finite reference population (23 dates for milk, 58 sites for AfSIS), whereas real test sets are often chosen for convenience, which no test can correct. Fourth, Eq. (4) was tested with correlations computed from all data and is less exact with values estimated from a small study. Fifth, the tests compare two trained models, not two ways of building models [41]: when models were trained on three different halves of the KSSL projects, the same model had the lower mean squared error in all three cases for only 80% of pairs. Sixth, the two-scale rule was chosen after the first study had been analysed, and one of the two criteria it had to meet on new data was missed. Seventh, sensitivity and specificity at a fixed threshold were not studied separately. Finally, the audit covers open-access papers only, and its coding was not repeated by a second reader."
   },
   {
    "t": "h1",
@@ -1085,7 +961,7 @@
   },
   {
    "t": "p",
-   "x": "Tests that count spectra or samples often declare one algorithm better when it is not. In the small studies examined here, with all spectra distinct, false claims reached 9% for SERS, 32% for urine Raman and 40% for soil spectra instead of 5%, mainly because spectra from one patient, site or batch are related. Where they are only weakly related, as in prostate tissue with four spectra per core, counting them did little or no harm; with 50 weakly related spectra per patient from tissue maps, the rate rose to 24%. Comparisons of AUC were affected most, with up to 41% false claims. The design effect tells the cases apart, as a preset test on new patients confirmed, provided that it is estimated from enough groups. One value per group solves most of the problem: an error rate per patient for classes, a clustered test for AUC, and a mean squared error per batch for concentrations. A spreadsheet is enough for the first and the last; a script is provided for all three. No test makes up for a small number of groups. When models are close, even significant results are often not confirmed by further patients. Improvements of a few per cent need dozens to hundreds of patients or batches, and should otherwise be reported as unproven."
+   "x": "Tests that count spectra or samples often declare one algorithm better when it is not. In small studies with all spectra distinct, false claims reached 9% for SERS, 32% for urine Raman and 40% for soil spectra instead of 5%, and up to 41% for comparisons of AUC. Four weakly related spectra per prostate core did little or no harm, whereas 50 per patient from tissue maps raised the rate to 24%. The design effect tells the cases apart, as a preset test on new patients confirmed, provided that it is estimated from enough groups. One value per group solves most of the problem: an error rate per patient for classes and a mean squared error per batch for concentrations, for which a spreadsheet is enough, and a clustered test for AUC, for which a script is provided. No test makes up for a small number of groups. Improvements of a few per cent need dozens to hundreds of patients or batches, and should otherwise be reported as unproven."
   },
   {
    "t": "h1",
@@ -1133,7 +1009,7 @@
   },
   {
    "t": "p",
-   "x": "The Supplementary Material contains the spreadsheet tool, the protocol with all deviations, tuning ranges, the hypotheses and tests of the first study, results for every collection and setting, the choice of the two-scale rule, the audit, a worked example and the data-leakage checks."
+   "x": "The Supplementary Material contains the spreadsheet tool, the protocol with all deviations, tuning ranges, the hypotheses and tests of the first study, results for every collection and setting, all criteria with their outcomes, the choice of the two-scale rule, the audit, a worked example and the data-leakage checks."
   },
   {
    "t": "h1",
